@@ -173,6 +173,15 @@ body { color: var(--ink); background: var(--theme-page); }
 .af-events time { color: var(--red); margin-right: 10px; font-family: var(--mono); }
 .af-links, .af-tags { flex-wrap: wrap; }
 .af-links { margin-top: 13px; font-size: 13px; }
+.af-source-badge { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; color: var(--sub); background: var(--paper); line-height: 1.45; font-size: 12px; font-weight: 650; white-space: nowrap; vertical-align: middle; }
+.af-source-badge:is([data-source="official"],[data-source="benchmark"]) { color: var(--ochre); }
+.af-source-badge:is([data-source="lab"],[data-source="hn"]) { color: var(--red); }
+.af-source-badge[data-source="github"] { color: var(--ink); }
+.af-index-filters { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--sub); }
+.af .af-source-filter, .af-index-filters select { font-size: 13px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink); background: var(--paper); cursor: pointer; }
+.af-card { position: relative; }
+.af-card .af-identity::after { content: ""; position: absolute; inset: 0; }
+.af-card .af-actions { position: relative; }
 .af-radar { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 14px; margin-bottom: 12px; }
 .af-radar svg { width: 100%; }
 .af-radar :is(polygon,line) { fill: none; stroke: var(--rule); }

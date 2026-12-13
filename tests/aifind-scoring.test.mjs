@@ -58,7 +58,7 @@ test("299 unique identities retain every node, verdict, rebuttal and research li
   const swarm = byId.get("node-050");
   assert.ok(swarm.sources.some(s => s.url.includes("kimi-k2-5")), "preserves supplemental research.references");
   const appSrc = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
-  assert.match(appSrc, /mobileTabs = \[[^\n]*"verdict"/, "mobile bottom tabs keep verdict board reachable");
+  assert.match(appSrc, /mobileTabs = \[[^\n]*"timeline"[^\n]*"verdict"/, "mobile bottom tabs keep timeline and verdict board reachable");
   assert.match(appSrc, /new URL\(nextUrl, window\.location\.href\)\.href !== window\.location\.href/, "navigate deduplicates identical URLs");
 });
 

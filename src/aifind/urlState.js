@@ -1,6 +1,6 @@
 import { presets } from "./aifindData.js";
 
-export const views = { aifind: "发现广场", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴", panorama: "全景线" };
+export const views = { aifind: "发现广场", timeline: "时间线", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴" };
 
 export function decodeRoute(search, byId) {
   const params = new URLSearchParams(search);
@@ -9,7 +9,7 @@ export function decodeRoute(search, byId) {
   const node = params.get("node");
   const view = params.get("view");
   return {
-    view: Object.hasOwn(views, view) ? view : byId.get(node)?.node ? "index" : "aifind",
+    view: view === "panorama" || Object.hasOwn(views, view) ? view : byId.get(node)?.node ? "index" : "aifind",
     entity: byId.has(id) ? id : "minimax-m4",
     mode: params.get("mode") === "roast" ? "roast" : "data",
     pk: pk.length === 2 && pk[0] !== pk[1] && pk.every(key => byId.has(key)) ? pk : presets[0],

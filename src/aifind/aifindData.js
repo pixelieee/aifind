@@ -1,4 +1,5 @@
 import facts from "../nodeEditorialFacts.json" with { type: "json" };
+import nodes from "../nodes.json" with { type: "json" };
 import { getNodeResearch } from "../nodeSources.js";
 import { getVerdictTier } from "../verdicts.js";
 
@@ -11,6 +12,37 @@ export function computeDeterministicScore({ baseScore, penalties = [] }) {
   return Math.max(0, Math.min(100, round1(baseScore - total)));
 }
 
+export const SOURCE_TYPES = {
+  official: "官方实锤", github: "GitHub", benchmark: "公开榜",
+  hn: "HN热议", lab: "自家实测", community: "社区锐评",
+};
+
+export function inferSourceType(source) {
+  if (Object.hasOwn(SOURCE_TYPES, source?.sourceType)) return source.sourceType;
+  const url = typeof source === "string" ? source : source?.url || "";
+  const host = URL.canParse(url) ? new URL(url).hostname : "";
+  const label = `${source?.kind || ""} ${source?.label || ""}`;
+  if (/(^|\.)(news\.ycombinator\.com|reddit\.com)$/.test(host)) return "hn";
+  if (/(^|\.)(substack\.com|x\.com|twitter\.com|zhihu\.com|community\.openai\.com)$/.test(host)) return "community";
+  if (source?.kind === "lab" || /自家实测|实测账单|实测轨迹|耗时复现/.test(label)) return "lab";
+  if (/openrouter|livebench|swe[- ]?bench|lmarena|miu[- ]?life[- ]?bench|artificial ?analysis|osworld|公开榜/i.test(`${host} ${label}`)) return "benchmark";
+  if (/(^|\.)github\.com$/.test(host)) return "github";
+  if (/(^|\.)(wired\.com|theverge\.com|techcrunch\.com|reuters\.com|jiqizhixin\.com|qbitai\.com)$/.test(host)) return "community";
+  if (/官方|论文|开放标准|项目资料|official|system card|changelog|\bdocs\b|\bblog\b|\bnews\b/i.test(label)
+    || /(^|\.)(arxiv\.org|nature\.com|linuxfoundation\.org|github\.blog|openai\.com|anthropic\.com|google|deepseek\.com|kimi\.com|kimi\.ai|cursor\.com|z\.ai|x\.ai|fb\.com|typesafe\.ai|manus\.im|wabi\.ai)$/.test(host)
+    || /(^|\.)(blog|docs|news|changelog)\./.test(host)
+    || /\/(blog|news|docs|changelog|system[-_]card)\b/i.test(url.split(/[?#]/)[0])) return "official";
+  return "community";
+}
+
+function typedSource(source) {
+  return { ...source, sourceType: inferSourceType(source) };
+}
+
+export function matchesSourceType(entity, type) {
+  return type === "all" || entity.sourceType === type || entity.sources.some(source => source.sourceType === type);
+}
+
 const article = (label, slug) => ({ label, url: "https://funeralai.substack.com/p/" + slug });
 const m4 = article("M4 实测与道歉原文", "minimax-c10");
 const ipo = article("Anthropic 上市争议", "anthropicai");
@@ -18,7 +50,7 @@ const ride = article("Kimi 与 Astra 同题实测", "kimi-533");
 const wan = article("HappyWan 长镜头实测", "happywan");
 const seed = article("字节的九人直报", "0ea");
 const qwen = article("K3 与 Qwen 实测", "kimi-flash");
-const bench = { label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite" };
+const bench = { label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite", sourceType: "benchmark" };
 export const bills = [["MiniMax M4", 22], ["GPT-6.2 Astra", 93], ["Claude Fable 5.2", 202]];
 const sceneTests = ["复杂场景一致性", "外包 / 插件透明度", "C 端日常可用性", "整活性价比与中文理解"];
 const scene = values => values.map((value, i) => [sceneTests[i], value, 100]);
@@ -37,9 +69,9 @@ export const flagships = [
     risk: "擅改会议时间，订票后先发家庭群。分寸校验少过 6 题，单题平均等 188 秒。",
     sources: [bench, m4, article("中文写作自然度", "a4d")], bill: 22,
     events: [
-      ["2026-11-17", "唱衰暴论", "市值跌向 50 亿美元，圈内拿「民办 Seed」开涮。", { label: "当日原帖", url: "https://x.com/Entertheriver/status/2122545270353440944" }],
-      ["2026-12-04", "第一轮打脸 · 真香复活", "M4 发布当晚实测开源第一，唱衰的人连夜写长文道歉。", m4],
-      ["2026-12-13", "第二轮回旋镖 · 开源变脸", "据原帖，发布一周后因密码分析风险暂停开源，内部版 MIM 改为实名审批内测。", { label: "开源争议原帖", url: "https://x.com/KernelAILab/status/2131937980059378146" }],
+      ["2026-11-17", "唱衰暴论", "市值跌向 50 亿美元，圈内拿「民办 Seed」开涮。", { label: "当日原帖", url: "https://x.com/Entertheriver/status/2122545270353440944" }, { summaryRoast: "人还没交卷，外号已经起好了。" }],
+      ["2026-12-04", "第一轮打脸 · 真香复活", "M4 发布当晚实测开源第一，唱衰的人连夜写长文道歉。", m4, { category: "opensource", isBoomerang: true, summaryRoast: "22 块跑出开源第一，唱衰的人连夜补了篇道歉信。" }],
+      ["2026-12-13", "第二轮回旋镖 · 开源变脸", "据原帖，发布一周后因密码分析风险暂停开源，内部版 MIM 改为实名审批内测。", { label: "开源争议原帖", url: "https://x.com/KernelAILab/status/2131937980059378146" }, { category: "opensource", isBoomerang: true, summaryRoast: "开源的庆功酒还没喝完，门口先摆上了实名审批表。" }],
     ],
   },
   {
@@ -56,7 +88,7 @@ export const flagships = [
     sources: [ipo, bench, m4], bill: 202,
     events: [
       ["2023–2025", "昔日宣言", "7 位联创签署捐出 80% 股权的承诺。", ipo],
-      ["2026-11-27", "现实打脸", "文章称上市首日创始团队套现近 20 亿美元，捐款承诺纯属自愿、随时可撤销。", ipo],
+      ["2026-11-27", "现实打脸", "文章称上市首日创始团队套现近 20 亿美元，捐款承诺纯属自愿、随时可撤销。", ipo, { isBoomerang: true, summaryRoast: "捐股承诺能撤，按报道，上市首日的近 20 亿美元已经落袋。" }],
     ],
   },
   {
@@ -69,7 +101,7 @@ export const flagships = [
     signals: scene([88, 80, 90, 78]), rows: [["骑行顺序", "先找车再出发"], ["人物素材", "开源人头扫描模型"]],
     risk: "送外卖的场景用了与当地背景不搭的开源头像。",
     sources: [ride, m4], bill: 93,
-    events: [["2026-11-13", "骑手穿帮", "场景顺序合理，重庆骑手的头像却来自海外开源素材。", ride]],
+    events: [["2026-11-13", "骑手穿帮", "场景顺序合理，重庆骑手的头像却来自海外开源素材。", ride, { isBoomerang: true }]],
   },
   {
     id: "kimi-3-1-pro", name: "Kimi 3.1 Pro", short: "Kimi", aliases: "月之暗面 K3 K3.1 Moonshot",
@@ -80,7 +112,7 @@ export const flagships = [
     pr: [["精细建模", "高模疑似请了 Tripo 代工。"]], tags: ["折叠车", "Tripo", "长程文档"],
     signals: scene([72, 68, 64, 85]), rows: [["同题实测", "咖啡骑行 / 出海 / 送外卖"], ["进步场景", "金融、长程文档"]],
     risk: "凭空刷道具，宣传片未显式区分插件产出，高峰期排队明显。",
-    sources: [ride], events: [["2026-11-13", "宣传片穿帮", "主角凭空掏车，精细建模疑似调用 Tripo。", ride]],
+    sources: [ride], events: [["2026-11-13", "宣传片穿帮", "主角凭空掏车，精细建模疑似调用 Tripo。", ride, { isBoomerang: true }]],
   },
   {
     id: "happywan", name: "阿里 HappyWan", short: "HappyWan", aliases: "快乐系列 阿里巴巴",
@@ -91,7 +123,7 @@ export const flagships = [
     pr: [["长镜头调度", "一镜走到底，没拿遮罩挡镜头。"]], tags: ["一镜到底", "三分之一价"],
     signals: [["相对价格", 1, 3]], rows: [["价格参照", "Seedance 2.5"], ["运镜", "连续长镜头，未见遮罩切换"]],
     risk: "对照集中在长镜头与价格，其他任务未披露。",
-    sources: [wan], events: [["2026-12-09", "嘴硬真香", "本来打算跳过，实测长镜头连贯，价格约为 Seedance 2.5 的三分之一。", wan]],
+    sources: [wan], events: [["2026-12-09", "嘴硬真香", "本来打算跳过，实测长镜头连贯，价格约为 Seedance 2.5 的三分之一。", wan, { isBoomerang: true }]],
   },
   {
     id: "bytedance-seed", name: "字节 Seed", short: "Seed", aliases: "ByteDance 梁汝波 字节跳动",
@@ -115,29 +147,110 @@ export const flagships = [
     risk: "前端场景单列，逐题通过数未披露。",
     sources: [qwen], events: [["2026-11-10", "同题交卷", "除前端场景外，实测与 K3 处于同一水平。", qwen]],
   },
-].map(item => ({ ...item, score: computeDeterministicScore(item) }));
+].map(item => ({
+  ...item, score: computeDeterministicScore(item), sourceType: item.sourceType ?? inferSourceType(item.sources[0]),
+  sources: item.sources.map(typedSource),
+  events: item.events.map(([date, title, text, source, meta]) => {
+    const link = typedSource(source);
+    return [date, title, text, link, { ...meta, sourceType: meta?.sourceType ?? item.sourceType ?? link.sourceType }];
+  }),
+}));
 
 export function buildAllAifindEntities(nodes, verdicts) {
   const ratings = new Map(verdicts.map(entry => [entry.nodeId, entry]));
   return flagships.concat(nodes.map(node => {
     const verdict = ratings.get(node.id);
-    const research = getNodeResearch(node);
+    const research = typedSource(getNodeResearch(node));
     const sources = [research, ...(research.references || []), verdict?.source, ...(verdict?.communitySources || [])].filter(Boolean);
     const data = node.summary || facts[node.id].summary;
     const tierLabel = verdict ? getVerdictTier(verdict.tier).label : "未评级";
-    const events = [[research.date, "首发来源", `${node.title}（${node.family} · ${research.kind}）`, research]];
+    const sourceType = node.sourceType ?? research.sourceType;
+    const events = [[research.date, "首发来源", `${node.title}（${node.family} · ${research.kind}）`, research, { sourceType }]];
     if (verdict) {
-      events.push(["2026-11-08", "编辑核查 · " + tierLabel, verdict.evidence, verdict.source || research]);
+      events.push(["2026-11-08", "编辑核查 · " + tierLabel, verdict.evidence, typedSource(verdict.source || research)]);
     }
     return {
       id: node.id, node, verdict, name: node.title, short: node.title, aliases: node.family,
-      score: null, tier: tierLabel,
+      score: null, tier: tierLabel, sourceType,
       data, roast: verdict?.review || data, quip: verdict?.review || data,
-      tags: [node.family, node.stage], sources: [...new Map(sources.map(s => [s.url, s])).values()],
+      tags: [node.family, node.stage], sources: [...new Map(sources.map(s => [s.url, s])).values()].map(typedSource),
       rows: [["发布日期", research.date], ["分类", node.family], ["发展阶段", node.stage]],
       events,
     };
   }));
+}
+
+export const TIMELINE_CATEGORIES = {
+  all: "全部", milestone: "重磅里程碑", boomerang: "回旋镖打脸",
+  opensource: "开源转折", model: "模型发布", agent: "Coding Agent",
+};
+
+const vendorRules = [
+  [/minimax/i, "MiniMax"], [/anthropic|claude/i, "Anthropic"],
+  [/^auto-gpt/i, "Auto-GPT"], [/openai|gpt|codex|^o[134]\b|deep research/i, "OpenAI"],
+  [/kimi|moonshot/i, "Kimi"], [/deepseek/i, "DeepSeek"],
+  [/google|gemini|antigravity|alphacode|alphaevolve/i, "Google"],
+  [/cursor/i, "Cursor"], [/^github|copilot/i, "GitHub"], [/qwen|通义|阿里|qoder/i, "阿里"],
+  [/字节|trae|bytedance/i, "字节"], [/glm|zcode/i, "智谱"], [/grok/i, "xAI"],
+  [/replit/i, "Replit"], [/meta (muse|ranking)|code llama/i, "Meta"], [/kiro|amazon/i, "AWS"],
+];
+
+function vendorFor(name, source) {
+  return vendorRules.find(([pattern]) => pattern.test(name))?.[1]
+    ?? vendorRules.find(([pattern]) => pattern.test(source.label))?.[1] ?? "其他";
+}
+
+const vendors = [...flagships.map(entity => vendorFor(entity.name, entity.sources[0])),
+  ...nodes.map(node => vendorFor(node.title, getNodeResearch(node)))];
+export const TIMELINE_VENDORS = ["全部", ...Object.entries(Object.groupBy(vendors, vendor => vendor))
+  .filter(([vendor, items]) => vendor !== "其他" && items.length > 1)
+  .sort((left, right) => right[1].length - left[1].length).map(([vendor]) => vendor)];
+
+function nodeCategory(node, source) {
+  if (node.section === "models") return "model";
+  if (node.section === "products") {
+    return /Personal Agent|Work Agent|ChatGPT/.test(node.family) || node.title === "ChatGPT" ? "product" : "agent";
+  }
+  return source.sourceType === "github" ? "opensource" : "tech";
+}
+
+export function buildTimelineEvents(entities) {
+  return entities.flatMap(entity => {
+    const { node } = entity;
+    const records = node ? entity.events.slice(0, 1) : entity.events.filter(([date]) => /^\d{4}-\d{2}-\d{2}$/.test(date));
+    return records.map(([date, label, text, source, meta = {}]) => {
+      const isBoomerang = meta.isBoomerang ?? false;
+      const category = meta.category ?? (node ? nodeCategory(node, source) : isBoomerang ? "boomerang" : "milestone");
+      return {
+        id: `${entity.id}:${date}:${label}`, entityId: entity.id, entity,
+        date, year: date.slice(0, 4), ym: date.slice(0, 7),
+        title: node ? entity.name : `${entity.name} · ${label}`,
+        summaryData: node ? entity.data : text, summaryRoast: meta.summaryRoast ?? entity.quip,
+        category, vendor: entity.vendor ?? vendorFor(entity.name, source),
+        isMilestone: !node || ["夯", "顶级"].includes(entity.tier), isBoomerang,
+        sourceType: meta.sourceType ?? entity.sourceType ?? inferSourceType(source), source,
+      };
+    });
+  }).sort((left, right) => right.date.localeCompare(left.date));
+}
+
+export function filterTimelineEvents(events, {
+  newestFirst = true, milestonesOnly = true, category = "all", vendor = "全部", sourceType = "all", query = "",
+} = {}) {
+  const term = query.trim().toLowerCase();
+  const matches = events.filter(event => {
+    if (milestonesOnly && !event.isMilestone) return false;
+    if (vendor !== "全部" && event.vendor !== vendor) return false;
+    if (sourceType !== "all" && event.sourceType !== sourceType) return false;
+    if (category === "milestone" && !event.isMilestone) return false;
+    if (category === "boomerang" && !event.isBoomerang) return false;
+    if (category === "opensource" && event.category !== "opensource" && event.sourceType !== "github"
+      && !(event.entity.node && /开源/.test(event.title + event.summaryData))) return false;
+    if (["model", "agent"].includes(category) && event.category !== category) return false;
+    return !term || [event.title, event.summaryData, event.summaryRoast, event.vendor, event.entity.aliases, event.date, event.source.label]
+      .join(" ").toLowerCase().includes(term);
+  });
+  return newestFirst ? matches : matches.reverse();
 }
 
 export const presets = [

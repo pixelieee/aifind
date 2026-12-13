@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, Fire, MagnifyingGlass, PaperPlaneRight, Pause, Play, Sword, X, ChatsCircle } from "@phosphor-icons/react";
-import { comments, flagships, headlines, searchEntities } from "./aifindData.js";
-import { Logo } from "./shared.jsx";
+import { comments, flagships, headlines, matchesSourceType, searchEntities } from "./aifindData.js";
+import { Logo, SourceBadge, SourceFilter } from "./shared.jsx";
 
 const lists = [
   ["本周最挨骂", Fire, [
@@ -82,10 +82,11 @@ function Ticker() {
   </div>;
 }
 
-export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict }) {
+export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict, sourceType, setSourceType }) {
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState(0);
   const lead = headlines[page];
+  const focus = flagships.filter(entity => matchesSourceType(entity, sourceType));
   const roast = mode === "roast";
   return <main className="af af-home">
     <section className="af-lead">
@@ -119,11 +120,14 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
           </button>;
         })}
       </section>)}</div>
-    <div className="af-section"><h2>焦点档案</h2><small>07 / {entities.length}</small><button onClick={() => archive()}>全量图鉴 <ArrowRight /></button></div>
-    <div className="af-grid">{flagships.map(e =>
+    <div className="af-section"><h2>焦点档案</h2><small>{focus.length} / {flagships.length}</small>
+      <SourceFilter value={sourceType} onChange={setSourceType} />
+      <button onClick={() => archive()}>全量图鉴 <ArrowRight /></button></div>
+    {!focus.length && <p>焦点档案暂无这类信源。<button onClick={() => archive()}>去图鉴查找 ↗</button></p>}
+    <div className="af-grid">{focus.map(e =>
       <article className="af-card af-paper" key={e.id}>
         <button className="af-identity" onClick={() => dossier(e.id)}><Logo entity={e} /><span><b>{e.name}</b><small>{e.tier}</small></span><strong>{e.score}</strong></button>
-        <p>{roast ? e.quip : e.data}</p>
+        <p><SourceBadge type={sourceType === "all" ? e.sourceType : sourceType} /> {roast ? e.quip : e.data}</p>
         <div className="af-actions">
           <button onClick={() => dossier(e.id)}><MagnifyingGlass /> 查档案</button>
           <button onClick={() => duel(e.id)}><Sword /> 拉对线</button>

@@ -1,0 +1,126 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import nodes from "../src/nodes.json" with { type: "json" };
+import { verdicts } from "../src/verdicts.js";
+import { getPublishedDate } from "../src/nodeSources.js";
+import {
+  SOURCE_TYPES, TIMELINE_CATEGORIES, TIMELINE_VENDORS, buildAllAifindEntities,
+  buildTimelineEvents, filterTimelineEvents, inferSourceType, matchesSourceType,
+} from "../src/aifind/aifindData.js";
+
+const entities = buildAllAifindEntities(nodes, verdicts);
+const events = buildTimelineEvents(entities);
+const full = { milestonesOnly: false };
+
+test("six source badges distinguish publishers, public benchmarks, discussions and measurements", () => {
+  assert.deepEqual(SOURCE_TYPES, {
+    official: "官方实锤", github: "GitHub", benchmark: "公开榜", hn: "HN热议", lab: "自家实测", community: "社区锐评",
+  });
+  const examples = {
+    official: ["openai.com/news", "github.blog", "arxiv.org/abs/123", "www.nature.com", "www.linuxfoundation.org", "docs.example.org"],
+    github: ["github.com/org/repo", "github.com/org/repo/releases", "github.com/org/repo/issues/2", "github.com/org/repo/pull/3"],
+    benchmark: ["openrouter.ai", "livebench.ai", "www.swebench.com", "lmarena.ai", "artificialanalysis.ai", "osworld.github.io"],
+    hn: ["news.ycombinator.com/item?id=1", "www.reddit.com/r/programming"],
+    community: ["author.substack.com/p/foo", "x.com/reviewer/status/1", "example.com/?url=github.com"],
+  };
+  for (const [type, paths] of Object.entries(examples)) {
+    for (const path of paths) assert.equal(inferSourceType({ url: `https://${path}` }), type, path);
+  }
+  assert.equal(inferSourceType({ label: "实测账单与耗时复现" }), "lab");
+  assert.equal(inferSourceType({ label: "System Card" }), "official");
+  assert.equal(inferSourceType({ label: "Research Lab Blog", url: "https://example.org/blog" }), "official");
+  assert.equal(inferSourceType({ label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite" }), "benchmark");
+  assert.equal(inferSourceType({ sourceType: "lab", url: "https://x.com/report" }), "lab");
+  for (const entity of entities) {
+    assert.ok(Object.hasOwn(SOURCE_TYPES, entity.sourceType));
+    assert.ok(entity.sources.every(source => Object.hasOwn(SOURCE_TYPES, source.sourceType)));
+    assert.ok(entity.events.every(record => Object.hasOwn(SOURCE_TYPES, record[3].sourceType)));
+  }
+});
+
+test("explicit entity and event types take priority without relabeling linked sources", () => {
+  const entity = buildAllAifindEntities([{ ...nodes[0], sourceType: "lab" }], []).at(-1);
+  assert.equal(entity.sourceType, "lab");
+  assert.equal(buildTimelineEvents([entity])[0].sourceType, "lab");
+  assert.equal(entity.sources[0].sourceType, "official");
+  const discussion = buildAllAifindEntities([{ ...nodes[1], sourceType: "hn" }], []).at(-1);
+  const mixed = buildTimelineEvents([entity, discussion]);
+  for (const sample of [entity, discussion]) {
+    assert.deepEqual(filterTimelineEvents(mixed, { ...full, sourceType: sample.sourceType }).map(event => event.entityId), [sample.id]);
+  }
+  const record = [...entity.events[0].slice(0, 4), { sourceType: "benchmark" }];
+  assert.equal(buildTimelineEvents([{ ...entity, events: [record] }])[0].sourceType, "benchmark");
+  const copilot = entities.find(item => item.id === nodes[0].id);
+  assert.ok(matchesSourceType(copilot, "hn"));
+  assert.ok(matchesSourceType(copilot, "official"));
+  assert.ok(!matchesSourceType(copilot, "lab"));
+});
+
+test("the stream retains nine dated reports and exactly one launch per node, not editorial audit dates", () => {
+  assert.equal(events.length, 301);
+  assert.equal(new Set(events.map(event => event.id)).size, events.length);
+  const reports = events.filter(event => !event.entity.node);
+  assert.equal(reports.length, 9);
+  assert.equal(new Set(reports.map(event => event.entityId)).size, 7);
+  assert.ok(reports.every(event => event.isMilestone && /^2026-1[12]/.test(event.ym)));
+  assert.equal(events.filter(event => event.date === "2026-11-08").length, 0);
+  for (const event of events) {
+    assert.equal(event.entityId, event.entity.id);
+    assert.equal(event.year, event.date.slice(0, 4));
+    assert.equal(event.ym, event.date.slice(0, 7));
+    assert.ok(event.title && event.summaryData && event.summaryRoast && event.category && event.vendor);
+    assert.ok(event.source.url && Object.hasOwn(SOURCE_TYPES, event.sourceType));
+  }
+  for (const node of nodes) {
+    const launches = events.filter(event => event.entityId === node.id);
+    assert.equal(launches.length, 1);
+    assert.equal(launches[0].date, getPublishedDate(node));
+    assert.equal(launches[0].isMilestone, ["hammer", "top"].includes(launches[0].entity.verdict?.tier));
+  }
+});
+
+test("default key frames and full chronological order leave the original stream intact", () => {
+  const dates = events.map(event => event.date);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }).map(event => event.date), [...dates].sort());
+  assert.deepEqual(filterTimelineEvents(events, full), events);
+  const keyFrames = filterTimelineEvents(events);
+  assert.equal(keyFrames.length, 41);
+  assert.equal(keyFrames[0].date, "2026-12-13");
+  assert.deepEqual(keyFrames, events.filter(event => event.isMilestone));
+  assert.deepEqual(filterTimelineEvents(events, { ...full, category: "milestone" }), keyFrames);
+});
+
+test("categories, vendors, evidence and keywords compose against the event, not the whole dossier", () => {
+  assert.deepEqual(Object.keys(TIMELINE_CATEGORIES), ["all", "milestone", "boomerang", "opensource", "model", "agent"]);
+  for (const vendor of ["MiniMax", "Anthropic", "OpenAI", "Kimi", "DeepSeek", "Google", "Cursor", "GitHub", "阿里", "字节"]) {
+    assert.ok(TIMELINE_VENDORS.includes(vendor));
+    const selected = filterTimelineEvents(events, { ...full, vendor });
+    assert.ok(selected.length && selected.every(event => event.vendor === vendor));
+  }
+  for (const category of ["agent", "model"]) {
+    const selected = filterTimelineEvents(events, { ...full, category });
+    assert.ok(selected.length && selected.every(event => event.category === category));
+  }
+  assert.deepEqual(filterTimelineEvents(events, { category: "boomerang" }), events.filter(event => event.isBoomerang));
+  const filters = { category: "opensource", vendor: "MiniMax", sourceType: "community", query: "mim 改为" };
+  assert.deepEqual(filterTimelineEvents(events, filters).map(event => event.date), ["2026-12-13"]);
+  assert.deepEqual(filterTimelineEvents(events, { ...filters, sourceType: "benchmark" }), []);
+  assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "chatgpt-6-astra"));
+  assert.equal(events.find(event => event.title === "OpenCode").sourceType, "github");
+  assert.notEqual(events.find(event => event.title === "OpenCode").vendor, "GitHub");
+  assert.notEqual(events.find(event => event.title === "ChatGPT").category, "agent");
+  for (const sourceType of Object.keys(SOURCE_TYPES)) {
+    assert.deepEqual(filterTimelineEvents(events, { ...full, sourceType }), events.filter(event => event.sourceType === sourceType));
+  }
+});
+
+test("mobile navigation has five direct tabs including timeline and verdict", () => {
+  const app = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
+  const tabs = app.match(/const mobileTabs = (.*?);/s)[1];
+  assert.deepEqual([...tabs.matchAll(/\["(\w+)", "([^"]+)"/g)].map(match => match.slice(1)), [
+    ["aifind", "发现"], ["timeline", "时间线"], ["pk", "PK"], ["verdict", "夯拉"], ["index", "图鉴"],
+  ]);
+  assert.match(app, /viewMode === "timeline" \? \(\s*<AifindTimelineView/);
+});

@@ -49,7 +49,9 @@ import { themeStore } from "./theme.js";
 import { VerdictBoard } from "./VerdictBoard.jsx";
 import { verdicts } from "./verdicts.js";
 
-import { buildAllAifindEntities, presets } from "./aifind/aifindData.js";
+import { buildAllAifindEntities, matchesSourceType, presets } from "./aifind/aifindData.js";
+import { SourceBadge, SourceFilter } from "./aifind/shared.jsx";
+import { AifindTimelineView } from "./aifind/AifindTimelineView.jsx";
 import { views, decodeRoute, encodeRoute } from "./aifind/urlState.js";
 import { AifindHomeView } from "./aifind/AifindHomeView.jsx";
 import { AifindDossierView } from "./aifind/AifindDossierView.jsx";
@@ -58,7 +60,7 @@ import { AifindShareModal } from "./aifind/AifindShareModal.jsx";
 
 const entities = buildAllAifindEntities(nodes, verdicts);
 const byId = new Map(entities.map(e => [e.id, e]));
-const mobileTabs = [["aifind", "发现", Compass], ["dossier", "档案", Article], ["pk", "PK", Sword], ["verdict", "夯拉", Fire], ["index", "图鉴", ListBullets]];
+const mobileTabs = [["aifind", "发现", Compass], ["timeline", "时间线", CalendarDots], ["pk", "PK", Sword], ["verdict", "夯拉", Fire], ["index", "图鉴", ListBullets]];
 const HAMMER_COUNT = verdicts.filter((entry) => entry.tier === "hammer").length;
 
 function readUrlState() {
@@ -222,6 +224,7 @@ export function App() {
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("all");
   const [libraryDate, setLibraryDate] = useState("");
+  const [sourceType, setSourceType] = useState("all");
   const [panoramaDate, setPanoramaDate] = useState("");
   const [developmentStage, setDevelopmentStage] = useState("all");
   const [family, setFamily] = useState("all");
@@ -325,7 +328,7 @@ export function App() {
       const matchesDate = matchesCalendarDate(getPublishedDate(node), libraryDate);
       const matchesDevelopment = developmentStage === "all" || getDevelopmentStage(node).id === developmentStage;
       const matchesFamily = family === "all" || node.family === family;
-      return matchesSearch(node, query) && matchesSection && matchesDate && matchesDevelopment && matchesFamily;
+      return matchesSearch(node, query) && matchesSection && matchesDate && matchesDevelopment && matchesFamily && matchesSourceType(byId.get(node.id), sourceType);
     });
 
     return result.sort((a, b) => {
@@ -333,7 +336,7 @@ export function App() {
       if (byDate !== 0) return newestFirst ? -byDate : byDate;
       return a.title.localeCompare(b.title, "zh-CN");
     });
-  }, [query, section, libraryDate, developmentStage, family, newestFirst]);
+  }, [query, section, libraryDate, developmentStage, family, newestFirst, sourceType]);
 
   const panoramaCandidates = useMemo(() => nodes.filter((node) =>
     matchesSearch(node, query) && (section === "all" || node.section === section)
@@ -341,8 +344,8 @@ export function App() {
   ), [query, section, developmentStage]);
   const panoramaCalendarDates = useMemo(() => panoramaCandidates.map(getPublishedDate), [panoramaCandidates]);
   const calendarDates = useMemo(() => panoramaCandidates.filter((node) =>
-    family === "all" || node.family === family
-  ).map(getPublishedDate), [panoramaCandidates, family]);
+    (family === "all" || node.family === family) && matchesSourceType(byId.get(node.id), sourceType)
+  ).map(getPublishedDate), [panoramaCandidates, family, sourceType]);
 
   const libraryPageCount = Math.max(1, Math.ceil(filteredNodes.length / LIBRARY_PAGE_SIZE));
   const pagedNodes = useMemo(
@@ -350,7 +353,7 @@ export function App() {
     [filteredNodes, libraryPage],
   );
 
-  useEffect(() => setLibraryPage(1), [query, section, libraryDate, developmentStage, family, newestFirst]);
+  useEffect(() => setLibraryPage(1), [query, section, libraryDate, developmentStage, family, newestFirst, sourceType]);
 
   const displayedSections = useMemo(
     () => (section === "all" ? sections : sections.filter((item) => item.id === section)),
@@ -805,6 +808,7 @@ export function App() {
   };
 
   const resetFilters = () => {
+    setSourceType("all");
     setQuery("");
     setSection("all");
     setLibraryDate("");
@@ -893,11 +897,13 @@ export function App() {
         </div>
       </header>
       <nav className="af-bottom" aria-label="底部导航">
-        {mobileTabs.map(([key, label, Icon]) => <button key={key} aria-current={viewMode === key ? "page" : undefined} onClick={key === "share" ? shareCurrent : () => setViewMode(key)}><Icon size={20} />{label}</button>)}
+        {mobileTabs.map(([key, label, Icon]) => <button key={key} aria-current={viewMode === key ? "page" : undefined} onClick={() => setViewMode(key)}><Icon size={20} />{label}</button>)}
       </nav>
 
       {viewMode === "aifind" ? (
-        <AifindHomeView {...features} />
+        <AifindHomeView {...features} sourceType={sourceType} setSourceType={setSourceType} />
+      ) : viewMode === "timeline" ? (
+        <AifindTimelineView entities={entities} dossier={dossier} mode={mode} mobile={isMobileTimeline} openPanorama={() => navigate("panorama")} />
       ) : viewMode === "dossier" ? (
         <AifindDossierView key={entity} {...features} />
       ) : viewMode === "pk" ? (
@@ -937,7 +943,7 @@ export function App() {
           <section className="library-results">
             <header className="library-results-head">
               <p>{calendarSelectionLabel(libraryDate)} · {section === "all" ? "全部方向" : sectionMap[section].label}{developmentStage === "all" ? "" : ` · ${getDevelopmentStages(section).find((item) => item.id === developmentStage)?.label}`}{family === "all" ? "" : ` · ${family}`}</p>
-              <small>第 {libraryPage} / {libraryPageCount} 页</small>
+              <div className="af-index-filters"><SourceFilter value={sourceType} onChange={setSourceType} /><small>第 {libraryPage} / {libraryPageCount} 页</small></div>
             </header>
             {filteredNodes.length > 0 ? (
               <>
@@ -946,9 +952,9 @@ export function App() {
                     const publishedDate = getPublishedDate(node);
                     const research = getNodeResearch(node);
                     return (
-                      <button key={node.id} className={`library-node-card ${selected?.id === node.id ? "selected" : ""}`} onClick={() => setSelected(node)} aria-pressed={selected?.id === node.id} aria-label={`${publishedDate} ${node.title}，点击查看详情与来源`}>
+                      <button key={node.id} className={`library-node-card ${selected?.id === node.id ? "selected" : ""}`} onClick={() => dossier(node.id)} aria-label={`${publishedDate} ${node.title}，查看实体档案与来源`}>
                         <span className="library-card-top">{hasBrandMark(node) ? <BrandMark node={node} /> : <ResearchMark node={node} />}<span className="library-card-meta"><strong>{node.title}</strong><small>{node.section === "tech" ? "技术节点" : getBrandName(node)}</small></span><ArrowRight size={18} aria-hidden="true" /></span>
-                        <span className="library-card-classification"><span className={`track-badge ${node.section}`}><i />{sectionMap[node.section].label}</span><time dateTime={publishedDate}>{publishedDate}</time></span>
+                        <span className="library-card-classification"><span className={`track-badge ${node.section}`}><i />{sectionMap[node.section].label}</span><SourceBadge type={sourceType === "all" ? byId.get(node.id).sourceType : sourceType} /><time dateTime={publishedDate}>{publishedDate}</time></span>
                         <span className="library-card-body"><small>{getNodeSummary(node)}</small></span>
                         <span className="library-card-foot"><span>{node.family}</span><small>{research.kind} · {getDevelopmentStage(node).short}</small></span>
                       </button>
@@ -965,7 +971,7 @@ export function App() {
           </section>
         </main>
       ) : viewMode === "verdict" ? (
-        <VerdictBoard nodes={nodes} selected={selected} onSelect={setSelected} onOpenLibrary={() => setViewMode("index")} />
+        <VerdictBoard nodes={nodes} selected={selected} onSelect={node => dossier(node.id)} onOpenLibrary={() => setViewMode("index")} />
       ) : (
         <main className={`panorama-page ${isMobileTimeline ? "mobile-timeline-page" : ""}`}>
           <div className="panorama-toolbar">

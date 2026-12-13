@@ -1,6 +1,6 @@
 import { Camera, Sword } from "@phosphor-icons/react";
 import { bills, scoreLabel, totalPenalty } from "./aifindData.js";
-import { Logo, Picker, Source, useLocalVote } from "./shared.jsx";
+import { Logo, Picker, Source, SourceBadge, useLocalVote } from "./shared.jsx";
 import { AifindRadar } from "./AifindRadar.jsx";
 
 function Reactions({ id }) {
@@ -30,7 +30,9 @@ function Report({ entity: e, mode }) {
       {e.verdict?.opposition && <p><b>反方　</b>{e.verdict.opposition}</p>}
       <div className="af-tags">{e.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>
     </>}
-    <div className="af-links">{e.sources.map(s => <Source key={s.url} source={s} />)}</div>
+    <div className="af-links">{e.sources.map(source => <span key={source.url}>
+      <SourceBadge type={source.sourceType} /> <Source source={source} />
+    </span>)}</div>
   </section>;
 }
 
@@ -55,8 +57,8 @@ export function AifindDossierView({ entity: e, entities, mode, dossier, duel, sh
     </div>
     <section className="af-paper af-panel">
       <h2>{e.node ? "来源时间线" : "回旋镖打脸时间轴"}</h2>
-      <div className="af-events">{e.events.map(([date, type, text, source]) =>
-        <details key={date}><summary><time>{date}</time> {type}</summary><p>{text} <Source source={source} /></p></details>)}</div>
+      <div className="af-events">{e.events.map(([date, type, text, source, meta]) =>
+        <details key={date + type}><summary><time>{date}</time> {type} <SourceBadge type={meta?.sourceType ?? source.sourceType} /></summary><p>{text} <Source source={source} /></p></details>)}</div>
     </section>
     <Reactions key={e.id} id={e.id} />
   </main>;

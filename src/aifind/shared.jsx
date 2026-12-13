@@ -3,7 +3,7 @@ import Alibaba from "@lobehub/icons/es/Alibaba/components/Color.js";
 import ByteDance from "@lobehub/icons/es/ByteDance/components/Color.js";
 import Anthropic from "@lobehub/icons/es/Anthropic/components/Mono.js";
 import { BrandMark, hasBrandMark } from "../brandAssets.jsx";
-import { scoreLabel } from "./aifindData.js";
+import { SOURCE_TYPES, scoreLabel } from "./aifindData.js";
 
 const marks = { happywan: Alibaba, "bytedance-seed": ByteDance, anthropic: Anthropic };
 export function Logo({ entity }) {
@@ -19,6 +19,17 @@ export function Picker({ entities, label, value, exclude, onPick }) {
       {entities.filter(e => (e.node ? e.verdict ? 1 : 2 : 0) === i).map(e =>
         <option key={e.id} value={e.id} disabled={e.id === exclude}>{e.name} · {scoreLabel(e)}{e.node && " · " + e.node.date}</option>)}
     </optgroup>)}
+  </select>;
+}
+
+export function SourceBadge({ type }) {
+  return <span className="af-source-badge" data-source={type}>{SOURCE_TYPES[type]}</span>;
+}
+
+export function SourceFilter({ value, onChange }) {
+  return <select className="af-source-filter" aria-label="按信源筛选" value={value} onChange={event => onChange(event.target.value)}>
+    <option value="all">全部信源</option>
+    {Object.entries(SOURCE_TYPES).map(([type, label]) => <option key={type} value={type}>{label}</option>)}
   </select>;
 }
 
