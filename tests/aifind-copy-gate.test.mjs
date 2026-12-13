@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { AI_SLOP_BLACKLIST, flagships, presets, buildDuelPair } from "../src/aifind/aifindData.js";
+
+const root = new URL("../src/aifind/", import.meta.url);
+const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile());
+const internal = /内部流程|工作树|验收门禁|待上线|占位文案|系统提示词|提示词模板|开发阶段|机器人生成|\bbot\b|任务指令|测试账号|API[_ -]?KEY|Bearer\s+[\w.-]+/i;
+
+test("scan all feature sources for canned language and internal copy", () => {
+  assert.ok(files.some(f => f.name === "aifindData.js"));
+  for (const f of files) {
+    const source = readFileSync(f.parentPath + "/" + f.name, "utf8");
+    assert.doesNotMatch(source, AI_SLOP_BLACKLIST, f.name);
+    assert.doesNotMatch(source, internal, f.name);
+    for (const line of source.split("\n")) assert.ok((line.match(/——/g) || []).length <= 1, f.name);
+  }
+});
+
+test("review paragraphs stay within one dash and contain no process notes", () => {
+  const pairs = presets.map(ids => buildDuelPair(...ids.map(id => flagships.find(e => e.id === id))));
+  for (const { roast } of [...flagships, ...pairs]) {
+    assert.doesNotMatch(roast, AI_SLOP_BLACKLIST);
+    assert.doesNotMatch(roast, internal);
+    for (const paragraph of roast.split("\n")) assert.ok((paragraph.match(/——?/g) || []).length <= 1);
+  }
+});
+
+test("feature styles use warm paper, ink and flat colors in both themes", () => {
+  const css = files.filter(f => f.name.endsWith(".css")).map(f => readFileSync(f.parentPath + "/" + f.name, "utf8")).join("\n");
+  assert.match(css, /--paper:\s*#fffdf7/i);
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.doesNotMatch(css, /gradient\s*\(|neon|#(?:0[0-9a-f]){2}2[0-9a-f]|#(?:8b5cf6|7c3aed|a855f7)|text-shadow/i);
+});

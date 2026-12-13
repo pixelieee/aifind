@@ -1,0 +1,63 @@
+import { Camera, Sword } from "@phosphor-icons/react";
+import { bills, scoreLabel, totalPenalty } from "./aifindData.js";
+import { Logo, Picker, Source, useLocalVote } from "./shared.jsx";
+import { AifindRadar } from "./AifindRadar.jsx";
+
+function Reactions({ id }) {
+  const [choice, vote, note] = useLocalVote("aifind:reaction:" + id, -1);
+  return <section className="af-panel af-paper">
+    <h2>你怎么看？ <small>{note} · 四选一</small></h2>
+    <div className="af-reactions">{["😋 真香", "😤 被坑了", "🍿 坐等打脸", "🚑 建议进 ICU"].map((label, i) =>
+      <button key={label} onClick={() => vote(i)} aria-pressed={choice === i}>{label} · {choice === i ? 100 : 0}%
+        <progress aria-label={label} value={Number(choice === i)} max="1" /></button>)}</div>
+  </section>;
+}
+
+function Report({ entity: e, mode }) {
+  return <section className="af-panel af-paper">
+    {mode === "data" ? <>
+      <h2>{e.node ? "图鉴记录" : "冷峻实测数据"}</h2><p>{e.data}</p>
+      {e.bill && <table><caption>MiuLifeBench · 单轮账单</caption><tbody>{bills.map(([name, price]) =>
+        <tr key={name} className={price === e.bill ? "af-highlight" : ""}><th>{name}</th><td>{price} 元</td></tr>)}</tbody></table>}
+      {!e.node && <table><tbody>{e.rows.map(([label, value]) => <tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table>}
+      {e.verdict && <p><b>硬证据　</b>{e.verdict.evidence}</p>}
+    </> : <>
+      <h2>{e.node ? "从夯到拉" : "葬AI 毒舌锐评"}</h2>
+      {!e.node && <strong className="af-highlight">硬分快照 · {e.score}（锐评不改分）</strong>}
+      {e.node && !e.verdict && <small>暂未收录独立锐评</small>}
+      <p>{e.roast}</p>
+      {e.pr && <table><caption>公关黑话直译</caption><tbody>{e.pr.map(([term, text]) => <tr key={term}><th>{term}</th><td>{text}</td></tr>)}</tbody></table>}
+      {e.verdict?.opposition && <p><b>反方　</b>{e.verdict.opposition}</p>}
+      <div className="af-tags">{e.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>
+    </>}
+    <div className="af-links">{e.sources.map(s => <Source key={s.url} source={s} />)}</div>
+  </section>;
+}
+
+export function AifindDossierView({ entity: e, entities, mode, dossier, duel, share, archive }) {
+  return <main className="af af-file">
+    <div className="af-filebar"><b>实体档案</b><Picker label="切换实体" entities={entities} value={e.id} onPick={dossier} /></div>
+    <header className="af-paper af-profile">
+      <Logo entity={e} />
+      <div><h1>{e.name}</h1><b>{e.tier}</b></div>
+      {!e.node && <><strong>{scoreLabel(e)}</strong>
+        <div>基础分 {e.baseScore.toFixed(1)} − 扣分 {totalPenalty(e).toFixed(1)} = {e.score}<br /><small>算法复算，锐评不改分</small></div>
+        <span className="af-stamp">啪啪打脸</span></>}
+      <div className="af-actions"><button onClick={() => duel(e.id)}><Sword /> 拉它对线</button><button className="af-solid" onClick={() => share(e.id)}><Camera /> 9:16 出图</button></div>
+    </header>
+    <div className="af-split">
+      {e.node ? <section className="af-panel af-paper">
+        <h2>全量图鉴 · {e.node.date}</h2>
+        <table><tbody>{e.rows.map(([label, value]) => <tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table>
+        <button className="af-solid" onClick={() => archive(e.node)}>查看节点与演进链 ↗</button>
+      </section> : <AifindRadar entity={e} />}
+      <Report entity={e} mode={mode} />
+    </div>
+    <section className="af-paper af-panel">
+      <h2>{e.node ? "来源时间线" : "回旋镖打脸时间轴"}</h2>
+      <div className="af-events">{e.events.map(([date, type, text, source]) =>
+        <details key={date}><summary><time>{date}</time> {type}</summary><p>{text} <Source source={source} /></p></details>)}</div>
+    </section>
+    <Reactions key={e.id} id={e.id} />
+  </main>;
+}

@@ -1,0 +1,4872 @@
+[
+  {
+    "id": "node-001",
+    "date": "2021-06",
+    "year": 2021,
+    "title": "GitHub Copilot",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "01 对话与补全",
+    "x": 0.056691,
+    "y": 0.08914,
+    "w": 0.029985,
+    "h": 0.015648
+  },
+  {
+    "id": "node-002",
+    "date": "2023-03",
+    "year": 2023,
+    "title": "Copilot X",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "01 对话与补全",
+    "x": 0.153962,
+    "y": 0.089214,
+    "w": 0.0257,
+    "h": 0.015648
+  },
+  {
+    "id": "node-003",
+    "date": "2023-12",
+    "year": 2023,
+    "title": "Copilot Chat",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "01 对话与补全",
+    "x": 0.281804,
+    "y": 0.089214,
+    "w": 0.028914,
+    "h": 0.015648
+  },
+  {
+    "id": "node-004",
+    "date": "2024-07",
+    "year": 2024,
+    "title": "Cursor Composer",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "02 推理与验证",
+    "x": 0.392604,
+    "y": 0.08914,
+    "w": 0.032828,
+    "h": 0.015648
+  },
+  {
+    "id": "node-005",
+    "date": "2025-02",
+    "year": 2025,
+    "title": "GitHub Copilot Agent Mode",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "03 仓库级执行",
+    "x": 0.507751,
+    "y": 0.089111,
+    "w": 0.039226,
+    "h": 0.015648
+  },
+  {
+    "id": "node-006",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "Cursor 2.0",
+    "section": "products",
+    "family": "AI IDE / 补全",
+    "stage": "03 仓库级执行",
+    "x": 0.656234,
+    "y": 0.089214,
+    "w": 0.026848,
+    "h": 0.015648
+  },
+  {
+    "id": "node-007",
+    "date": "2022-11",
+    "year": 2022,
+    "title": "ChatGPT",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "01 对话与补全",
+    "x": 0.115987,
+    "y": 0.112686,
+    "w": 0.025362,
+    "h": 0.015648
+  },
+  {
+    "id": "node-008",
+    "date": "2023-03",
+    "year": 2023,
+    "title": "Cursor",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "01 对话与补全",
+    "x": 0.161212,
+    "y": 0.112686,
+    "w": 0.023398,
+    "h": 0.015648
+  },
+  {
+    "id": "node-009",
+    "date": "2024-04",
+    "year": 2024,
+    "title": "GitHub Copilot Workspace",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "02 推理与验证",
+    "x": 0.344304,
+    "y": 0.112583,
+    "w": 0.038561,
+    "h": 0.015648
+  },
+  {
+    "id": "node-010",
+    "date": "2024-11",
+    "year": 2024,
+    "title": "Cursor Agent",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "02 推理与验证",
+    "x": 0.456994,
+    "y": 0.112686,
+    "w": 0.029645,
+    "h": 0.015648
+  },
+  {
+    "id": "node-011",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Copilot coding agent",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "03 仓库级执行",
+    "x": 0.563439,
+    "y": 0.112583,
+    "w": 0.033637,
+    "h": 0.015648
+  },
+  {
+    "id": "node-012",
+    "date": "2025-09",
+    "year": 2025,
+    "title": "GitHub Copilot CLI",
+    "section": "products",
+    "family": "对话 / IDE",
+    "stage": "03 仓库级执行",
+    "x": 0.637672,
+    "y": 0.112612,
+    "w": 0.033681,
+    "h": 0.015648
+  },
+  {
+    "id": "node-013",
+    "date": "2023-10",
+    "year": 2023,
+    "title": "v0",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "01 对话与补全",
+    "x": 0.253398,
+    "y": 0.12834,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-014",
+    "date": "2024-04",
+    "year": 2024,
+    "title": "Amazon Q Developer",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "02 推理与验证",
+    "x": 0.344304,
+    "y": 0.128267,
+    "w": 0.035802,
+    "h": 0.015648
+  },
+  {
+    "id": "node-015",
+    "date": "2024-10",
+    "year": 2024,
+    "title": "Bolt.new",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "02 推理与验证",
+    "x": 0.440896,
+    "y": 0.12834,
+    "w": 0.025245,
+    "h": 0.015648
+  },
+  {
+    "id": "node-016",
+    "date": "2024-11",
+    "year": 2024,
+    "title": "Lovable",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "02 推理与验证",
+    "x": 0.486122,
+    "y": 0.12834,
+    "w": 0.02432,
+    "h": 0.015648
+  },
+  {
+    "id": "node-017",
+    "date": "2025-03",
+    "year": 2025,
+    "title": "Replit Agent 2",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "03 仓库级执行",
+    "x": 0.531347,
+    "y": 0.128267,
+    "w": 0.029268,
+    "h": 0.015648
+  },
+  {
+    "id": "node-018",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "Kiro",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "03 仓库级执行",
+    "x": 0.600555,
+    "y": 0.12834,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-019",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Devin 2.2",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "04 Work Agent",
+    "x": 0.741626,
+    "y": 0.12834,
+    "w": 0.025706,
+    "h": 0.015648
+  },
+  {
+    "id": "node-020",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Kiro Web",
+    "section": "products",
+    "family": "Prompt-to-App",
+    "stage": "04 Work Agent",
+    "x": 0.830753,
+    "y": 0.12834,
+    "w": 0.025658,
+    "h": 0.015648
+  },
+  {
+    "id": "node-021",
+    "date": "2024-03",
+    "year": 2024,
+    "title": "Devin",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "02 推理与验证",
+    "x": 0.328207,
+    "y": 0.151812,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-022",
+    "date": "2024-09",
+    "year": 2024,
+    "title": "Replit Agent",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "02 推理与验证",
+    "x": 0.424799,
+    "y": 0.151812,
+    "w": 0.028726,
+    "h": 0.015648
+  },
+  {
+    "id": "node-023",
+    "date": "2024-11",
+    "year": 2024,
+    "title": "Windsurf Cascade",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "02 推理与验证",
+    "x": 0.470024,
+    "y": 0.151739,
+    "w": 0.033139,
+    "h": 0.015648
+  },
+  {
+    "id": "node-024",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "JetBrains Junie",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "03 仓库级执行",
+    "x": 0.51525,
+    "y": 0.151739,
+    "w": 0.030758,
+    "h": 0.015648
+  },
+  {
+    "id": "node-025",
+    "date": "2025-06",
+    "year": 2025,
+    "title": "Lovable",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "03 仓库级执行",
+    "x": 0.581993,
+    "y": 0.151812,
+    "w": 0.024439,
+    "h": 0.015648
+  },
+  {
+    "id": "node-026",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Kiro",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "03 仓库级执行",
+    "x": 0.674797,
+    "y": 0.151812,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-027",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "Replit Agent 4",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "04 Work Agent",
+    "x": 0.801041,
+    "y": 0.151739,
+    "w": 0.029268,
+    "h": 0.015648
+  },
+  {
+    "id": "node-028",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Devin Desktop",
+    "section": "products",
+    "family": "Agent / 构建器",
+    "stage": "04 Work Agent",
+    "x": 0.860457,
+    "y": 0.151812,
+    "w": 0.030991,
+    "h": 0.015648
+  },
+  {
+    "id": "node-029",
+    "date": "2023-05",
+    "year": 2023,
+    "title": "Aider",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "01 对话与补全",
+    "x": 0.182377,
+    "y": 0.167466,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-030",
+    "date": "2023-08",
+    "year": 2023,
+    "title": "Continue",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "01 对话与补全",
+    "x": 0.227603,
+    "y": 0.167466,
+    "w": 0.025583,
+    "h": 0.015648
+  },
+  {
+    "id": "node-031",
+    "date": "2024-06",
+    "year": 2024,
+    "title": "Factory Droids",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "02 推理与验证",
+    "x": 0.376507,
+    "y": 0.167393,
+    "w": 0.029997,
+    "h": 0.015648
+  },
+  {
+    "id": "node-032",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Amp",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "03 仓库级执行",
+    "x": 0.563439,
+    "y": 0.167466,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-033",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "Amp SDK",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "03 仓库级执行",
+    "x": 0.656234,
+    "y": 0.167466,
+    "w": 0.02609,
+    "h": 0.015648
+  },
+  {
+    "id": "node-034",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Cline SDK",
+    "section": "products",
+    "family": "Repo Harness",
+    "stage": "04 Work Agent",
+    "x": 0.830753,
+    "y": 0.167466,
+    "w": 0.02662,
+    "h": 0.015648
+  },
+  {
+    "id": "node-035",
+    "date": "2023-05",
+    "year": 2023,
+    "title": "Cody",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "01 对话与补全",
+    "x": 0.182377,
+    "y": 0.190938,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-036",
+    "date": "2024-04",
+    "year": 2024,
+    "title": "SWE-agent",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "02 推理与验证",
+    "x": 0.344295,
+    "y": 0.190938,
+    "w": 0.027532,
+    "h": 0.015648
+  },
+  {
+    "id": "node-037",
+    "date": "2024-07",
+    "year": 2024,
+    "title": "Cline",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "02 推理与验证",
+    "x": 0.392604,
+    "y": 0.190938,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-038",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "OpenCode",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "03 仓库级执行",
+    "x": 0.563439,
+    "y": 0.190938,
+    "w": 0.027082,
+    "h": 0.015648
+  },
+  {
+    "id": "node-039",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Pi Coding Agent",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "03 仓库级执行",
+    "x": 0.674797,
+    "y": 0.190865,
+    "w": 0.031227,
+    "h": 0.015648
+  },
+  {
+    "id": "node-040",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "DeepSeek Harness",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "04 Work Agent",
+    "x": 0.897823,
+    "y": 0.190865,
+    "w": 0.033817,
+    "h": 0.015648
+  },
+  {
+    "id": "node-041",
+    "date": "2023-06",
+    "year": 2023,
+    "title": "Baidu Comate",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "01 对话与补全",
+    "x": 0.196576,
+    "y": 0.206574,
+    "w": 0.03053,
+    "h": 0.015648
+  },
+  {
+    "id": "node-042",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "TRAE",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "03 仓库级执行",
+    "x": 0.489188,
+    "y": 0.206574,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-043",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "Qwen Code",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "03 仓库级执行",
+    "x": 0.600555,
+    "y": 0.206574,
+    "w": 0.027998,
+    "h": 0.015648
+  },
+  {
+    "id": "node-044",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "Kimi CLI",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "03 仓库级执行",
+    "x": 0.656234,
+    "y": 0.206574,
+    "w": 0.025007,
+    "h": 0.015648
+  },
+  {
+    "id": "node-045",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Kimi Code",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "04 Work Agent",
+    "x": 0.830753,
+    "y": 0.206574,
+    "w": 0.02685,
+    "h": 0.015648
+  },
+  {
+    "id": "node-046",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "ZCode",
+    "section": "products",
+    "family": "国内开发工具",
+    "stage": "04 Work Agent",
+    "x": 0.875979,
+    "y": 0.206574,
+    "w": 0.023062,
+    "h": 0.015648
+  },
+  {
+    "id": "node-047",
+    "date": "2023-10",
+    "year": 2023,
+    "title": "通义灵码",
+    "section": "products",
+    "family": "国内 Agent 工具",
+    "stage": "01 对话与补全",
+    "x": 0.253398,
+    "y": 0.230046,
+    "w": 0.032141,
+    "h": 0.015648
+  },
+  {
+    "id": "node-048",
+    "date": "2025-04",
+    "year": 2025,
+    "title": "CodeBuddy Craft",
+    "section": "products",
+    "family": "国内 Agent 工具",
+    "stage": "03 仓库级执行",
+    "x": 0.544876,
+    "y": 0.229972,
+    "w": 0.032279,
+    "h": 0.015648
+  },
+  {
+    "id": "node-049",
+    "date": "2025-08",
+    "year": 2025,
+    "title": "Qoder",
+    "section": "products",
+    "family": "国内 Agent 工具",
+    "stage": "03 仓库级执行",
+    "x": 0.619118,
+    "y": 0.230046,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-050",
+    "date": "2026-01-27",
+    "year": 2026,
+    "title": "Kimi Agent Swarm",
+    "section": "products",
+    "family": "国内 Agent 工具",
+    "stage": "04 Work Agent",
+    "developmentStage": "orchestrate",
+    "verifiedAt": "2026-11-03",
+    "status": "Beta",
+    "summary": "让主 Agent 根据任务动态创建、分工并汇总最多 100 个子 Agent，由模型决定并行方案。",
+    "detail": "首发随 Kimi K2.5 提供；调度器通过 PARL 训练，子 Agent 保持冻结。2026-04 随 K2.6 扩展到最多 300 个子 Agent 与 4,000 余次工具调用。",
+    "research": {
+      "label": "Kimi · Agent Swarm",
+      "url": "https://www.kimi.com/en/help/agent/agent-swarm",
+      "kind": "官方文档",
+      "references": [
+        {
+          "label": "Kimi K2.5 · technical blog",
+          "url": "https://www.kimi.com/en/blog/kimi-k2-5"
+        }
+      ]
+    },
+    "x": 0.711922,
+    "y": 0.229972,
+    "w": 0.033406,
+    "h": 0.015648
+  },
+  {
+    "id": "node-051",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Qoder CN",
+    "section": "products",
+    "family": "国内 Agent 工具",
+    "stage": "04 Work Agent",
+    "x": 0.830753,
+    "y": 0.230046,
+    "w": 0.026278,
+    "h": 0.015648
+  },
+  {
+    "id": "node-052",
+    "date": "2025-02",
+    "year": 2025,
+    "title": "Claude Code",
+    "section": "products",
+    "family": "Claude Code / 产品",
+    "stage": "03 仓库级执行",
+    "x": 0.507751,
+    "y": 0.2457,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-053",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Claude Code Desktop",
+    "section": "products",
+    "family": "Claude Code / 产品",
+    "stage": "03 仓库级执行",
+    "x": 0.674797,
+    "y": 0.2457,
+    "w": 0.029148,
+    "h": 0.015648
+  },
+  {
+    "id": "node-054",
+    "date": "2026-03",
+    "year": 2026,
+    "title": "Claude Code Auto Mode",
+    "section": "products",
+    "family": "Claude Code / 产品",
+    "stage": "04 Work Agent",
+    "x": 0.771338,
+    "y": 0.2457,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-055",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "Claude Code Ultrareview",
+    "section": "products",
+    "family": "Claude Code / 产品",
+    "stage": "04 Work Agent",
+    "x": 0.817019,
+    "y": 0.2457,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-056",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Claude Code Dynamic Workflows",
+    "section": "products",
+    "family": "Claude Code / 产品",
+    "stage": "04 Work Agent",
+    "x": 0.862699,
+    "y": 0.2457,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-057",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Claude Code 平台化",
+    "section": "products",
+    "family": "Claude Code / 平台",
+    "stage": "03 仓库级执行",
+    "x": 0.56343,
+    "y": 0.269099,
+    "w": 0.028138,
+    "h": 0.015648
+  },
+  {
+    "id": "node-058",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Claude Code Agent Teams",
+    "section": "products",
+    "family": "Claude Code / 平台",
+    "stage": "04 Work Agent",
+    "x": 0.741626,
+    "y": 0.269172,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-059",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "Claude Code Ultraplan",
+    "section": "products",
+    "family": "Claude Code / 平台",
+    "stage": "04 Work Agent",
+    "x": 0.801041,
+    "y": 0.269172,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-060",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Claude Code Agent View",
+    "section": "products",
+    "family": "Claude Code / 平台",
+    "stage": "04 Work Agent",
+    "x": 0.846722,
+    "y": 0.269172,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-061",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "Claude Code 团队运行层",
+    "section": "products",
+    "family": "Claude Code / 平台",
+    "stage": "04 Work Agent",
+    "x": 0.897823,
+    "y": 0.269172,
+    "w": 0.029271,
+    "h": 0.015648
+  },
+  {
+    "id": "node-062",
+    "date": "2025-04",
+    "year": 2025,
+    "title": "OpenAI Codex CLI",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "03 仓库级执行",
+    "x": 0.536561,
+    "y": 0.284753,
+    "w": 0.033371,
+    "h": 0.015648
+  },
+  {
+    "id": "node-063",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Google Jules",
+    "section": "products",
+    "family": "Google Jules",
+    "stage": "03 仓库级执行",
+    "x": 0.582242,
+    "y": 0.284826,
+    "w": 0.029607,
+    "h": 0.015648
+  },
+  {
+    "id": "node-064",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "OpenAI Codex",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "03 仓库级执行",
+    "x": 0.647928,
+    "y": 0.284753,
+    "w": 0.029667,
+    "h": 0.015648
+  },
+  {
+    "id": "node-065",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Codex App",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "04 Work Agent",
+    "x": 0.733311,
+    "y": 0.284826,
+    "w": 0.027462,
+    "h": 0.015648
+  },
+  {
+    "id": "node-066",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Codex Remote",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "04 Work Agent",
+    "x": 0.852142,
+    "y": 0.284753,
+    "w": 0.029887,
+    "h": 0.015648
+  },
+  {
+    "id": "node-067",
+    "date": "2026-07",
+    "year": 2026,
+    "title": "Codex + ChatGPT",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "04 Work Agent",
+    "x": 0.897823,
+    "y": 0.284753,
+    "w": 0.032769,
+    "h": 0.015648
+  },
+  {
+    "id": "node-068",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Codex Cloud",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "03 仓库级执行",
+    "x": 0.56343,
+    "y": 0.308298,
+    "w": 0.029382,
+    "h": 0.015648
+  },
+  {
+    "id": "node-069",
+    "date": "2025-06",
+    "year": 2025,
+    "title": "Gemini CLI",
+    "section": "products",
+    "family": "Google Gemini CLI",
+    "stage": "03 仓库级执行",
+    "x": 0.609119,
+    "y": 0.308298,
+    "w": 0.027535,
+    "h": 0.015648
+  },
+  {
+    "id": "node-070",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Antigravity",
+    "section": "products",
+    "family": "Google Antigravity",
+    "stage": "03 仓库级执行",
+    "x": 0.674797,
+    "y": 0.308298,
+    "w": 0.027238,
+    "h": 0.015648
+  },
+  {
+    "id": "node-071",
+    "date": "2026-03",
+    "year": 2026,
+    "title": "Codex App Windows",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "04 Work Agent",
+    "x": 0.771338,
+    "y": 0.308196,
+    "w": 0.034675,
+    "h": 0.015648
+  },
+  {
+    "id": "node-072",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Antigravity CLI",
+    "section": "products",
+    "family": "Google Antigravity",
+    "stage": "04 Work Agent",
+    "x": 0.830745,
+    "y": 0.308225,
+    "w": 0.030025,
+    "h": 0.015648
+  },
+  {
+    "id": "node-073",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "Codex Platform",
+    "section": "products",
+    "family": "OpenAI Codex",
+    "stage": "04 Work Agent",
+    "x": 0.897823,
+    "y": 0.308225,
+    "w": 0.03065,
+    "h": 0.015648
+  },
+  {
+    "id": "node-074",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "OpenAI Operator",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "03 仓库级执行",
+    "x": 0.489188,
+    "y": 0.323894,
+    "w": 0.032437,
+    "h": 0.015648
+  },
+  {
+    "id": "node-075",
+    "date": "2025-03",
+    "year": 2025,
+    "title": "Manus",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "03 仓库级执行",
+    "x": 0.534878,
+    "y": 0.323894,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-076",
+    "date": "2026-01",
+    "year": 2026,
+    "title": "OpenClaw",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.711922,
+    "y": 0.323894,
+    "w": 0.026103,
+    "h": 0.015648
+  },
+  {
+    "id": "node-077",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Hermes Agent",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.757603,
+    "y": 0.323894,
+    "w": 0.029813,
+    "h": 0.015648
+  },
+  {
+    "id": "node-078",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Kimi Work",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.860457,
+    "y": 0.323894,
+    "w": 0.026175,
+    "h": 0.015648
+  },
+  {
+    "id": "node-079",
+    "date": "2025-02",
+    "year": 2025,
+    "title": "Deep Research",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "03 仓库级执行",
+    "x": 0.507751,
+    "y": 0.347366,
+    "w": 0.030774,
+    "h": 0.015648
+  },
+  {
+    "id": "node-080",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "ChatGPT agent",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "03 仓库级执行",
+    "x": 0.600555,
+    "y": 0.347366,
+    "w": 0.030766,
+    "h": 0.015648
+  },
+  {
+    "id": "node-081",
+    "date": "2026-01",
+    "year": 2026,
+    "title": "Claude Cowork",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.711922,
+    "y": 0.347366,
+    "w": 0.030884,
+    "h": 0.015648
+  },
+  {
+    "id": "node-082",
+    "date": "2026-03",
+    "year": 2026,
+    "title": "WorkBuddy",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.771338,
+    "y": 0.347366,
+    "w": 0.027514,
+    "h": 0.015648
+  },
+  {
+    "id": "node-083",
+    "date": "2026-07",
+    "year": 2026,
+    "title": "ChatGPT Work",
+    "section": "products",
+    "family": "Work Agent",
+    "stage": "04 Work Agent",
+    "x": 0.890161,
+    "y": 0.347366,
+    "w": 0.0304,
+    "h": 0.015648
+  },
+  {
+    "id": "node-084",
+    "date": "2022-11",
+    "year": 2022,
+    "title": "GPT-3.5 / ChatGPT",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "01 对话与补全",
+    "x": 0.119388,
+    "y": 0.386993,
+    "w": 0.031033,
+    "h": 0.015648
+  },
+  {
+    "id": "node-085",
+    "date": "2024-05",
+    "year": 2024,
+    "title": "GPT-4o",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "02 推理与验证",
+    "x": 0.363803,
+    "y": 0.386993,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-086",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "o3-mini",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.492599,
+    "y": 0.386993,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-087",
+    "date": "2025-04",
+    "year": 2025,
+    "title": "GPT-4.1",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.548278,
+    "y": 0.386993,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-088",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "GPT-5.1",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.678207,
+    "y": 0.386993,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-089",
+    "date": "2026-03",
+    "year": 2026,
+    "title": "GPT-5.4",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "04 Work Agent",
+    "x": 0.772472,
+    "y": 0.386993,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-090",
+    "date": "2026-07",
+    "year": 2026,
+    "title": "GPT-5.6 Sol / Terra / Luna",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "04 Work Agent",
+    "x": 0.890161,
+    "y": 0.386932,
+    "w": 0.035025,
+    "h": 0.015648
+  },
+  {
+    "id": "node-091",
+    "date": "2023-03",
+    "year": 2023,
+    "title": "GPT-4",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "01 对话与补全",
+    "x": 0.157364,
+    "y": 0.409967,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-092",
+    "date": "2024-09-12",
+    "year": 2024,
+    "title": "o1-preview",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "02 推理与验证",
+    "verifiedAt": "2026-11-03",
+    "status": "预览发布",
+    "summary": "首次把增加测试时推理计算做成公开产品，让模型在回答前投入更多步骤处理数学、代码和复杂规划。",
+    "research": {
+      "label": "OpenAI · Introducing OpenAI o1-preview",
+      "url": "https://openai.com/index/introducing-openai-o1-preview/",
+      "kind": "官方发布"
+    },
+    "x": 0.428201,
+    "y": 0.409967,
+    "w": 0.032024,
+    "h": 0.015648
+  },
+  {
+    "id": "node-093",
+    "date": "2025-04",
+    "year": 2025,
+    "title": "o3 / o4-mini",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.549867,
+    "y": 0.409967,
+    "w": 0.025294,
+    "h": 0.015648
+  },
+  {
+    "id": "node-094",
+    "date": "2025-08",
+    "year": 2025,
+    "title": "GPT-5",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.622519,
+    "y": 0.409967,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-095",
+    "date": "2025-12",
+    "year": 2025,
+    "title": "GPT-5.2",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "x": 0.69677,
+    "y": 0.409967,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-096",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "GPT-5.5",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "04 Work Agent",
+    "x": 0.804443,
+    "y": 0.409967,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-097",
+    "date": "2021-07",
+    "year": 2021,
+    "title": "Codex",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "01 对话与补全",
+    "x": 0.042836,
+    "y": 0.425381,
+    "w": 0.03195,
+    "h": 0.015648
+  },
+  {
+    "id": "node-098",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "GPT-5.1-Codex Max",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "03 仓库级执行",
+    "x": 0.674788,
+    "y": 0.425381,
+    "w": 0.034206,
+    "h": 0.015648
+  },
+  {
+    "id": "node-099",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "GPT-5.3-Codex",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "04 Work Agent",
+    "x": 0.742072,
+    "y": 0.425381,
+    "w": 0.028064,
+    "h": 0.015648
+  },
+  {
+    "id": "node-100",
+    "date": "2025-09",
+    "year": 2025,
+    "title": "GPT-5-Codex",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "03 仓库级执行",
+    "x": 0.641073,
+    "y": 0.448354,
+    "w": 0.02658,
+    "h": 0.015648
+  },
+  {
+    "id": "node-101",
+    "date": "2025-12",
+    "year": 2025,
+    "title": "GPT-5.2-Codex",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "03 仓库级执行",
+    "x": 0.693806,
+    "y": 0.448354,
+    "w": 0.028064,
+    "h": 0.015648
+  },
+  {
+    "id": "node-102",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "GPT-5.3-Codex-Spark",
+    "section": "models",
+    "family": "OpenAI · Codex 专项",
+    "stage": "04 Work Agent",
+    "x": 0.741617,
+    "y": 0.448354,
+    "w": 0.033613,
+    "h": 0.015648
+  },
+  {
+    "id": "node-103",
+    "date": "2023-07",
+    "year": 2023,
+    "title": "Claude 2",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "01 对话与补全",
+    "x": 0.214194,
+    "y": 0.463767,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-104",
+    "date": "2024-03",
+    "year": 2024,
+    "title": "Claude 3",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "02 推理与验证",
+    "x": 0.331608,
+    "y": 0.463767,
+    "w": 0.027294,
+    "h": 0.015648
+  },
+  {
+    "id": "node-105",
+    "date": "2024-10-22",
+    "year": 2024,
+    "title": "Claude 3.5 Sonnet（新版）",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "02 推理与验证",
+    "verifiedAt": "2026-11-03",
+    "status": "正式发布 / Computer Use Beta",
+    "summary": "显著加强 Coding 与工具调用，并首次让前沿模型通过截图、鼠标和键盘操作通用电脑界面，把工具使用扩展到现有 GUI 软件。",
+    "detail": "官方名称为“新版 Claude 3.5 Sonnet”，“3.6”是社区称呼。Computer Use 当时处于开发者 Beta，速度和准确率不足以承担无人值守桌面任务。",
+    "research": {
+      "label": "Anthropic · new Claude 3.5 and computer use",
+      "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Anthropic · Developing a computer use model",
+          "url": "https://www.anthropic.com/research/developing-computer-use"
+        }
+      ]
+    },
+    "x": 0.440888,
+    "y": 0.463706,
+    "w": 0.036522,
+    "h": 0.015648
+  },
+  {
+    "id": "node-106",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Claude Sonnet 4",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "03 仓库级执行",
+    "x": 0.566832,
+    "y": 0.463767,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-107",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "Claude Haiku 4.5",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "03 仓库级执行",
+    "x": 0.658511,
+    "y": 0.463767,
+    "w": 0.029651,
+    "h": 0.015648
+  },
+  {
+    "id": "node-108",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Claude Sonnet 5",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "04 Work Agent",
+    "x": 0.863859,
+    "y": 0.463767,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-109",
+    "date": "2023-11",
+    "year": 2023,
+    "title": "Claude 2.1",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "01 对话与补全",
+    "x": 0.270999,
+    "y": 0.48674,
+    "w": 0.024202,
+    "h": 0.015648
+  },
+  {
+    "id": "node-110",
+    "date": "2024-06",
+    "year": 2024,
+    "title": "Claude 3.5 Sonnet",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "02 推理与验证",
+    "x": 0.377186,
+    "y": 0.48674,
+    "w": 0.030844,
+    "h": 0.015648
+  },
+  {
+    "id": "node-111",
+    "date": "2025-02",
+    "year": 2025,
+    "title": "Claude 3.7 Sonnet",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "03 仓库级执行",
+    "x": 0.508438,
+    "y": 0.48674,
+    "w": 0.030844,
+    "h": 0.015648
+  },
+  {
+    "id": "node-112",
+    "date": "2025-09",
+    "year": 2025,
+    "title": "Claude Sonnet 4.5",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "03 仓库级执行",
+    "x": 0.638359,
+    "y": 0.48674,
+    "w": 0.030837,
+    "h": 0.015648
+  },
+  {
+    "id": "node-113",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Claude Sonnet 4.6",
+    "section": "models",
+    "family": "Anthropic · Sonnet / Haiku",
+    "stage": "04 Work Agent",
+    "x": 0.742304,
+    "y": 0.48674,
+    "w": 0.030837,
+    "h": 0.015648
+  },
+  {
+    "id": "node-114",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "Claude Opus 4",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "03 仓库级执行",
+    "x": 0.566832,
+    "y": 0.502154,
+    "w": 0.027869,
+    "h": 0.015648
+  },
+  {
+    "id": "node-115",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Claude Opus 4.5",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "03 仓库级执行",
+    "x": 0.678198,
+    "y": 0.502154,
+    "w": 0.029254,
+    "h": 0.015648
+  },
+  {
+    "id": "node-116",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "Claude Opus 4.7",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "04 Work Agent",
+    "x": 0.804452,
+    "y": 0.502154,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-117",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Claude Fable 5 / Mythos 5",
+    "section": "models",
+    "family": "Claude Fable / Mythos",
+    "series": "Claude Fable / Mythos",
+    "stage": "04 Work Agent",
+    "x": 0.860448,
+    "y": 0.502093,
+    "w": 0.035332,
+    "h": 0.015648
+  },
+  {
+    "id": "node-118",
+    "date": "2025-08",
+    "year": 2025,
+    "title": "Claude Opus 4.1",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "03 仓库级执行",
+    "x": 0.622528,
+    "y": 0.525127,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-119",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "Claude Opus 4.6",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "04 Work Agent",
+    "x": 0.745027,
+    "y": 0.525127,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-120",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Claude Opus 4.8",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "04 Work Agent",
+    "x": 0.834146,
+    "y": 0.525127,
+    "w": 0.029353,
+    "h": 0.015648
+  },
+  {
+    "id": "node-121",
+    "date": "2026-07",
+    "year": 2026,
+    "title": "Claude Opus 5",
+    "section": "models",
+    "family": "Anthropic · Opus / Fable",
+    "stage": "04 Work Agent",
+    "x": 0.893562,
+    "y": 0.525127,
+    "w": 0.027869,
+    "h": 0.015648
+  },
+  {
+    "id": "node-122",
+    "date": "2023-11",
+    "year": 2023,
+    "title": "DeepSeek-Coder",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "01 对话与补全",
+    "x": 0.270999,
+    "y": 0.540541,
+    "w": 0.029557,
+    "h": 0.015648
+  },
+  {
+    "id": "node-123",
+    "date": "2024-09",
+    "year": 2024,
+    "title": "DeepSeek-Coder-V2.5",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "02 推理与验证",
+    "x": 0.425246,
+    "y": 0.540541,
+    "w": 0.033912,
+    "h": 0.015648
+  },
+  {
+    "id": "node-124",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "DeepSeek R1",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "03 仓库级执行",
+    "x": 0.49259,
+    "y": 0.540541,
+    "w": 0.026682,
+    "h": 0.015648
+  },
+  {
+    "id": "node-125",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "DeepSeek V4 Preview",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "04 Work Agent",
+    "x": 0.804443,
+    "y": 0.540541,
+    "w": 0.033812,
+    "h": 0.015648
+  },
+  {
+    "id": "node-126",
+    "date": "2024-06",
+    "year": 2024,
+    "title": "DeepSeek-Coder-V2",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "02 推理与验证",
+    "x": 0.377641,
+    "y": 0.563514,
+    "w": 0.032428,
+    "h": 0.015648
+  },
+  {
+    "id": "node-127",
+    "date": "2024-12",
+    "year": 2024,
+    "title": "DeepSeek V3",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "02 推理与验证",
+    "x": 0.476493,
+    "y": 0.563514,
+    "w": 0.026587,
+    "h": 0.015648
+  },
+  {
+    "id": "node-128",
+    "date": "2025-12",
+    "year": 2025,
+    "title": "DeepSeek V3.2",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "03 仓库级执行",
+    "x": 0.696761,
+    "y": 0.563514,
+    "w": 0.028071,
+    "h": 0.015648
+  },
+  {
+    "id": "node-129",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "DeepSeek V4 Pro",
+    "section": "models",
+    "family": "DeepSeek",
+    "stage": "04 Work Agent",
+    "x": 0.923274,
+    "y": 0.563514,
+    "w": 0.030047,
+    "h": 0.015648
+  },
+  {
+    "id": "node-130",
+    "date": "2024-11",
+    "year": 2024,
+    "title": "Qwen2.5-Coder 32B",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "02 推理与验证",
+    "x": 0.458127,
+    "y": 0.578928,
+    "w": 0.032119,
+    "h": 0.015648
+  },
+  {
+    "id": "node-131",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "Kimi K2",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "03 仓库级执行",
+    "x": 0.603957,
+    "y": 0.578928,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-132",
+    "date": "2025-09",
+    "year": 2025,
+    "title": "Qwen3-Next",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "03 仓库级执行",
+    "x": 0.642662,
+    "y": 0.578928,
+    "w": 0.025697,
+    "h": 0.015648
+  },
+  {
+    "id": "node-133",
+    "date": "2026-01",
+    "year": 2026,
+    "title": "Kimi K2.5",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "04 Work Agent",
+    "x": 0.715315,
+    "y": 0.578928,
+    "w": 0.023509,
+    "h": 0.015648
+  },
+  {
+    "id": "node-134",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "Qwen3.8-Max",
+    "dateNote": "日期待核：暂保留原资料的 2026-08-28；服务更新记录在 8 月 3 日已出现该模型，尚需区分首发、预览与正式开放。",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "04 Work Agent",
+    "x": 0.923274,
+    "y": 0.578928,
+    "w": 0.026777,
+    "h": 0.015648
+  },
+  {
+    "id": "node-135",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "Kimi K1.5",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "03 仓库级执行",
+    "x": 0.49259,
+    "y": 0.601901,
+    "w": 0.023509,
+    "h": 0.015648
+  },
+  {
+    "id": "node-136",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "Qwen3-Coder",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "03 仓库级执行",
+    "x": 0.603957,
+    "y": 0.601901,
+    "w": 0.026983,
+    "h": 0.015648
+  },
+  {
+    "id": "node-137",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Kimi K2 Thinking",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "03 仓库级执行",
+    "x": 0.678198,
+    "y": 0.601901,
+    "w": 0.029837,
+    "h": 0.015648
+  },
+  {
+    "id": "node-138",
+    "date": "2026-07",
+    "year": 2026,
+    "title": "Kimi K3",
+    "section": "models",
+    "family": "Qwen / Kimi",
+    "stage": "04 Work Agent",
+    "x": 0.893562,
+    "y": 0.601901,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-139",
+    "date": "2025-07",
+    "year": 2025,
+    "title": "GLM-4.5",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "03 仓库级执行",
+    "x": 0.603957,
+    "y": 0.617315,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-140",
+    "date": "2025-12",
+    "year": 2025,
+    "title": "GLM-4.7",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "03 仓库级执行",
+    "x": 0.696761,
+    "y": 0.617315,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-141",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "GLM-5",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.745027,
+    "y": 0.617315,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-142",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "GLM-5.1",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.804443,
+    "y": 0.617315,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-143",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "GLM-5.3",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.923274,
+    "y": 0.617315,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-144",
+    "date": "2025-09",
+    "year": 2025,
+    "title": "GLM-4.6",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "03 仓库级执行",
+    "x": 0.641073,
+    "y": 0.640288,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-145",
+    "date": "2025-12",
+    "year": 2025,
+    "title": "MiniMax M2.1",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "03 仓库级执行",
+    "x": 0.696761,
+    "y": 0.640288,
+    "w": 0.026879,
+    "h": 0.015648
+  },
+  {
+    "id": "node-146",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "MiniMax M2.5",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.745027,
+    "y": 0.640288,
+    "w": 0.026879,
+    "h": 0.015648
+  },
+  {
+    "id": "node-147",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "GLM-5.2",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.863859,
+    "y": 0.640288,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-148",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "GLM-5.3-Flash",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 Work Agent",
+    "x": 0.923274,
+    "y": 0.640288,
+    "w": 0.027659,
+    "h": 0.015648
+  },
+  {
+    "id": "node-149",
+    "date": "2022-02",
+    "year": 2022,
+    "title": "AlphaCode",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "01 对话与补全",
+    "x": 0.076328,
+    "y": 0.655702,
+    "w": 0.024734,
+    "h": 0.015648
+  },
+  {
+    "id": "node-150",
+    "date": "2024-02",
+    "year": 2024,
+    "title": "Gemini 1.5 Pro",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "02 推理与验证",
+    "x": 0.315511,
+    "y": 0.655702,
+    "w": 0.027862,
+    "h": 0.015648
+  },
+  {
+    "id": "node-151",
+    "date": "2024-12",
+    "year": 2024,
+    "title": "Gemini 2.0",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "02 推理与验证",
+    "x": 0.476493,
+    "y": 0.655702,
+    "w": 0.024401,
+    "h": 0.015648
+  },
+  {
+    "id": "node-152",
+    "date": "2025-11",
+    "year": 2025,
+    "title": "Gemini 3",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "03 仓库级执行",
+    "x": 0.678198,
+    "y": 0.655702,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-153",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Gemini 3.5 Flash",
+    "section": "models",
+    "family": "Google Gemini Flash",
+    "series": "Google Gemini Flash",
+    "stage": "04 Work Agent",
+    "x": 0.834146,
+    "y": 0.655702,
+    "w": 0.029545,
+    "h": 0.015648
+  },
+  {
+    "id": "node-154",
+    "date": "2023-08",
+    "year": 2023,
+    "title": "Code Llama",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "01 对话与补全",
+    "x": 0.228384,
+    "y": 0.678675,
+    "w": 0.025488,
+    "h": 0.015648
+  },
+  {
+    "id": "node-155",
+    "date": "2025-03",
+    "year": 2025,
+    "title": "Gemini 2.5 Pro",
+    "section": "models",
+    "family": "Google / 其他模型",
+    "stage": "03 仓库级执行",
+    "x": 0.529715,
+    "y": 0.678675,
+    "w": 0.027862,
+    "h": 0.015648
+  },
+  {
+    "id": "node-156",
+    "date": "2021-07",
+    "year": 2021,
+    "title": "Codex / HumanEval",
+    "section": "tech",
+    "family": "代码建模 / 真实评测",
+    "stage": "01 对话与补全",
+    "x": 0.056683,
+    "y": 0.720397,
+    "w": 0.032534,
+    "h": 0.015648
+  },
+  {
+    "id": "node-157",
+    "date": "2022-04",
+    "year": 2022,
+    "title": "InCoder / FIM",
+    "section": "tech",
+    "family": "代码建模 / 真实评测",
+    "stage": "01 对话与补全",
+    "x": 0.102363,
+    "y": 0.720397,
+    "w": 0.027073,
+    "h": 0.015648
+  },
+  {
+    "id": "node-158",
+    "date": "2023-03",
+    "year": 2023,
+    "title": "RepoCoder",
+    "section": "tech",
+    "family": "代码建模 / 真实评测",
+    "stage": "01 对话与补全",
+    "x": 0.153954,
+    "y": 0.720397,
+    "w": 0.025359,
+    "h": 0.015648
+  },
+  {
+    "id": "node-159",
+    "date": "2023-10",
+    "year": 2023,
+    "title": "SWE-bench",
+    "section": "tech",
+    "family": "代码建模 / 真实评测",
+    "stage": "01 对话与补全",
+    "x": 0.253389,
+    "y": 0.720397,
+    "w": 0.025664,
+    "h": 0.015648
+  },
+  {
+    "id": "node-160",
+    "date": "2022-02",
+    "year": 2022,
+    "title": "AlphaCode",
+    "section": "tech",
+    "family": "代码建模 / 真实评测",
+    "stage": "01 对话与补全",
+    "x": 0.072917,
+    "y": 0.743869,
+    "w": 0.025086,
+    "h": 0.015648
+  },
+  {
+    "id": "node-161",
+    "date": "2022-10",
+    "year": 2022,
+    "title": "ReAct",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "01 对话与补全",
+    "x": 0.111194,
+    "y": 0.761483,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-162",
+    "date": "2023-05",
+    "year": 2023,
+    "title": "Voyager",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "01 对话与补全",
+    "x": 0.182369,
+    "y": 0.761483,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-163",
+    "date": "2024-02",
+    "year": 2024,
+    "title": "CodeAct",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "02 推理与验证",
+    "x": 0.312101,
+    "y": 0.761483,
+    "w": 0.023036,
+    "h": 0.015648
+  },
+  {
+    "id": "node-164",
+    "date": "2024-11",
+    "year": 2024,
+    "title": "MCP",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "02 推理与验证",
+    "x": 0.456985,
+    "y": 0.761483,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-165",
+    "date": "2023-03",
+    "year": 2023,
+    "title": "Reflexion",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "01 对话与补全",
+    "x": 0.153954,
+    "y": 0.784955,
+    "w": 0.023739,
+    "h": 0.015648
+  },
+  {
+    "id": "node-166",
+    "date": "2023-06",
+    "year": 2023,
+    "title": "Function Calling",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "01 对话与补全",
+    "x": 0.199634,
+    "y": 0.784955,
+    "w": 0.029802,
+    "h": 0.015648
+  },
+  {
+    "id": "node-167",
+    "date": "2024-04",
+    "year": 2024,
+    "title": "SWE-agent / ACI",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "02 推理与验证",
+    "x": 0.344295,
+    "y": 0.784955,
+    "w": 0.029737,
+    "h": 0.015648
+  },
+  {
+    "id": "node-168",
+    "date": "2025-06",
+    "year": 2025,
+    "title": "Context Engineering",
+    "section": "tech",
+    "family": "Agent Loop / 接口 / 协议",
+    "stage": "03 仓库级执行",
+    "x": 0.581984,
+    "y": 0.784955,
+    "w": 0.033333,
+    "h": 0.015648
+  },
+  {
+    "id": "node-169",
+    "date": "2023-05",
+    "year": 2023,
+    "title": "PRM / PRM800K",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "01 对话与补全",
+    "x": 0.182369,
+    "y": 0.802549,
+    "w": 0.029504,
+    "h": 0.015648
+  },
+  {
+    "id": "node-170",
+    "date": "2024-12",
+    "year": 2024,
+    "title": "SWE-Gym",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "02 推理与验证",
+    "x": 0.473082,
+    "y": 0.802549,
+    "w": 0.024352,
+    "h": 0.015648
+  },
+  {
+    "id": "node-171",
+    "date": "2025-04",
+    "year": 2025,
+    "title": "SWE-smith",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "03 仓库级执行",
+    "x": 0.544868,
+    "y": 0.802549,
+    "w": 0.025159,
+    "h": 0.015648
+  },
+  {
+    "id": "node-172",
+    "date": "2025-08",
+    "year": 2025,
+    "title": "Agent Lightning",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "03 仓库级执行",
+    "x": 0.619109,
+    "y": 0.802549,
+    "w": 0.029426,
+    "h": 0.015648
+  },
+  {
+    "id": "node-173",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "EnvFactory",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "04 Work Agent",
+    "x": 0.830736,
+    "y": 0.802549,
+    "w": 0.025461,
+    "h": 0.015648
+  },
+  {
+    "id": "node-174",
+    "date": "2024-02",
+    "year": 2024,
+    "title": "GRPO",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "02 推理与验证",
+    "x": 0.312101,
+    "y": 0.826021,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-175",
+    "date": "2025-01",
+    "year": 2025,
+    "title": "R1 / R1-Zero",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "03 仓库级执行",
+    "x": 0.48918,
+    "y": 0.826021,
+    "w": 0.026264,
+    "h": 0.015648
+  },
+  {
+    "id": "node-176",
+    "date": "2025-06",
+    "year": 2025,
+    "title": "Agent-RLVR",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "03 仓库级执行",
+    "x": 0.581984,
+    "y": 0.826021,
+    "w": 0.02607,
+    "h": 0.015648
+  },
+  {
+    "id": "node-177",
+    "date": "2026-02",
+    "year": 2026,
+    "title": "SWE-Universe",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "04 Work Agent",
+    "x": 0.741617,
+    "y": 0.826021,
+    "w": 0.027989,
+    "h": 0.015648
+  },
+  {
+    "id": "node-178",
+    "date": "2026-08",
+    "year": 2026,
+    "title": "Agent Lightning v1.0",
+    "section": "tech",
+    "family": "Verifiable RL / Agentic RL",
+    "stage": "04 Work Agent",
+    "x": 0.897814,
+    "y": 0.826021,
+    "w": 0.033466,
+    "h": 0.015648
+  },
+  {
+    "id": "node-179",
+    "date": "2022-03",
+    "year": 2022,
+    "title": "STaR",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "01 对话与补全",
+    "x": 0.077702,
+    "y": 0.843635,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-180",
+    "date": "2023-09",
+    "year": 2023,
+    "title": "PromptBreeder",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "01 对话与补全",
+    "x": 0.239182,
+    "y": 0.843635,
+    "w": 0.028795,
+    "h": 0.015648
+  },
+  {
+    "id": "node-181",
+    "date": "2024-01",
+    "year": 2024,
+    "title": "Self-Rewarding LM",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "02 推理与验证",
+    "x": 0.296003,
+    "y": 0.843635,
+    "w": 0.031927,
+    "h": 0.015648
+  },
+  {
+    "id": "node-182",
+    "date": "2024-08-15",
+    "year": 2024,
+    "title": "ADAS",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "02 推理与验证",
+    "developmentStage": "orchestrate",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源",
+    "summary": "让 Meta-Agent 搜索和改写完整 Agent 系统代码，自动设计提示词、工具调用、工作流与组合结构。",
+    "detail": "ADAS 把 Agent 设计变成可搜索对象。实验验证了自动发现 Agent 结构，范围限于固定任务和评估器。",
+    "research": {
+      "label": "Automated Design of Agentic Systems",
+      "url": "https://arxiv.org/abs/2408.08435",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "ADAS · official repository",
+          "url": "https://github.com/ShengranHu/ADAS"
+        }
+      ]
+    },
+    "x": 0.408693,
+    "y": 0.843635,
+    "w": 0.03139,
+    "h": 0.015648
+  },
+  {
+    "id": "node-183",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "AlphaEvolve",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "03 仓库级执行",
+    "x": 0.563421,
+    "y": 0.843635,
+    "w": 0.026406,
+    "h": 0.015648
+  },
+  {
+    "id": "node-184",
+    "date": "2025-10",
+    "year": 2025,
+    "title": "ACE",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "03 仓库级执行",
+    "x": 0.656226,
+    "y": 0.843635,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-185",
+    "date": "2026-01",
+    "year": 2026,
+    "title": "MCE",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.711913,
+    "y": 0.843635,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-186",
+    "date": "2026-03",
+    "year": 2026,
+    "title": "Meta-Harness",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.771329,
+    "y": 0.843635,
+    "w": 0.027481,
+    "h": 0.015648
+  },
+  {
+    "id": "node-187",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "Continual Harness",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.830736,
+    "y": 0.843635,
+    "w": 0.03162,
+    "h": 0.015648
+  },
+  {
+    "id": "node-188",
+    "date": "2026-06",
+    "year": 2026,
+    "title": "Self-Harness",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.876426,
+    "y": 0.843635,
+    "w": 0.026672,
+    "h": 0.015648
+  },
+  {
+    "id": "node-189",
+    "date": "2023-10",
+    "year": 2023,
+    "title": "STOP",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "01 对话与补全",
+    "x": 0.253389,
+    "y": 0.867107,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-190",
+    "date": "2025-05",
+    "year": 2025,
+    "title": "DGM",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "03 仓库级执行",
+    "x": 0.563421,
+    "y": 0.867107,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-191",
+    "date": "2026-04",
+    "year": 2026,
+    "title": "AHE",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.801033,
+    "y": 0.867107,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-192",
+    "date": "2026-05",
+    "year": 2026,
+    "title": "SIA",
+    "section": "tech",
+    "family": "系统级优化 / RSI 前沿",
+    "stage": "04 Work Agent",
+    "x": 0.846713,
+    "y": 0.867107,
+    "w": 0.02303,
+    "h": 0.015648
+  },
+  {
+    "id": "node-193",
+    "date": "2026-08-17",
+    "year": 2026,
+    "title": "Cursor Origin",
+    "section": "products",
+    "family": "Cursor 代码托管",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "早期测试",
+    "summary": "把仓库托管、代码浏览、PR 与 Agent 工作整合到 Cursor，处于早期测试。",
+    "series": "Cursor 代码托管",
+    "branchFrom": "node-006",
+    "detail": "Origin 是 Cursor 的代码托管分支，与云端执行环境并行。",
+    "research": {
+      "label": "Cursor · Origin Code Hosting",
+      "url": "https://cursor.com/changelog/origin-code-hosting",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-194",
+    "date": "2026-08-19",
+    "year": 2026,
+    "title": "Cursor Cloud Agents：持续任务",
+    "section": "products",
+    "family": "Cursor Cloud Agents",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "功能发布",
+    "summary": "支持由 PR、Slack 和定时任务触发工作，并通过独立虚拟机中的子代理推进持续任务。",
+    "series": "Cursor Cloud Agents",
+    "branchFrom": "node-006",
+    "research": {
+      "label": "Cursor · Cloud Agents and Harness Improvements",
+      "url": "https://cursor.com/changelog/08-19-26",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-195",
+    "date": "2026-09-02",
+    "year": 2026,
+    "title": "Cursor 自托管执行环境",
+    "section": "products",
+    "family": "Cursor Cloud Agents",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "功能发布",
+    "summary": "让 Agent 在自己的电脑、虚拟机和团队机器池执行工具，支持 Linux 与 Mac 电脑操作。",
+    "series": "Cursor Cloud Agents",
+    "detail": "本地机器负责工具执行，模型推理仍可运行在云端。",
+    "research": {
+      "label": "Cursor · Self-hosted machines",
+      "url": "https://cursor.com/changelog/self-hosted-machines",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-196",
+    "date": "2026-09-01",
+    "year": 2026,
+    "title": "Kiro Web 正式开放",
+    "section": "products",
+    "family": "Kiro",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "正式开放",
+    "summary": "Kiro Web 正式开放，在浏览器中规划规格、委派开发任务，并查看和调整 Agent 的执行过程。",
+    "research": {
+      "label": "Kiro · Web general availability",
+      "url": "https://kiro.dev/changelog/web/kiro-web-is-now-generally-available/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-197",
+    "date": "2026-05-19",
+    "year": 2026,
+    "title": "Antigravity 2.0",
+    "section": "products",
+    "family": "Google Antigravity",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "产品发布",
+    "summary": "以独立桌面应用集中管理项目和 Agent 工作，将编辑、执行与任务协作组织到同一工作空间。",
+    "detail": "独立桌面应用与同日的 Antigravity CLI 是不同入口，分别保留发布节点。",
+    "research": {
+      "label": "Google · Introducing Antigravity 2.0",
+      "url": "https://antigravity.google/blog/introducing-google-antigravity-2?hl=en",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-198",
+    "date": "2026-08-20",
+    "year": 2026,
+    "title": "Antigravity Remote Control",
+    "section": "products",
+    "family": "Google Antigravity",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "功能发布",
+    "summary": "在浏览器中远程查看和控制本机 Agent 会话，并接收任务完成或需要输入的通知。",
+    "detail": "采用版本日志的 2026-08-20 发布日期；介绍文章发表于次日。",
+    "research": {
+      "label": "Google Antigravity · 2.9.1 changelog",
+      "url": "https://antigravity.google/changelog",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-199",
+    "date": "2026-08-26",
+    "year": 2026,
+    "title": "Replit 智能模型路由",
+    "section": "products",
+    "family": "Replit Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "功能发布",
+    "summary": "根据开发任务自动选择合适模型，在质量、速度与成本之间调整，不必为每一步手动切换。",
+    "detail": "这是 Replit Agent 的任务级模型调度更新，产品名称保持不变。",
+    "research": {
+      "label": "Replit · Intelligent Model Routing",
+      "url": "https://replit.com/blog/intelligent-model-routing",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-200",
+    "date": "2026-09-01",
+    "year": 2026,
+    "title": "Copilot PR 审批",
+    "section": "products",
+    "family": "GitHub Copilot 代码审查",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "公开预览",
+    "summary": "代码审查可提交计入合并规则的批准意见。功能处于公开预览，默认关闭，需要管理员启用。",
+    "series": "GitHub Copilot 代码审查",
+    "detail": "批准意见可计入合并规则；合并仍由仓库规则或维护者执行。",
+    "research": {
+      "label": "GitHub · Copilot PR approvals",
+      "url": "https://github.blog/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-201",
+    "date": "2026-09-03",
+    "year": 2026,
+    "title": "GPT-6 Astra",
+    "section": "models",
+    "family": "OpenAI GPT",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "分阶段开放",
+    "summary": "结合推理、编程和电脑操作完成复杂任务；首批面向 Trusted Access Program 企业逐步开放。",
+    "detail": "API 更新日志记录于 9 月 3 日发布；截至 9 月 5 日，模型页仍说明其他 API 和订阅计划将在随后几天开放。",
+    "research": {
+      "label": "OpenAI · GPT-6 Astra",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "OpenAI · API changelog",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-202",
+    "date": "2026-09-01",
+    "year": 2026,
+    "title": "Claude Fable 5.1 / Mythos 5.1",
+    "section": "models",
+    "family": "Claude Fable / Mythos",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "分级开放",
+    "summary": "加强编程与持续任务处理。Fable 5.1 普遍开放，Mythos 5.1 仅通过可信访问计划提供。",
+    "series": "Claude Fable / Mythos",
+    "detail": "官方将二者描述为相同模型、不同安全限制；保留联合发布节点，明确区分开放范围。",
+    "research": {
+      "label": "Anthropic · Fable 5.1 and Mythos 5.1",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Anthropic · 发布日期",
+          "url": "https://www.anthropic.com/news"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-203",
+    "date": "2026-07-21",
+    "year": 2026,
+    "title": "Gemini 3.6 Flash",
+    "section": "models",
+    "family": "Google Gemini Flash",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "正式开放",
+    "summary": "改进代码与规划任务的处理效率，减少完成复杂工作所需的推理输出。",
+    "series": "Google Gemini Flash",
+    "research": {
+      "label": "Google · Gemini API release notes",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#july-21-2026",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-204",
+    "date": "2026-08-13",
+    "year": 2026,
+    "title": "Gemini 3.7 Flash",
+    "section": "models",
+    "family": "Google Gemini Flash",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "正式开放",
+    "summary": "强化软件工程、网页开发与 Agent 工作流，补齐 Flash 系列的持续任务能力。",
+    "series": "Google Gemini Flash",
+    "research": {
+      "label": "Google · Gemini API release notes",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#august-13-2026",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-205",
+    "date": "2026-09-02",
+    "year": 2026,
+    "title": "Gemini 3.8 Flash",
+    "section": "models",
+    "family": "Google Gemini Flash",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "正式开放",
+    "summary": "面向持续软件工程、自主 Agent 与复杂企业流程发布的新一代 Flash 模型。",
+    "series": "Google Gemini Flash",
+    "research": {
+      "label": "Google · Gemini API release notes",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#september-2-2026",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-206",
+    "date": "2026-08-21",
+    "year": 2026,
+    "title": "DeepSeek V4 Flash Vision Exp",
+    "section": "models",
+    "family": "DeepSeek V4 Flash",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "实验版本",
+    "summary": "为 V4 Flash 增加图像理解，将视觉输入接入编程与工具工作流，以实验版本发布。",
+    "series": "DeepSeek V4 Flash",
+    "branchFrom": "node-125",
+    "detail": "它是 V4 Flash 的视觉分支，沿用 V4 系列预览路线，与 V4 Pro 正式版并行。",
+    "research": {
+      "label": "DeepSeek · V4 Flash Vision Exp",
+      "url": "https://api-docs.deepseek.com/news/news260821/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-207",
+    "date": "2026-03-18",
+    "year": 2026,
+    "title": "MiniMax M2.7",
+    "section": "models",
+    "family": "MiniMax",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "模型发布",
+    "summary": "强化软件工程与多步工具任务，并探索让模型参与自身研发和改进流程。",
+    "research": {
+      "label": "MiniMax · Model release notes",
+      "url": "https://platform.minimax.io/docs/release-notes/models",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-208",
+    "date": "2026-06-01",
+    "year": 2026,
+    "title": "MiniMax M3",
+    "section": "models",
+    "family": "MiniMax",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "模型发布",
+    "summary": "加入原生图像与视频理解、百万上下文和电脑操作，扩展编程 Agent 的持续执行能力。",
+    "research": {
+      "label": "MiniMax · M3",
+      "url": "https://www.minimax.io/blog/minimax-m3",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-209",
+    "date": "2026-04-20",
+    "year": 2026,
+    "title": "Kimi K2.6",
+    "section": "models",
+    "family": "Kimi",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "模型发布",
+    "summary": "加强代码生成、前端实现和持续工具任务，为多步骤软件开发提供新的模型版本。",
+    "research": {
+      "label": "Kimi · K2.6 technical blog",
+      "url": "https://www.kimi.com/en/blog/kimi-k2-6",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Kimi · 发布日期",
+          "url": "https://www.kimi.com/en/blog/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-210",
+    "date": "2026-06-12",
+    "year": 2026,
+    "title": "Kimi K2.7 Code",
+    "section": "models",
+    "family": "Kimi 编程模型",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "模型发布",
+    "summary": "面向 Kimi Code 的编程分支，改进思考模式、长任务指令遵循与推理效率。",
+    "series": "Kimi 编程模型",
+    "branchFrom": "node-209",
+    "detail": "编程专项分支独立展示，不将它画成通用 Kimi K3 的必经前代。",
+    "research": {
+      "label": "Kimi Code · Release notes",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-211",
+    "date": "2026-08-06",
+    "year": 2026,
+    "title": "Agent Plugins 1.0",
+    "section": "tech",
+    "family": "Agent 插件标准",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "开放标准",
+    "summary": "用统一插件格式打包 Skills 与 MCP 服务配置，让同一扩展可在兼容的 Agent 客户端间复用。",
+    "detail": "该标准负责跨工具打包 Skills 与 MCP 配置；模型训练和 MCP 协议保持独立。GitHub 接入公告确认标准发布于 8 月 6 日。",
+    "research": {
+      "label": "Agent Plugins · 1.0 specification",
+      "url": "https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md",
+      "kind": "项目资料",
+      "references": [
+        {
+          "label": "GitHub · 标准发布日期与接入说明",
+          "url": "https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-212",
+    "date": "2026-07-31",
+    "year": 2026,
+    "title": "DeepSeek V4 Flash：公开测试",
+    "section": "models",
+    "family": "DeepSeek V4 Flash",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-09-05",
+    "status": "公开测试",
+    "summary": "V4 Flash 更新进入公开测试，强化编程与工具任务，并原生支持 Responses API。",
+    "series": "DeepSeek V4 Flash",
+    "branchFrom": "node-125",
+    "detail": "这是 V4 Flash 文本分支的更新，后续视觉实验版本在此基础上增加图像理解。",
+    "research": {
+      "label": "DeepSeek · 2026-07-31 update",
+      "url": "https://api-docs.deepseek.com/updates/#date-2026-07-31",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-213",
+    "date": "2026-09-10",
+    "year": 2026,
+    "title": "OpenAI Agents API",
+    "section": "products",
+    "family": "OpenAI Agent 平台",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "公开测试",
+    "summary": "把 Codex Harness 作为托管 API 开放，统一处理会话、编排、上下文压缩与恢复，执行环境和工具仍由开发者选择。",
+    "series": "OpenAI Agent 平台",
+    "branchFrom": "node-073",
+    "detail": "公开测试把 Codex 内部的会话、编排、压缩与恢复抽成平台服务，开发者可在自己的产品中复用这套长期运行能力。",
+    "research": {
+      "label": "OpenAI · Introducing the Agents API",
+      "url": "https://openai.com/index/introducing-the-agents-api/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-214",
+    "date": "2026-09-17",
+    "year": 2026,
+    "title": "Kimi Code Desktop",
+    "section": "products",
+    "family": "Kimi Code",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "正式发布",
+    "summary": "把 Kimi Code 的目标、计划、后台任务、权限审批和内置浏览器整合到桌面端，形成可观察、可暂停的长任务工作台。",
+    "series": "Kimi Code",
+    "branchFrom": "node-045",
+    "research": {
+      "label": "Kimi Code · Desktop launch",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-215",
+    "date": "2026-09-21",
+    "year": 2026,
+    "title": "Antigravity SDK：本地模型",
+    "section": "products",
+    "family": "Google Antigravity SDK",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "SDK 更新",
+    "summary": "Antigravity SDK 正式支持 LiteRT 与本地 OpenAI 兼容模型，并允许本地模型调用 MCP 和子代理。",
+    "series": "Google Antigravity SDK",
+    "branchFrom": "node-197",
+    "detail": "本地模型可以参与工具调用和子代理编排；Gemini 规划与云端 Harness 继续承担上层能力。",
+    "research": {
+      "label": "Google Antigravity · SDK changelog",
+      "url": "https://antigravity.google/docs/changelog",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-216",
+    "date": "2026-09-23",
+    "year": 2026,
+    "title": "Cursor Rollouts / Security Review",
+    "section": "products",
+    "family": "Cursor 验证与发布",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "功能发布",
+    "summary": "把 Agent 从写代码延伸到部署后验证：结合日志、指标和调用链判断回归，并把安全审查结果回写 PR。",
+    "series": "Cursor 验证与发布",
+    "detail": "Rollouts 负责判断健康、发送通知和生成回滚 PR；合并与回滚交给人或现有发布流程。",
+    "research": {
+      "label": "Cursor · Rollouts and Security Review",
+      "url": "https://cursor.com/changelog/rollouts-and-security-reviewer",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-217",
+    "date": "2026-10-01",
+    "year": 2026,
+    "title": "Copilot Dynamic Workflows",
+    "section": "products",
+    "family": "GitHub Copilot 编排",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "公开预览",
+    "summary": "用代码定义可复用的串行、并行与人工检查点，让多 Agent 工作流获得稳定结构、可观察性和明确边界。",
+    "series": "GitHub Copilot 编排",
+    "branchFrom": "node-012",
+    "research": {
+      "label": "GitHub · Dynamic workflows",
+      "url": "https://github.blog/changelog/2026-10-01-dynamic-workflows-in-copilot-cli-and-the-copilot-app/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-218",
+    "date": "2026-10-16",
+    "year": 2026,
+    "title": "DeepSeek Harness 0.2.1 RC",
+    "section": "products",
+    "family": "DeepSeek Harness",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "候选版本",
+    "summary": "围绕 V4.1 Flash 的长程编码、搜索与抓取工具优化官方 Harness，模型与执行框架开始作为一体化系统共同调优。",
+    "series": "DeepSeek Harness",
+    "branchFrom": "node-040",
+    "detail": "0.2.1 首发为 RC。DeepSeek 在后续 1017 模型公告中建议搭配该版本或更新版本。",
+    "research": {
+      "label": "DeepSeek Harness · dsh-v0.2.1-rc.1",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.1-rc.1",
+      "kind": "官方仓库",
+      "references": [
+        {
+          "label": "DeepSeek · V4.1 Flash 1017",
+          "url": "https://api-docs.deepseek.com/news/news261017/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-219",
+    "date": "2026-10-20",
+    "year": 2026,
+    "title": "Cursor Agent SDK",
+    "section": "products",
+    "family": "Cursor Agent 平台",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "正式开放",
+    "summary": "把 Agent 定义为代码项目，原生组织工具、Skills、MCP 与渠道，并用评测和真实 PR 回放测试后部署到 Cursor 或自有基础设施。",
+    "series": "Cursor Agent 平台",
+    "branchFrom": "node-006",
+    "research": {
+      "label": "Cursor · Agent SDK",
+      "url": "https://cursor.com/changelog/agent-sdk",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-220",
+    "date": "2026-10-22",
+    "year": 2026,
+    "title": "MiniMax Code Mini App",
+    "section": "products",
+    "family": "MiniMax Code",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "功能发布",
+    "summary": "让 Agent 生成带前后端、持久数据和页面界面的长运行应用；应用与 Agent 可通过 Hosted MCP 和 Agent API 双向调用。",
+    "research": {
+      "label": "MiniMax · Code Mini App",
+      "url": "https://www.minimax.io/blog/minimax-code-mini-app-1792650729",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-221",
+    "date": "2026-10-28",
+    "year": 2026,
+    "title": "Copilot 统一云端会话",
+    "section": "products",
+    "family": "GitHub Copilot 云端 Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "正式开放",
+    "summary": "同一 Agent 会话可在网页、移动端、CLI、App、VS Code、Slack 和 Teams 间继续，并默认运行在可恢复的安全云沙盒。",
+    "series": "GitHub Copilot 云端 Agent",
+    "branchFrom": "node-011",
+    "research": {
+      "label": "GitHub · Connected Copilot cloud experience",
+      "url": "https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-222",
+    "date": "2026-10-28",
+    "year": 2026,
+    "title": "GitHub Agentic Workflows",
+    "section": "products",
+    "family": "GitHub Agentic Workflows",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "正式开放",
+    "summary": "把自然语言 Markdown 编译为标准 GitHub Actions，让 Issue 分流、CI 诊断、文档更新和测试生成在既有权限与 Runner 约束中执行。",
+    "research": {
+      "label": "GitHub · Agentic Workflows GA",
+      "url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-223",
+    "date": "2026-10-29",
+    "year": 2026,
+    "title": "OpenCode Goal Mode",
+    "section": "products",
+    "family": "OpenCode",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "开源发布",
+    "summary": "让会话围绕目标持续执行，直到独立 Reviewer 确认完成，并提供暂停、恢复和清除控制。",
+    "series": "OpenCode",
+    "branchFrom": "node-038",
+    "research": {
+      "label": "OpenCode · v2.2.1 changelog",
+      "url": "https://github.com/anomalyco/opencode/blob/dev/CHANGELOG.md#v221--2026-10-29",
+      "kind": "官方仓库"
+    }
+  },
+  {
+    "id": "node-224",
+    "date": "2026-09-10",
+    "year": 2026,
+    "title": "DeepSeek V4.1 Flash",
+    "section": "models",
+    "family": "DeepSeek V4 Flash",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "正式发布",
+    "summary": "以新架构、原生视觉和更高吞吐替代 V4 Flash 实验分支，同时提升代码、工具使用和自动化任务表现。",
+    "series": "DeepSeek V4 Flash",
+    "branchFrom": "node-212",
+    "detail": "官方将旧 V4 Flash 与视觉实验模型临时路由到 V4.1 Flash，完成正式替代。",
+    "research": {
+      "label": "DeepSeek · V4.1 Flash release",
+      "url": "https://api-docs.deepseek.com/updates/#date-2026-09-10",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-225",
+    "date": "2026-09-22",
+    "year": 2026,
+    "title": "GPT-6 Sol / Luna",
+    "section": "models",
+    "family": "OpenAI GPT-6",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "把 GPT-6 能力从 Astra 扩展到不同成本与延迟档位，使高频编码和多 Agent 任务不必都使用旗舰模型。",
+    "series": "OpenAI GPT-6",
+    "branchFrom": "node-201",
+    "research": {
+      "label": "OpenAI · GPT-6 Sol and Luna",
+      "url": "https://openai.com/research/index/release/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-226",
+    "date": "2026-09-22",
+    "year": 2026,
+    "title": "Claude Opus 5.5",
+    "section": "models",
+    "family": "Claude Opus",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "提升 Agentic Coding 与知识工作上限，并把典型任务运行成本较 Opus 5 降低约 40%。",
+    "series": "Claude Opus",
+    "branchFrom": "node-121",
+    "research": {
+      "label": "Anthropic · Claude Opus 5.5",
+      "url": "https://www.anthropic.com/news/models",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-227",
+    "date": "2026-09-28",
+    "year": 2026,
+    "title": "Claude Sonnet 5.5",
+    "section": "models",
+    "family": "Claude Sonnet",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "在 Sonnet 5 基础上进一步提高主力 Agent 模型的速度与成本效率，官方称运行速度提升 30% 以上、多数任务成本最高降低 30%。",
+    "series": "Claude Sonnet",
+    "branchFrom": "node-108",
+    "research": {
+      "label": "Anthropic · Claude Sonnet 5.5",
+      "url": "https://www.anthropic.com/news/models",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-228",
+    "date": "2026-09-29",
+    "year": 2026,
+    "title": "GPT-6.1 Sol",
+    "section": "models",
+    "family": "OpenAI GPT-6",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "以约五分之一的 Astra 标准输入输出价格逼近其 Agentic Coding、电脑操作和专业任务能力，降低高强度 Agent 的单位成本。",
+    "series": "OpenAI GPT-6 Sol",
+    "branchFrom": "node-225",
+    "research": {
+      "label": "OpenAI · GPT-6.1 Sol",
+      "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-229",
+    "date": "2026-10-07",
+    "year": 2026,
+    "title": "Claude Haiku 5.5",
+    "section": "models",
+    "family": "Claude Haiku",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "面向高吞吐子代理和浏览器任务，让低延迟小模型承担大量并行工作。",
+    "series": "Claude Haiku",
+    "branchFrom": "node-107",
+    "research": {
+      "label": "Anthropic · Claude Haiku 5.5",
+      "url": "https://www.anthropic.com/news/models",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-230",
+    "date": "2026-10-17",
+    "year": 2026,
+    "title": "DeepSeek V4.1 Flash 1017",
+    "section": "models",
+    "family": "DeepSeek V4 Flash",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型升级 / 开放权重",
+    "summary": "用自反馈强化学习提升端到端项目开发，并针对 DeepSeek Harness、CodeBuddy 与 WorkBuddy 联合优化性能和成本。",
+    "series": "DeepSeek V4 Flash",
+    "branchFrom": "node-224",
+    "research": {
+      "label": "DeepSeek · V4.1 Flash 1017",
+      "url": "https://api-docs.deepseek.com/news/news261017/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-231",
+    "date": "2026-10-19",
+    "year": 2026,
+    "title": "MiniMax M3.1 Flash",
+    "section": "models",
+    "family": "MiniMax",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "面向 Agent、编程、电脑操作与安全任务提高能力，同时将在线推理提速近 3 倍、使用成本降低 70%。",
+    "series": "MiniMax",
+    "branchFrom": "node-208",
+    "research": {
+      "label": "MiniMax · M3.1 Flash",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-232",
+    "date": "2026-10-23",
+    "year": 2026,
+    "title": "Kimi K3.1 Pro",
+    "section": "models",
+    "family": "Kimi",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布 / 开放权重计划",
+    "summary": "以更大规模后训练和跨领域强化学习提升编码、3D 创作、金融研究与长程 Agent，并把上下文扩展到 100 万 token。",
+    "series": "Kimi",
+    "branchFrom": "node-138",
+    "detail": "模型于 10 月 23 日上线产品和 API；完整权重定于 11 月 4 日发布。",
+    "research": {
+      "label": "Kimi · K3.1 Pro",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-233",
+    "date": "2026-10-26",
+    "year": 2026,
+    "title": "GPT-6.1 Terra",
+    "section": "models",
+    "family": "OpenAI GPT-6",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "模型发布",
+    "summary": "以更低价格提供视觉推理、精确电脑操作与自然写作，扩大高频 Work Agent 和 Codex 任务的可用规模。",
+    "series": "OpenAI GPT-6 Terra",
+    "branchFrom": "node-225",
+    "research": {
+      "label": "OpenAI · GPT-6.1 Terra",
+      "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-234",
+    "date": "2026-06-11",
+    "year": 2026,
+    "title": "Recursive Agent Harnesses",
+    "section": "tech",
+    "family": "Harness 工程 / 自我改进",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "把递归单元从单次模型调用扩展为完整 Agent Harness，由父 Agent 生成可执行编排并并行调用带工具的子 Harness。",
+    "series": "Harness 自我改进",
+    "branchFrom": "node-188",
+    "research": {
+      "label": "Recursive Agent Harnesses",
+      "url": "https://arxiv.org/abs/2606.13643",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-235",
+    "date": "2026-09-17",
+    "year": 2026,
+    "title": "GLM Infra Agent",
+    "section": "tech",
+    "family": "工业自我改进",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "工业案例",
+    "summary": "GLM-5.3 驱动的 Infra Agent 在可归因实验反馈下优化自身推理基础设施，两周内把端到端吞吐提升到初始基线的 3 倍。",
+    "detail": "工程师设定目标、边界和风险，Agent 优化已有推理基础设施；模型设计与训练仍由人负责。",
+    "research": {
+      "label": "Z.ai · GLM built its own inference infrastructure",
+      "url": "https://z.ai/blog/glm-built-its-inference-infrastructure",
+      "kind": "官方研究"
+    }
+  },
+  {
+    "id": "node-236",
+    "date": "2026-09-22",
+    "year": 2026,
+    "title": "AIDE²",
+    "section": "tech",
+    "family": "Agent 自我改进 / RSI",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "让研究 Agent 改写自己的代码，并用隐藏评测筛选后继版本；8 天自主运行中累计得到 7 次连续改进并迁移到未见任务。",
+    "research": {
+      "label": "Recursive self-improvement of AI research agents",
+      "url": "https://arxiv.org/abs/2609.26457",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-237",
+    "date": "2026-09-24",
+    "year": 2026,
+    "title": "Env-Rethink",
+    "section": "tech",
+    "family": "环境演化 / Env Scaling",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "主动整理、诊断并演化 Agent 环境，通过 Collection Maps、Event Logs 与虚拟事件历史构造更难的后续训练环境。",
+    "research": {
+      "label": "Breaking the Environment Wall",
+      "url": "https://arxiv.org/abs/2609.29773",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-238",
+    "date": "2026-10-07",
+    "year": 2026,
+    "title": "RSIGym",
+    "section": "tech",
+    "family": "RSI 研究基础设施",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 开源",
+    "summary": "把训练、推理、rollout、评测和沙盒做成可复用服务，让 Agent 在统一预算与权限下联合改进数据、Harness 与训练配置。",
+    "research": {
+      "label": "RSIGym",
+      "url": "https://arxiv.org/abs/2610.10310",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-239",
+    "date": "2026-10-09",
+    "year": 2026,
+    "title": "Work2Skill",
+    "section": "tech",
+    "family": "Skill 学习 / Computer Use",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 开源",
+    "summary": "从人类 GUI 录像、鼠标键盘事件和可访问性树中归纳可复用 Skill，把真实工作示范转化为 Agent 可执行的流程知识。",
+    "research": {
+      "label": "Work2Skill",
+      "url": "https://arxiv.org/abs/2610.12984",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Work2Skill · 官方仓库",
+          "url": "https://github.com/china-qijizhifeng/Work2Skill"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-240",
+    "date": "2026-10-09",
+    "year": 2026,
+    "title": "Harness²",
+    "section": "tech",
+    "family": "Harness 工程 / 自我改进",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "用任务级递归在线改写当前 Harness，再把改写经验沉淀到持续改进 Harness，使无标准答案的开放任务也能积累可迁移的执行策略。",
+    "series": "Harness 自我改进",
+    "branchFrom": "node-234",
+    "research": {
+      "label": "Harness²: Recursive Agent Harnessing",
+      "url": "https://arxiv.org/abs/2610.14224",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-241",
+    "date": "2026-10-23",
+    "year": 2026,
+    "title": "RSI-Opt",
+    "section": "tech",
+    "family": "训练优化 / RSI",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "让元 Agent 跨训练运行改写优化策略、Playbook、可执行优化器代码和决策节奏，将自我改进带入模型训练过程。",
+    "research": {
+      "label": "RSI-Opt",
+      "url": "https://arxiv.org/abs/2610.32026",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-242",
+    "date": "2026-10-26",
+    "year": 2026,
+    "title": "Skill∞",
+    "section": "tech",
+    "family": "Skill 自我改进 / RSI",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-02",
+    "status": "论文 / 预印本",
+    "summary": "元 Agent 不只优化任务 Skill，也用同一流程改写“如何优化 Skill”的 Meta-Skill，使改进方法本身能够跨任务持续演化。",
+    "research": {
+      "label": "Skill∞",
+      "url": "https://arxiv.org/abs/2610.35434",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-243",
+    "date": "2026-09-15",
+    "year": 2026,
+    "title": "Jev",
+    "section": "models",
+    "family": "TypeSafe · 决策模型",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "早期访问",
+    "summary": "放弃自由文本生成，直接把非结构化状态转成类型化选择、评分与概率，让软件用低延迟、可校准的决策信号驱动工作流。",
+    "detail": "TypeSafe 将这类接口称为 System One Model，并披露使用 RLCD 训练。架构和训练细节未公开，性能数据来自厂商评测。",
+    "series": "TypeSafe Jev",
+    "research": {
+      "label": "TypeSafe · Introducing System One Models & Jev",
+      "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "TypeSafe · Jev 1.14",
+          "url": "https://typesafe.ai/blog/jev-1-14"
+        },
+        {
+          "label": "机器之心 · Jev 与 ConfTuner",
+          "url": "https://www.jiqizhixin.com/articles/2026-10-04"
+        },
+        {
+          "label": "量子位 · Jev 与 Decitron",
+          "url": "https://www.qbitai.com/2026/09/496352.html"
+        },
+        {
+          "label": "独立评测 · Evaluating and Benchmarking Jev",
+          "url": "https://arxiv.org/abs/2609.37647"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-244",
+    "date": "2026-10-31",
+    "year": 2026,
+    "title": "DeepSeek dsh-superagent",
+    "section": "products",
+    "family": "DeepSeek Harness",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "研究原型 / 开源",
+    "summary": "把单仓库 Coding Agent 接入 GitHub 与飞书：经授权后为请求分配独立会话和工作目录，持续推进任务并把 PR 或问题送回原对话。",
+    "detail": "DeepSeek 将其定位为 Harness 扩展包和研究原型。公开代码覆盖 GitHub、飞书与独立工作目录；Router/Worker、事件驱动和 Watchdog 只实现了部分设计。",
+    "series": "DeepSeek Harness",
+    "branchFrom": "node-218",
+    "research": {
+      "label": "DeepSeek · dsh-superagent prototype",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "kind": "官方仓库",
+      "references": [
+        {
+          "label": "DeepSeek Harness · Super-agent 架构文章",
+          "url": "https://x.com/DeepSeekHarness/article/2116857257245987236"
+        },
+        {
+          "label": "机器之心 · 下一代 Agent Harness 理念",
+          "url": "https://www.jiqizhixin.com/articles/2026-10-31-10"
+        },
+        {
+          "label": "量子位 · DeepSeek Super-agent",
+          "url": "https://www.qbitai.com/2026/10/506904.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-245",
+    "date": "2026-05-25",
+    "year": 2026,
+    "title": "Grok Build",
+    "section": "products",
+    "family": "Grok Build",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "早期测试",
+    "summary": "xAI 将仓库理解、文件编辑、终端执行、计划审阅和 Diff 验收整合进终端 Coding Agent，形成 Grok 的工程执行入口。",
+    "series": "Grok Build",
+    "research": {
+      "label": "SpaceXAI · Introducing Grok Build",
+      "url": "https://x.ai/news/grok-build-cli",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-246",
+    "date": "2026-05-27",
+    "year": 2026,
+    "title": "T2J-Bench",
+    "section": "tech",
+    "family": "代码迁移评测 / 执行验证",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源",
+    "summary": "用独立、离线验证器检查 PyTorch 到 JAX 的整仓迁移，不只看接口和测试通过，还比较数值、梯度、优化轨迹与端到端行为是否等价。",
+    "research": {
+      "label": "T2J-Bench",
+      "url": "https://arxiv.org/abs/2605.29054",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Google Research · 官方仓库",
+          "url": "https://github.com/google-research/t2j-bench"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-247",
+    "date": "2026-06-22",
+    "year": 2026,
+    "title": "Grok Build /goal",
+    "section": "products",
+    "family": "Grok Build",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "功能发布",
+    "summary": "把一次对话扩展为可暂停、恢复和检查进度的长任务循环，Agent 持续执行并验证结果，直到目标完成或需要用户介入。",
+    "series": "Grok Build",
+    "branchFrom": "node-245",
+    "research": {
+      "label": "SpaceXAI · Introducing /goal",
+      "url": "https://x.ai/news/introducing-goal",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-248",
+    "date": "2026-07-12",
+    "year": 2026,
+    "title": "REA",
+    "section": "products",
+    "family": "逆向工程 / Agent 工具",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源",
+    "summary": "用一个本地 MCP Server 与 CLI 把 Ghidra、Hopper、IDA 等逆向工具接入 Coding Agent，使二进制、Electron、.NET、APK 和网站分析带着证据链进入同一会话。",
+    "detail": "REA 提供检查工具和证据；源码恢复与解释正确性由底层逆向工具和人工判断负责。深度原生分析需要合法安装 Ghidra、Hopper 或 IDA。时间线按首个 npm 公共版本定位。",
+    "series": "REA",
+    "research": {
+      "label": "REA · 官方仓库",
+      "url": "https://github.com/morluto/rea",
+      "kind": "官方仓库",
+      "references": [
+        {
+          "label": "REA · 官方网站",
+          "url": "https://rea.tools/"
+        },
+        {
+          "label": "rea-agents · npm",
+          "url": "https://www.npmjs.com/package/rea-agents"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-249",
+    "date": "2026-07-15",
+    "year": 2026,
+    "title": "Grok Build 开源",
+    "section": "products",
+    "family": "Grok Build",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源",
+    "summary": "公开 Rust 编写的 Agent Loop、工具、终端 UI 与 Skills、Plugins、Hooks、MCP、Subagents 扩展系统，使完整 Coding Harness 可审计并可接本地模型。",
+    "series": "Grok Build",
+    "branchFrom": "node-247",
+    "research": {
+      "label": "SpaceXAI · Grok Build is Now Open Source",
+      "url": "https://x.ai/news/grok-build-open-source",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "xai-org/grok-build",
+          "url": "https://github.com/xai-org/grok-build"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-250",
+    "date": "2026-07-16",
+    "year": 2026,
+    "title": "Grok 4.5",
+    "section": "models",
+    "family": "SpaceXAI · Grok",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "正式发布",
+    "summary": "面向 Coding、Agentic Tasks 与知识工作联合训练，并把异步多小时 Agent rollout、大规模自动评分和模型评分纳入强化学习。",
+    "series": "Grok",
+    "research": {
+      "label": "SpaceXAI · Introducing Grok 4.5",
+      "url": "https://x.ai/news/grok-4-5",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-251",
+    "date": "2026-07-17",
+    "year": 2026,
+    "title": "PenguinHarness",
+    "section": "products",
+    "family": "Self-Harness / RSI 工具",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源",
+    "summary": "把 Prompt、Skills、Tools 与 Hooks 的自动评测、版本快照和迭代优化做成统一开源 Harness，让固定模型上的 Agent 改进可以重复运行和比较。",
+    "detail": "它改进模型外部 Harness，模型权重保持不变。成本与准确率数据来自官方自有套件。",
+    "series": "PenguinHarness",
+    "research": {
+      "label": "PenguinHarness · Introducing PenguinHarness",
+      "url": "https://penguin.ooo/blog/introducing-penguinharness/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Prism-Shadow/penguin-harness",
+          "url": "https://github.com/Prism-Shadow/penguin-harness"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-252",
+    "date": "2026-07-23",
+    "year": 2026,
+    "title": "Grok Build Workflows",
+    "section": "products",
+    "family": "Grok Build",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "功能发布",
+    "summary": "把大型任务编译为可复用编排脚本，在后台并行分发给最多数百个隔离 Agent，再通过独立验证汇总为一个结果。",
+    "detail": "官方文档给出的常规预算为 128 个 Agent，大任务上限 1,024；这是产品配置上限，不代表所有任务都能有效并行扩展。",
+    "series": "Grok Build",
+    "branchFrom": "node-249",
+    "research": {
+      "label": "SpaceXAI · Workflows in Grok Build",
+      "url": "https://x.ai/news/workflows",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-253",
+    "date": "2026-08-11",
+    "year": 2026,
+    "title": "Grok Bot",
+    "section": "products",
+    "family": "持久化 Work Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "Beta",
+    "summary": "为每个 Bot 提供持久云电脑、浏览器、文件系统和终端，使多个有名字、有记忆的 Agent 能跨应用持续工作，只在需要审批时回来找人。",
+    "series": "Grok Bot",
+    "research": {
+      "label": "SpaceXAI · Introducing Grok Bot",
+      "url": "https://x.ai/news/introducing-grok-bot",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Grok Bot · 官方文档",
+          "url": "https://docs.x.ai/grok-bot/overview"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-254",
+    "date": "2026-08-12",
+    "year": 2026,
+    "title": "Grok 4.6",
+    "section": "models",
+    "family": "SpaceXAI · Grok",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "正式发布",
+    "summary": "用更长的补充训练、重生成 SFT 轨迹和跨 Coding、Computer Use、CAD 等环境的 Agentic RL，强化多步骤长任务与自测。",
+    "series": "Grok",
+    "branchFrom": "node-250",
+    "research": {
+      "label": "SpaceXAI · Introducing Grok 4.6",
+      "url": "https://x.ai/news/grok-4-6",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-255",
+    "date": "2026-09-21",
+    "year": 2026,
+    "title": "Grok 4.7",
+    "section": "models",
+    "family": "SpaceXAI · Grok",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "正式发布",
+    "summary": "换用更大的基础模型，并把更长强化学习集中到多小时任务、自验证和长上下文管理；同时原生训练其理解 Grok Bot Harness。",
+    "series": "Grok",
+    "branchFrom": "node-254",
+    "research": {
+      "label": "SpaceXAI · Introducing Grok 4.7",
+      "url": "https://x.ai/news/grok-4-7",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-256",
+    "date": "2026-10-13",
+    "year": 2026,
+    "title": "CLASHarness",
+    "section": "tech",
+    "family": "多 Agent 冲突评测",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源",
+    "summary": "构造 600 个可验证的多 Agent 冲突任务，测试 Agent 面对过期消息、矛盾指令、共享权限和视觉证据时，能否核验真实状态并完成协调收尾。",
+    "research": {
+      "label": "CLASHarness",
+      "url": "https://arxiv.org/abs/2610.19128",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Google Research · 官方仓库",
+          "url": "https://github.com/google-research/CLASHarness"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-257",
+    "date": "2026-10-13",
+    "year": 2026,
+    "title": "Anthropic Scion",
+    "section": "tech",
+    "family": "Agent-scale 软件工程基础设施",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "工程公开",
+    "summary": "Anthropic 为高并发 Agent 重新设计集中式版本控制：服务端完成提交、合并和历史查询，稀疏按需取文件，支撑每天数万次代码合入与数千万次 CI checkout。",
+    "detail": "Scion 服务 Anthropic 内部的大规模 Agent 工作负载。它展示了 Agent 规模如何改写版本控制、代码审查和 CI 基础设施。",
+    "research": {
+      "label": "Anthropic · Redesigning source control",
+      "url": "https://www.anthropic.com/research/redesigning-source-control",
+      "kind": "官方工程文章"
+    }
+  },
+  {
+    "id": "node-258",
+    "date": "2026-03-17",
+    "year": 2026,
+    "title": "Meta Ranking Engineer Agent",
+    "section": "products",
+    "family": "长程 ML 工程 Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "内部生产系统",
+    "summary": "把排序模型实验串成数天到数周的流程：提出假设、申请预算、启动训练、诊断失败、分析结果并继续下一轮，只在关键决策点交还给工程师。",
+    "detail": "REA 通过休眠与唤醒保存长任务状态，并在算力预算和访问权限内调整计划。Meta 报告的 2 倍模型准确率和 5 倍工程产出来自首轮内部部署。",
+    "series": "Meta REA",
+    "research": {
+      "label": "Meta Engineering · Ranking Engineer Agent",
+      "url": "https://engineering.fb.com/2026/03/17/ml-applications/ranking-engineer-agent-rea-autonomous-ai-system-accelerating-meta-ads-ranking-innovation/",
+      "kind": "官方工程文章"
+    }
+  },
+  {
+    "id": "node-259",
+    "date": "2025-12-29",
+    "year": 2025,
+    "title": "KernelEvolve",
+    "section": "tech",
+    "family": "闭环搜索 / 可验证优化",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "生产系统 / 论文",
+    "summary": "把内核优化变成持续搜索：生成候选、编译运行、检查数值正确性和性能，再把诊断反馈给搜索器，跨 GPU、MTIA 与 CPU 自动迭代数百个实现。",
+    "detail": "专用 Harness、树搜索、并行验证和历史经验组成持续搜索流程。Meta 于 2026-04-02 披露生产部署；吞吐数据对应特定负载和硬件。",
+    "series": "Meta REA",
+    "research": {
+      "label": "Meta Engineering · KernelEvolve",
+      "url": "https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/",
+      "kind": "官方工程文章",
+      "references": [
+        {
+          "label": "KernelEvolve · paper",
+          "url": "https://arxiv.org/abs/2512.23236"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-260",
+    "date": "2026-01-27",
+    "year": 2026,
+    "title": "PARL",
+    "section": "tech",
+    "family": "多 Agent 强化学习",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "训练方法 / 产品验证",
+    "summary": "冻结执行任务的子 Agent，只训练负责拆解、并行调度与汇总的主 Agent；奖励同时约束最终质量、有效并行和子任务完成率。",
+    "detail": "PARL 把强化学习对象从单 Agent 工具轨迹扩展到多 Agent 组织方式，降低所有成员同时更新带来的信用分配混乱。公开实验基于 Kimi Agent Swarm。",
+    "research": {
+      "label": "Kimi K2.5 · technical blog",
+      "url": "https://www.kimi.com/en/blog/kimi-k2-5",
+      "kind": "官方技术报告",
+      "references": [
+        {
+          "label": "Kimi · Agent Swarm technical breakdown",
+          "url": "https://www.kimi.com/en/help/agent/agent-swarm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-261",
+    "date": "2025-01-28",
+    "year": 2025,
+    "title": "goose",
+    "section": "products",
+    "family": "开源本地 Agent",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源发布",
+    "summary": "把可替换模型、本地 CLI/桌面端与 MCP 扩展组合成开源 Agent，在本机执行命令、修改代码、测试并连接外部系统。",
+    "detail": "goose 是 MCP 最早的一批完整客户端之一，证明工具协议可以承载模型无关的本地执行层；项目后来进入 Linux Foundation 的 Agentic AI Foundation。",
+    "series": "goose",
+    "research": {
+      "label": "goose · Introducing codename goose",
+      "url": "https://goose-docs.ai/blog/2025/01/28/introducing-codename-goose/",
+      "kind": "官方项目文章",
+      "references": [
+        {
+          "label": "goose · 官方仓库",
+          "url": "https://github.com/aaif-goose/goose"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-262",
+    "date": "2025-04-09",
+    "year": 2025,
+    "title": "A2A",
+    "section": "tech",
+    "family": "Agent 协议 / 互操作",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开放协议",
+    "summary": "为不同厂商和框架的远程 Agent 规定能力发现、消息、任务状态与产物交换，让跨系统协作不再依赖逐一编写私有适配器。",
+    "detail": "A2A 负责 Agent 间协作，MCP 负责连接工具和数据。首发是草案，随后捐赠给 Linux Foundation；节点按 Google 首次公开日定位。",
+    "research": {
+      "label": "Google · Announcing Agent2Agent Protocol",
+      "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Google Cloud · A2A donated to Linux Foundation",
+          "url": "https://developers.googleblog.com/google-cloud-donates-a2a-to-linux-foundation/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-263",
+    "date": "2025-05-29",
+    "year": 2025,
+    "title": "SWE-bench Live",
+    "section": "tech",
+    "family": "动态代码评测 / 环境生成",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源",
+    "summary": "持续从新 GitHub issue 构造仓库级任务，并由 RepoLaunch 自动搭建和验证 Docker 环境，降低静态题集被训练污染和快速过时的问题。",
+    "detail": "首发包含 1,319 个来自 2024 年后的任务、93 个仓库。持续构题提高了新鲜度和环境覆盖，任务歧义与数据泄漏仍要靠生成后的验证流程处理。",
+    "research": {
+      "label": "SWE-bench Goes Live!",
+      "url": "https://arxiv.org/abs/2505.23419",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Microsoft · SWE-bench-Live repository",
+          "url": "https://github.com/microsoft/SWE-bench-Live"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-264",
+    "date": "2025-08-27",
+    "year": 2025,
+    "title": "Agent Client Protocol",
+    "section": "tech",
+    "family": "Agent 协议 / 互操作",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开放协议",
+    "summary": "把 Coding Agent 与编辑器界面解耦：同一 Agent 可接入不同 IDE，并复用实时 diff、多文件审阅、终端输出、权限控制和 MCP 工具界面。",
+    "detail": "ACP 用精简 JSON-RPC 连接客户端与本地 Agent，负责界面呈现和控制；A2A 负责远程 Agent 间协作。",
+    "research": {
+      "label": "Zed · Bring Your Own Agent",
+      "url": "https://zed.dev/blog/bring-your-own-agent-to-zed",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Agent Client Protocol · official site",
+          "url": "https://agentclientprotocol.com/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-265",
+    "date": "2025-09-21",
+    "year": 2025,
+    "title": "SWE-Bench Pro",
+    "section": "tech",
+    "family": "长程软件工程评测",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 评测",
+    "summary": "用跨多文件、长时间的企业级仓库任务替代短小补丁，并以公开、隐藏和私有代码集减少训练污染。",
+    "detail": "论文首发 1,865 个任务、41 个仓库；公开榜单后来删除无效任务并收紧网络与复评协议。各版任务和协议不同，分数应按版本比较。",
+    "research": {
+      "label": "SWE-Bench Pro",
+      "url": "https://arxiv.org/abs/2509.16941",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Scale AI · SWE-Bench Pro V2 methodology",
+          "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-266",
+    "date": "2025-11-07",
+    "year": 2025,
+    "title": "Terminal-Bench 2.0 + Harbor",
+    "section": "tech",
+    "family": "可验证环境 / Env Scaling",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "评测 / 开源框架",
+    "summary": "把终端任务、容器验证、云端并发运行和训练 rollout 统一到同一套 Harness，使评测环境既能复现，也能扩展到 SFT、RL 和大规模实验。",
+    "detail": "Terminal-Bench 2.0 重新核验任务；Harbor 把可装入容器的 Agent 接到统一运行接口。后续 2.1、3.0、4.0 作为同一评测体系持续维护。",
+    "research": {
+      "label": "Terminal-Bench · 2.0 and Harbor",
+      "url": "https://www.tbench.ai/news/announcement-2-0",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Harbor · official repository",
+          "url": "https://github.com/harbor-framework/harbor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-267",
+    "date": "2024-08-13",
+    "year": 2024,
+    "title": "SWE-bench Verified",
+    "section": "tech",
+    "family": "代码评测 / 人工验证",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "评测集 / 前沿测量已失真",
+    "summary": "由专业开发者复核问题描述和测试，筛出 500 个可解、范围清楚的仓库任务，并用 Docker Harness 提高结果的可复现性。",
+    "detail": "它一度是前沿 Coding Agent 的默认指标。OpenAI 于 2026-02 因训练数据污染和错误测试停止报告该分数；2026-07 又发现 SWE-Bench Pro 约 30% 的题目存在问题并撤回推荐，说明静态真实仓库评测需要持续审计，不能只靠换榜。",
+    "research": {
+      "label": "OpenAI · Introducing SWE-bench Verified",
+      "url": "https://openai.com/index/introducing-swe-bench-verified/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "OpenAI · Why we no longer evaluate SWE-bench Verified",
+          "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+        },
+        {
+          "label": "OpenAI · Separating signal from noise in coding evaluations",
+          "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-268",
+    "date": "2025-07-16",
+    "year": 2025,
+    "title": "SWE-Perf",
+    "section": "tech",
+    "family": "性能优化评测",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源",
+    "summary": "用真实仓库中的性能优化 PR 测试 Agent：补丁不仅要保持功能正确，还要在可执行基准中稳定降低运行时间。",
+    "detail": "首发包含 140 个任务，提供完整仓库、目标函数、性能测试和专家补丁。复现实验需同时报告机器配置、方差和统计稳定性。",
+    "research": {
+      "label": "SWE-Perf",
+      "url": "https://arxiv.org/abs/2507.12415",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "SWE-Perf · official repository",
+          "url": "https://github.com/SWE-Perf/SWE-Perf"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-269",
+    "date": "2025-08-19",
+    "year": 2025,
+    "title": "AGENTS.md",
+    "section": "tech",
+    "family": "仓库上下文 / 开放约定",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开放格式",
+    "summary": "给 Coding Agent 一个可预测、可分目录继承的仓库说明入口，用来声明构建、测试、代码规范和业务约束，减少每个工具各自维护私有指令文件。",
+    "detail": "AGENTS.md 是轻量互操作约定，用可继承文件向 Agent 提供仓库说明。首个提交为 2025-08-19，同年 12 月捐赠给 Linux Foundation 的 AAIF。",
+    "research": {
+      "label": "AGENTS.md · official site",
+      "url": "https://agents.md/",
+      "kind": "开放标准",
+      "references": [
+        {
+          "label": "OpenAI · AGENTS.md donated to AAIF",
+          "url": "https://openai.com/index/agentic-ai-foundation/"
+        },
+        {
+          "label": "AAIF · project record",
+          "url": "https://aaif.io/projects/agents-md"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-270",
+    "date": "2024-03-12",
+    "year": 2024,
+    "title": "OpenHands",
+    "section": "products",
+    "family": "开源软件工程 Agent",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源项目启动",
+    "summary": "把写代码、终端执行、网页浏览、沙盒隔离、多 Agent 协作和评测接入同一开放平台，成为软件工程 Agent 研究与复现的重要公共底座。",
+    "detail": "项目最初名为 OpenDevin，2024-03-12 创建；正式论文在 2024-07 公开，定义了可扩展的软件 Agent 平台。",
+    "series": "OpenHands",
+    "research": {
+      "label": "OpenHands · one-year history",
+      "url": "https://www.openhands.dev/blog/one-year-of-openhands-a-journey-of-open-source-ai-development",
+      "kind": "官方项目文章",
+      "references": [
+        {
+          "label": "OpenHands · platform paper",
+          "url": "https://arxiv.org/abs/2407.16741"
+        },
+        {
+          "label": "OpenHands · official repository",
+          "url": "https://github.com/OpenHands/OpenHands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-271",
+    "date": "2024-04-11",
+    "year": 2024,
+    "title": "OSWorld",
+    "section": "tech",
+    "family": "Computer Use / 执行环境评测",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 开源环境",
+    "summary": "在真实操作系统和桌面应用中执行 369 个跨应用任务，用可复现初始状态和执行脚本检查最终状态。",
+    "detail": "OSWorld 覆盖 Ubuntu、Windows、macOS 和文件系统。Verified/2.0 修改了环境与协议，分数需按版本比较。",
+    "research": {
+      "label": "OSWorld",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "OSWorld · official repository",
+          "url": "https://github.com/xlang-ai/OSWorld"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-272",
+    "date": "2025-09-29",
+    "year": 2025,
+    "title": "Context Editing + Memory",
+    "section": "tech",
+    "family": "上下文管理 / 持久记忆",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开发者 Beta",
+    "summary": "把长任务上下文拆成两层：主动清除过期工具结果，再用客户端文件跨会话保存项目状态和经验。",
+    "detail": "Context Editing 在服务端裁剪上下文；Memory Tool 发出文件操作请求，应用负责存储、权限和内容校验。",
+    "research": {
+      "label": "Anthropic · Managing context",
+      "url": "https://claude.com/blog/context-management",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Claude Platform · context editing",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+        },
+        {
+          "label": "Claude Platform · memory tool",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-273",
+    "date": "2025-10-16",
+    "year": 2025,
+    "title": "Agent Skills",
+    "section": "tech",
+    "family": "可组合程序性知识",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "功能发布 / 后开放标准",
+    "summary": "用带元数据的 SKILL.md、脚本和参考文件封装程序性知识；Agent 先读取简短描述，命中任务后再按需加载完整内容。",
+    "detail": "首发于 Claude，2025-12-18 发布为跨平台开放标准，2026-10 捐赠给 AAIF。Skills 封装做事方法，MCP 连接外部工具；第三方 Skill 需单独审查。",
+    "research": {
+      "label": "Anthropic · Equipping agents with Agent Skills",
+      "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+      "kind": "官方工程文章",
+      "references": [
+        {
+          "label": "Anthropic · Skills donated to AAIF",
+          "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+        },
+        {
+          "label": "Agent Skills · open standard",
+          "url": "https://agentskills.io/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-274",
+    "date": "2025-11-26",
+    "year": 2025,
+    "title": "Long-running Agent Harness",
+    "section": "tech",
+    "family": "长程 Harness / 跨上下文交接",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "官方工程方法",
+    "summary": "把超出单个上下文窗口的软件任务拆成初始化与增量执行两种角色，并要求每轮留下代码、测试、进度文件和清晰交接状态。",
+    "detail": "Anthropic 用可执行测试、版本控制和结构化进度记录实现跨会话恢复，Harness 负责失败恢复与验收。",
+    "research": {
+      "label": "Anthropic · Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "kind": "官方工程文章"
+    }
+  },
+  {
+    "id": "node-275",
+    "date": "2026-02-11",
+    "year": 2026,
+    "title": "Harness Engineering",
+    "section": "tech",
+    "family": "Agent-first 软件工程",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "官方生产实践",
+    "summary": "把工程重点从亲手写代码转向让仓库对 Agent 可读、可运行、可验证：短 AGENTS.md 作索引，文档作事实源，worktree 隔离，日志指标和测试直接暴露给 Agent。",
+    "detail": "百万行代码、1,500 个 PR 和约十倍速度来自 OpenAI 的单个内部项目。可复用部分是环境、反馈、自动审查、CI 和可观察性组成的 Harness。",
+    "research": {
+      "label": "OpenAI · Harness engineering",
+      "url": "https://openai.com/index/harness-engineering/",
+      "kind": "官方工程文章"
+    }
+  },
+  {
+    "id": "node-276",
+    "date": "2026-10-02",
+    "year": 2026,
+    "title": "VERSE",
+    "section": "tech",
+    "family": "Optimizer 自我改进 / 验证",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 预印本",
+    "summary": "让负责改进 Agent 的 Optimizer 同时改写自己的诊断、编辑和验证工具，并用可执行测试筛掉看似合理但实际退化的改动。",
+    "detail": "执行测试负责拦截 Optimizer 自我改写中的退化；VERSE 把 Optimizer 代码也放进搜索空间。",
+    "research": {
+      "label": "VERSE: Verified Self-Evolving Optimizer",
+      "url": "https://arxiv.org/abs/2610.02616",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-277",
+    "date": "2026-10-13",
+    "year": 2026,
+    "title": "UCoE",
+    "section": "tech",
+    "family": "Verifier–Harness 协同演化",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 预印本",
+    "summary": "针对无标准答案的开放任务，同时演化可执行 Verifier 与 Harness；新验证器在已知偏好对比集上胜过旧版本后接管。",
+    "detail": "UCoE 固定模型权重，改进验证程序和外层状态。偏好对比集决定系统能识别哪些改进。",
+    "research": {
+      "label": "Verifier-Harness Co-Evolution",
+      "url": "https://arxiv.org/abs/2610.17609",
+      "kind": "论文 / 研究",
+      "references": [
+        {
+          "label": "Unified Co-Evolution · repository",
+          "url": "https://github.com/tianyi0216/Unified-Co-Evolution"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-278",
+    "date": "2026-10-16",
+    "year": 2026,
+    "title": "Self-HPO",
+    "section": "tech",
+    "family": "Harness–Policy 联合优化",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 预印本",
+    "summary": "交替执行两步：当前模型分析失败并提出 Harness 改动，再在选中的 Harness 下做强化学习；训练中暴露的难题进入下一轮搜索。",
+    "detail": "Self-HPO 交替更新 Harness 与模型策略。实验覆盖有限模型和三类 Coding benchmark，尚无开放环境的长期运行数据。",
+    "research": {
+      "label": "Self-Evolving Coding Agents via Harness-Policy Optimization",
+      "url": "https://arxiv.org/abs/2610.22791",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-279",
+    "date": "2025-03-11",
+    "year": 2025,
+    "title": "Responses API + Agents SDK",
+    "section": "tech",
+    "family": "Agent Runtime / 可观察性",
+    "stage": "03 工具调用与任务训练",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "正式发布 / 开源 SDK",
+    "summary": "把模型调用、Web/File Search、Computer Use、Agent handoff、guardrail 和执行 trace 组合为统一开发栈，减少每个团队重复编写 Agent Loop 与观测层。",
+    "detail": "Responses API 提供托管接口，Agents SDK 提供开源编排库；任务拆解、工具权限、评测和生产可靠性仍由应用实现。",
+    "research": {
+      "label": "OpenAI · New tools for building agents",
+      "url": "https://openai.com/index/new-tools-for-building-agents/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-280",
+    "date": "2025-11-17",
+    "year": 2025,
+    "title": "Live-SWE-agent",
+    "section": "tech",
+    "family": "在线 Scaffold 自我演化",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "论文 / 预印本",
+    "summary": "从只会调用 Bash 的最小 Agent 出发，在解决真实软件任务的同时分析失败、修改自身 scaffold，并把有效改动带到后续任务。",
+    "detail": "它在线改写模型外的执行脚手架，模型权重保持不变。任务顺序、评测反馈和可修改代码范围会影响结果。",
+    "research": {
+      "label": "Live-SWE-agent",
+      "url": "https://arxiv.org/abs/2511.13646",
+      "kind": "论文 / 研究"
+    }
+  },
+  {
+    "id": "node-281",
+    "date": "2026-04-27",
+    "year": 2026,
+    "title": "Symphony",
+    "section": "tech",
+    "family": "持续 Coding Agent 编排",
+    "stage": "04 自动改进",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-03",
+    "status": "开源规范 / 参考实现",
+    "summary": "把项目管理看板变成 Agent 控制面：每个开放任务都有独立工作区和持续运行的 Coding Agent，并按 WORKFLOW.md 交付 PR、证据和人工审查。",
+    "detail": "Symphony 是 Codex App Server 的最小编排参考。OpenAI 报告的“部分团队 PR 增长 500%”来自内部使用。",
+    "research": {
+      "label": "OpenAI · Symphony",
+      "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+      "kind": "官方工程文章"
+    }
+  },
+  {
+    "id": "node-282",
+    "date": "2025-09-26",
+    "year": 2025,
+    "title": "Kimi Agent",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "Agent 模式发布",
+    "summary": "把研究、网站、文档、表格和幻灯片交给同一 Agent 端到端完成，浏览器、终端和文件系统从单项工具变成通用执行环境。",
+    "detail": "首发名称为 OK Computer Agent mode。当前官方统一称 Kimi Agent；后续模型、Agent Swarm 与 Kimi Claw 扩展了它的长程执行和后台自动化能力。",
+    "series": "Kimi Agent",
+    "research": {
+      "label": "Kimi · Agent overview",
+      "url": "https://www.kimi.com/en/help/agent/agent-overview",
+      "kind": "官方文档"
+    }
+  },
+  {
+    "id": "node-283",
+    "date": "2026-05-19",
+    "year": 2026,
+    "title": "Gemini Spark",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "Beta",
+    "summary": "Google 把 Gemini 变成 24/7 云端 Personal Agent：接入 Gmail、Docs、Slides 等 Workspace，可按计划或触发器在用户离开后继续执行。",
+    "detail": "Spark 运行在 Gemini 3.5 与 Antigravity Harness 上。2026-06 扩展到 macOS，可整理本地文件并跨桌面与 Workspace 完成复杂流程。",
+    "series": "Gemini Spark",
+    "research": {
+      "label": "Google · Gemini Spark",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Gemini Apps · release updates",
+          "url": "https://gemini.google.com/updates"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-284",
+    "date": "2026-08-26",
+    "year": 2026,
+    "title": "Instinct",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "邀请制 Beta",
+    "summary": "不另造工作台，用户通过短信或电话交代任务；Agent 使用自己的手机和电脑完成预订、购物、取消订阅与现实世界协调。",
+    "detail": "Instinct 的入口足够低摩擦，但代用户操作账户、通信和支付需要极高权限。首轮公开测试同时引发隐私条款和安全模型争议。",
+    "series": "Instinct",
+    "research": {
+      "label": "Instinct · official site",
+      "url": "https://instinct.com/",
+      "kind": "官方产品页",
+      "references": [
+        {
+          "label": "TechCrunch · invite-only launch and privacy concerns",
+          "url": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-285",
+    "date": "2026-09-08",
+    "year": 2026,
+    "title": "Meta Muse",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "正式发布 / 分批上线",
+    "summary": "每位用户获得独立 Secure VM、浏览器和长期记忆；Muse 跨应用推进个人目标，敏感操作经过隔离的 Sentinel Agent 与用户审批。",
+    "detail": "Muse 可发邮件、填写表单、预订和购买，并在应用关闭后继续工作。权限、凭证隔离、审计轨迹和撤销访问被做成 Personal Agent 的产品底座。",
+    "series": "Meta Muse",
+    "research": {
+      "label": "Meta · Introducing Muse",
+      "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-286",
+    "date": "2026-09-28",
+    "year": 2026,
+    "title": "Manus Cue",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "Early Access",
+    "summary": "把 Personal Agent 做成可组队的数字身份：每个 Agent 拥有自己的邮箱、电话、钱包和云电脑，可在群聊中分工、交接并持续推进任务。",
+    "detail": "Cue 与 Manus 2.0 同日发布。用户设定预算、权限和最终决策，多名 Agent 分别研究、筛选、制作和联络，把单一助手扩展为个人 Agent 团队。",
+    "series": "Manus Cue",
+    "research": {
+      "label": "Manus · Introducing Manus 2.0 and Cue",
+      "url": "https://www.manus.im/uk/blog/introducing-manus-2-0",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-287",
+    "date": "2026-09-29",
+    "year": 2026,
+    "title": "OpenAI Dots",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "正式发布",
+    "summary": "常驻 Agent 获得自己的云电脑与浏览器，通过 4,000 多个插件连接应用，学习用户反馈，并从 ChatGPT、Slack 或 Teams 持续处理目标。",
+    "detail": "Dots 将后台 proactive research、Custom Rules、审批和 Activity View 组合成可治理的 Personal Agent；Specialist Dots 则把同一机制扩展到组织岗位。",
+    "series": "OpenAI Dots",
+    "research": {
+      "label": "OpenAI · Introducing dots",
+      "url": "https://openai.com/index/introducing-dots/",
+      "kind": "官方发布"
+    }
+  },
+  {
+    "id": "node-288",
+    "date": "2026-10-19",
+    "year": 2026,
+    "title": "Wabi 2.0",
+    "section": "products",
+    "family": "Personal Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-04",
+    "status": "公开发布",
+    "summary": "把 Personal Agent 从单人私聊改成多人共享线程：Agent 主动协调家庭或朋友的计划，并按任务即时生成可点击的小应用和界面。",
+    "detail": "Wabi 2.0 于 2026-09-28 先以邀请制发布，10-19 面向 iOS、Android 与 Mac 公开开放。共享线程让参与者共同查看进度、补充信息和完成审批。",
+    "series": "Wabi 2.0",
+    "research": {
+      "label": "Wabi · official site",
+      "url": "https://wabi.ai/",
+      "kind": "官方产品页",
+      "references": [
+        {
+          "label": "Wabi 2.0 · official launch post",
+          "url": "https://x.com/ekuyda/status/2112212804979880239"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-289",
+    "date": "2023-03-30",
+    "year": 2023,
+    "title": "Auto-GPT Classic",
+    "section": "products",
+    "family": "开源自主 Agent",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-08",
+    "status": "开源实验 / 原始路线退场",
+    "summary": "把 GPT-4、工具、记忆与循环执行拼成早期全自主 Agent，迅速引爆开源社区，也暴露死循环、任务漂移和失控成本。",
+    "detail": "Auto-GPT Classic 证明了自主 Agent 概念能形成巨大传播，但原始开放循环难以稳定完成真实任务。项目后来转向可控工作流和多专家平台，原始 Classic 形态留作历史版本。",
+    "series": "Auto-GPT",
+    "research": {
+      "label": "AutoGPT · official repository",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "kind": "官方仓库",
+      "references": [
+        {
+          "label": "Auto-GPT · launch discussion",
+          "url": "https://news.ycombinator.com/item?id=35413054"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-290",
+    "date": "2025-02-27",
+    "year": 2025,
+    "title": "GPT-4.5 Preview",
+    "section": "models",
+    "family": "OpenAI · GPT / o 系列",
+    "stage": "03 仓库级执行",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-08",
+    "status": "研究预览 / API 已关闭",
+    "summary": "用更大规模预训练换取更自然的对话、创作和规划能力，但价格与计算成本远高于 GPT-4o，未形成可持续的开发者产品。",
+    "detail": "GPT-4.5 Preview 的 API 价格为每百万输入 75 美元、输出 150 美元。OpenAI 于 2025-04 宣布弃用，并在 2025-07-14 关闭 API，推荐迁移到 GPT-4.1。",
+    "series": "OpenAI · GPT / o 系列",
+    "research": {
+      "label": "OpenAI · Introducing GPT-4.5",
+      "url": "https://openai.com/index/introducing-gpt-4-5/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "OpenAI API · GPT-4.5 deprecation",
+          "url": "https://developers.openai.com/api/docs/deprecations"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-291",
+    "date": "2023-03-23",
+    "year": 2023,
+    "title": "ChatGPT Plugins",
+    "section": "products",
+    "family": "ChatGPT 工具生态",
+    "stage": "03 工具型 Agent",
+    "developmentStage": "tool",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-08",
+    "status": "Beta / 已关闭",
+    "summary": "把第三方服务接入 ChatGPT，一度被视为 AI 应用商店的起点；上线约一年后停止新安装，能力转入 GPTs 与 Actions。",
+    "detail": "OpenAI 于 2023-03-23 发布 ChatGPT Plugins。2024-03-19 起无法安装插件或新建插件对话，既有对话于 2024-04-09 停止；官方将迁移方向指向 GPTs 与 Actions。",
+    "series": "ChatGPT 工具生态",
+    "research": {
+      "label": "OpenAI · ChatGPT release notes",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "kind": "官方发布记录",
+      "references": [
+        {
+          "label": "OpenAI Developer Community · Plugins closed",
+          "url": "https://community.openai.com/t/plugin-store-and-new-chats-with-plugins-closed-march-19-2024/689877"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-292",
+    "date": "2022-06-23",
+    "year": 2022,
+    "title": "Amazon CodeWhisperer",
+    "section": "products",
+    "family": "AI 编程助手",
+    "stage": "01 补全与对话",
+    "developmentStage": "generate",
+    "origin": "supplement",
+    "verifiedAt": "2026-11-08",
+    "status": "预览发布 / 品牌已并入 Amazon Q",
+    "summary": "AWS 正面推出的 Copilot 对手，覆盖代码补全与安全扫描；独立品牌不到两年便并入 Amazon Q Developer。",
+    "detail": "Amazon CodeWhisperer 于 2022-06-23 公开预览、2023-04 正式发布。AWS 于 2024-04-30 将其代码建议与安全扫描能力并入 Amazon Q Developer，CodeWhisperer 不再作为独立产品延续。",
+    "series": "Amazon CodeWhisperer",
+    "research": {
+      "label": "AWS · CodeWhisperer preview",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2022/06/aws-announces-amazon-codewhisperer-preview/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "AWS · Amazon Q Developer GA",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2024/04/amazon-q-developer-generally-available/"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,93 @@
+name: CI & Visual Smoke (AIFind)
+
+# Fast PR and main verification for pixelieee/aifind:
+#   1. Deterministic build (`vite build && node scripts/prepare-sites-build.mjs`)
+#   2. Node unit/worker tests (`tests/*.test.mjs`)
+#   3. Headless Chromium smoke check on built `dist/client` (desktop + mobile viewports):
+#      asserts HTTP 200, zero uncaught pageerror/console.error, zero horizontal overflow, and zero broken images.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-smoke:
+    name: Build, test & headless browser smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static bundle
+        run: npm run build
+
+      - name: Run unit and worker tests
+        run: node --test tests/*.test.mjs
+
+      - name: Install Playwright Chromium for smoke check
+        run: |
+          npm install --no-save --prefix /tmp/pw-smoke playwright-core
+          /tmp/pw-smoke/node_modules/.bin/playwright-core install chromium
+
+      - name: Run headless zero-error & zero-broken-image smoke (desktop + mobile)
+        run: |
+          set -euo pipefail
+          npx vite preview --port 4173 --strictPort &
+          SERVER_PID=$!
+          trap 'kill "${SERVER_PID}" 2>/dev/null || true' EXIT
+
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null 2>&1; then break; fi
+            sleep 0.5
+          done
+
+          NODE_PATH=/tmp/pw-smoke/node_modules node - <<'EOF'
+          const { chromium } = require("playwright-core");
+          (async () => {
+            const browser = await chromium.launch();
+            const viewports = [
+              { name: "desktop", width: 1440, height: 900 },
+              { name: "mobile", width: 390, height: 844 },
+            ];
+            for (const vp of viewports) {
+              const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+              const errors = [];
+              page.on("pageerror", (err) => errors.push("pageerror: " + err.message));
+              page.on("console", (msg) => {
+                if (msg.type() === "error") errors.push("console.error: " + msg.text());
+              });
+              const res = await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+              if (!res || res.status() >= 400) throw new Error(`${vp.name}: HTTP ${res ? res.status() : "null"}`);
+              const stats = await page.evaluate(() => {
+                const imgs = [...document.querySelectorAll("img")];
+                const broken = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
+                const textLen = (document.body.innerText || "").trim().length;
+                const overflow = document.documentElement.scrollWidth > window.innerWidth;
+                return { imgCount: imgs.length, broken, textLen, overflow };
+              });
+              console.log(vp.name, stats);
+              if (stats.textLen < 20) throw new Error(`${vp.name}: blank page detected`);
+              if (stats.overflow) throw new Error(`${vp.name}: horizontal overflow detected`);
+              if (stats.broken.length > 0) throw new Error(`${vp.name}: broken images: ${stats.broken.join(", ")}`);
+              if (errors.length > 0) throw new Error(`${vp.name}: runtime errors: ${errors.join(" | ")}`);
+              await page.close();
+            }
+            await browser.close();
+          })().catch((e) => { console.error(e); process.exit(1); });
+          EOF

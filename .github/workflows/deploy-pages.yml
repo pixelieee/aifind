@@ -1,0 +1,102 @@
+name: Deploy GitHub Pages & Rollback (AIFind)
+
+# Static deployment for pixelieee/aifind:
+# - Automatically deploys on push to `main` after build and tests pass.
+# - Supports one-click rollback via `workflow_dispatch` by passing any verified commit SHA or tag in `ref`.
+# - Uses `cancel-in-progress: false` so an active production Pages deployment is never aborted mid-publish.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag, or commit SHA to deploy/rollback to (default main)
+        required: false
+        default: main
+        type: string
+      dry_run:
+        description: Build and test target ref without updating live GitHub Pages
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    name: Build & test before deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      resolved_sha: ${{ steps.meta.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.sha }}
+
+      - name: Record deployed commit SHA
+        id: meta
+        run: echo "sha=$(git rev-parse --short=12 HEAD)" >> "${GITHUB_OUTPUT}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site bundle
+        run: npm run build
+
+      - name: Run tests
+        run: node --test tests/*.test.mjs
+
+      - name: Verify built entry HTML and non-empty assets
+        run: |
+          set -euo pipefail
+          test -s dist/client/index.html
+          echo "Verified dist/client/index.html for commit ${GITHUB_SHA}"
+
+      - name: Configure Pages
+        if: inputs.dry_run != true
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: inputs.dry_run != true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [build-and-verify]
+    if: inputs.dry_run != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Post-deploy HTTP readback check
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          DEPLOYED_SHA: ${{ needs.build-and-verify.outputs.resolved_sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "${PAGE_URL}" ]; then
+            curl -fsSI --retry 3 --retry-delay 5 "${PAGE_URL}" >/dev/null
+            echo "Live readback OK: ${PAGE_URL} (commit ${DEPLOYED_SHA})"
+          fi

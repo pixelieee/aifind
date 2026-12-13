@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%site-mark.svg" />
+    <meta name="theme-color" content="#f7f2e4" />
+    <script>
+      // Resolve before the first paint, including when local storage is unavailable.
+      (() => {
+        let preference;
+        try { preference = localStorage.getItem("ai-coding-theme"); } catch {}
+        const theme = preference === "light" || preference === "dark" ? preference :
+          (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#201e1a" : "#f7f2e4");
+      })();
+    </script>
+    <meta name="description" content="AIFind · 查 AI 实测账单、回旋镖时间轴与一手原链，任选两个实体对线。" />
+    <meta property="og:title" content="AIFind · AI 实证评鉴与回旋镖档案室" />
+    <meta property="og:description" content="AIFind · 查 AI 实测账单、回旋镖时间轴与一手原链，任选两个实体对线。" />
+    <meta property="og:image" content="./ai-coding-timeline.png" />
+    <title>AIFind · AI 实证评鉴与回旋镖档案室</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
