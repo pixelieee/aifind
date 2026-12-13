@@ -140,6 +140,12 @@ test("categories, vendors, evidence and keywords compose against the event, not 
       assert.ok(selected.includes(event) || selected.some(report => report.launchId === event.entityId), event.id);
     }
   }
+  const combined = filterTimelineEvents(events, { sourceTypes: ["github", "hn"] });
+  assert.ok(combined.some(e => e.sourceType === "github") && combined.some(e => e.sourceType === "hn"));
+  assert.ok(combined.every(e => ["github", "hn"].includes(e.sourceType)));
+  assert.ok(filterTimelineEvents(events, { ...full, vendor: "Cognition", query: "Devin Desktop" }).length > 0);
+  assert.ok(filterTimelineEvents(events, { ...full, vendor: "OpenCode", query: "OpenCode" }).length > 1);
+  assert.ok(entities.find(e => e.id === "node-001").sourceTypes.length > 1);
 });
 
 test("mobile navigation has five direct tabs including timeline and verdict", () => {

@@ -19,11 +19,15 @@ export const SOURCE_TYPES = {
 
 const sourceAliases = { hn_reddit: "hn", self_test: "lab", commentary: "community" };
 
+function parseHost(url) {
+  try { return new URL(url).hostname; } catch { return ""; }
+}
+
 export function inferSourceType(source) {
   if (Object.hasOwn(sourceAliases, source?.sourceType)) return sourceAliases[source.sourceType];
   if (Object.hasOwn(SOURCE_TYPES, source?.sourceType)) return source.sourceType;
   const url = typeof source === "string" ? source : source?.url || "";
-  const host = URL.canParse(url) ? new URL(url).hostname : "";
+  const host = parseHost(url);
   const label = `${source?.kind || ""} ${source?.label || ""}`;
   if (/(^|\.)(news\.ycombinator\.com|reddit\.com)$/.test(host)) return "hn";
   if (/(^|\.)(substack\.com|x\.com|twitter\.com|zhihu\.com|community\.openai\.com)$/.test(host)) return "community";
@@ -60,7 +64,7 @@ export const flagships = [
   {
     id: "google-gemini-antigravity", name: "Google Gemini 4 & Antigravity", short: "Gemini 4", vendor: "Google", aliases: "谷歌 Antigravity",
     tier: "模型生态 · Agent 平台", baseScore: 89, penalties: [4.5, 4.3],
-    baseReason: "2026 年下半年连发 Gemini 4 Argon / Hydrogen / Neon 三连登顶 HN 千赞热榜，Antigravity 与 AI Studio 免费档门槛极低，多模态与长上下文底子扎实",
+    baseReason: "2026 年下半年连发 Gemini 4 Argon / Hydrogen / Neon 三连登上 HN 热榜（两款破千赞），Antigravity 与 AI Studio 免费档门槛极低，多模态与长上下文底子扎实",
     penaltyReasons: [
       "2026 年 5 月仅给 30 天缓冲即停服旧 Gemini CLI 强推迁移 Antigravity，重演 Google 砍产品传统",
       "AI Studio 免费档频发限流且思考/长上下文计费不透明，引发开发者账单刺客与额度缩水投诉",
@@ -147,13 +151,13 @@ export const flagships = [
       { sourceType: "github", label: "GitHub · openai/codex (138.1k Stars)", url: "https://github.com/openai/codex" },
       { sourceType: "benchmark", label: "Artificial Analysis · GPT-6.3 Astra 性价比评测", url: "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" },
       { sourceType: "hn", label: "HN · GPT-6.3 Astra 发布热帖 (1727 pts / 977 cmts)", url: "https://news.ycombinator.com/item?id=50857431" },
-      { sourceType: "lab", label: "独立金丝雀实测 · Codex 5 档全 9.00/9.00 (2026-12-13)", url: "https://pixelieee.github.io/aifind/" },
+      { sourceType: "lab", label: "独立金丝雀实测 · Codex 5 档全 9.00/9.00 (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=openai-codex-astra&mode=data" },
     ],
     events: [
       ["2026-04-26", "自废 SWE-bench Verified 旧尺子", "披露 59.4% 失败抽样题存在测试漏洞与数据泄漏，宣布弃用该榜单。", { sourceType: "official", label: "OpenAI · Why we no longer evaluate SWE-bench Verified", url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" }, { category: "agent", isBoomerang: true }],
       ["2026-12-11", "GPT-6.3 Astra 发布并给 3x 额度", "回应 6.2 反响平淡，推出持久任务模式与 3 倍订阅额度，HN 冲上 1,727 赞。", { sourceType: "official", label: "OpenAI · Introducing GPT-6.3 Astra", url: "https://openai.com/index/introducing-gpt-6-3-astra/" }, { category: "agent", isBoomerang: true, summaryRoast: "五档都拿满分，21 行代码就交了卷。" }],
       ["2026-12-11", "成本效率四倍优势获第三方确认", "Artificial Analysis 实测仅差榜首 1 分、单任务便宜约 4 倍，HN 获 510 赞。", { sourceType: "benchmark", label: "Artificial Analysis · GPT-6.3 Astra", url: "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" }, { category: "agent" }],
-      ["2026-12-13", "金丝雀实测 5 组全满分", "codex-cli 0.177.1 下 5 档配置全员 9.00/9.00，API 耗时 15.0s 至 17.8s，0 断连。", { sourceType: "lab", label: "AIFind 基准与实测方法", url: "https://pixelieee.github.io/aifind/" }, { category: "agent" }],
+      ["2026-12-13", "金丝雀实测 5 组全满分", "codex-cli 0.177.1 下 5 档配置全员 9.00/9.00，API 耗时 15.0s 至 17.8s，0 断连。", { sourceType: "lab", label: "AIFind · Codex 实测数据页", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=openai-codex-astra&mode=data" }, { category: "agent" }],
     ],
     danmakuSeeds: [
       "仅差榜首 1 分还便宜 4 倍，这波 3x 额度把友商防线冲散了",
@@ -241,14 +245,14 @@ export const flagships = [
       { sourceType: "community", label: "Simon Willison · Cursor 定价风波拆解", url: "https://simonwillison.net/2025/Jul/5/cursor-clarifying-our-pricing/" },
       { sourceType: "hn", label: "HN · Clarifying our pricing (84 pts / 89 cmts)", url: "https://news.ycombinator.com/item?id=44470148" },
       { sourceType: "hn", label: "HN · Cursor Composer 2 底模争议 (276 pts)", url: "https://news.ycombinator.com/item?id=47452404" },
-      { sourceType: "lab", label: "独立金丝雀实测 · 31 模型探活与 MCP 冷启 A/B (2026-12-13)", url: "https://pixelieee.github.io/aifind/" },
+      { sourceType: "lab", label: "独立金丝雀实测 · 31 模型探活与 MCP 冷启 A/B (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=cursor-ultra&mode=data" },
     ],
     events: [
       ["2025-06-17", "推 $200 Ultra 与改计费", "上线月付 200 美元 Ultra 档位并把 Pro 从 500 次请求改为按 API 成本计费池，引发大量意外超额扣费投诉。", { sourceType: "official", label: "Cursor · New Tier", url: "https://www.cursor.com/en/blog/new-tier" }, { category: "agent" }],
       ["2025-07-04", "官方公开道歉并退款", "CEO Michael Truell 发文承认定价沟通混乱，承诺退还三周内的意外超额账单。", { sourceType: "official", label: "Cursor · Clarifying our pricing", url: "https://cursor.com/en/blog/june-2025-pricing" }, { category: "agent", isBoomerang: true }],
       ["2026-03-20", "自研 Composer 2 遭扒底模争议", "社区拆解 Composer 2 疑似基于 Kimi K2.5 做强化学习微调，HN 讨论冲上 276 赞。", { sourceType: "hn", label: "HN #47452404", url: "https://news.ycombinator.com/item?id=47452404" }, { category: "agent", isBoomerang: true }],
       ["2026-05-18", "Composer 2.5 发布回暖", "推出 Composer 2.5 提速编码循环，HN 获 290 赞与 225 条讨论。", { sourceType: "official", label: "Cursor · Composer 2.5", url: "https://cursor.com/blog/composer-2-5" }, { category: "agent" }],
-      ["2026-12-13", "Ultra 31 模型实测现形", "独立金丝雀探活确认 27 个第三方顶配模型遭周额度墙拦截，仅 auto、composer-2.5 与 Grok 全系畅通；auto 获 9.00/9.00。", { sourceType: "lab", label: "AIFind 基准与实测方法", url: "https://pixelieee.github.io/aifind/" }, { category: "agent", isBoomerang: true, summaryRoast: "200 刀点了 31 道菜，27 道写着本周售罄。" }],
+      ["2026-12-13", "Ultra 31 模型实测现形", "独立金丝雀探活确认 27 个第三方顶配模型遭周额度墙拦截，仅 auto、composer-2.5 与 Grok 全系畅通；auto 获 9.00/9.00。", { sourceType: "lab", label: "AIFind · Cursor 实测数据页", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=cursor-ultra&mode=data" }, { category: "agent", isBoomerang: true, summaryRoast: "200 刀点了 31 道菜，27 道写着本周售罄。" }],
     ],
     danmakuSeeds: [
       "交了 200 刀 Ultra，点开第三方旗舰模型全弹周额度墙，合着买的是 Grok 专享卡",
@@ -378,13 +382,13 @@ export const flagships = [
       { sourceType: "official", label: "xAI · Grok 4.6 官方发布页 (2026-08-12)", url: "https://x.ai/news/grok-4-6" },
       { sourceType: "benchmark", label: "Artificial Analysis · Grok 4 系列速度与任务成本追踪", url: "https://artificialanalysis.ai/" },
       { sourceType: "hn", label: "HN · Grok 4.7 发布热帖 (609 pts / 539 cmts)", url: "https://news.ycombinator.com/item?id=49788838" },
-      { sourceType: "lab", label: "独立金丝雀实测 · Grok 4.5/4.6/4.7 七档实机对比 (2026-12-13)", url: "https://pixelieee.github.io/aifind/" },
+      { sourceType: "lab", label: "独立金丝雀实测 · Grok 4.5/4.6/4.7 七档实机对比 (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=xai-grok-4-series&mode=data" },
     ],
     events: [
       ["2026-07-08", "Grok 4.5 上线引爆千评激辩", "切入长程 Coding 与 Agentic RL，HN 获 776 赞、1,501 条评论。", { sourceType: "official", label: "xAI · Grok 4.5", url: "https://x.ai/news/grok-4-5" }, { category: "model" }],
       ["2026-08-12", "Grok 4.6 仅隔月快速迭代", "主打多小时任务与自验证，HN 获 632 赞。", { sourceType: "official", label: "xAI · Grok 4.6", url: "https://x.ai/news/grok-4-6" }, { launchId: "node-254", category: "model" }],
       ["2026-09-21", "Grok 4.7 登顶低价高分榜", "API 定价 $2/$6 配合大上下文，Artificial Analysis 给出高智商综合分。", { sourceType: "official", label: "xAI · Grok 4.7", url: "https://x.ai/news/grok-4-7" }, { launchId: "node-255", category: "model" }],
-      ["2026-12-13", "金丝雀实测揭露高档位断连隐患", "4.6-high 与 4.7-low 全满分，而 4.7-medium/high 在并发题全军覆没。", { sourceType: "lab", label: "AIFind 基准与实测方法", url: "https://pixelieee.github.io/aifind/" }, { category: "model", isBoomerang: true, summaryRoast: "版本号涨了，等答案的时间也涨了。" }],
+      ["2026-12-13", "金丝雀实测揭露高档位断连隐患", "4.6-high 与 4.7-low 全满分，而 4.7-medium/high 在并发题全军覆没。", { sourceType: "lab", label: "AIFind · Grok 实测数据页", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=xai-grok-4-series&mode=data" }, { category: "model", isBoomerang: true, summaryRoast: "版本号涨了，等答案的时间也涨了。" }],
     ],
     danmakuSeeds: [
       "4.6-high 写 26 行拿满分，4.7-high 思考 210 秒超时，这代升级升了个寂寞",
@@ -574,13 +578,13 @@ export const flagships = [
       { sourceType: "github", label: "GitHub · modelcontextprotocol/servers (92.8k Stars)", url: "https://github.com/modelcontextprotocol/servers" },
       { sourceType: "community", label: "Invariant Labs · MCP Tool Poisoning 安全披露 (2025-04)", url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks" },
       { sourceType: "hn", label: "HN · MCP 捐赠 AAIF 讨论 (288 pts / 145 cmts)", url: "https://news.ycombinator.com/item?id=46207425" },
-      { sourceType: "lab", label: "独立冷启诊断 · 8 个远程 MCP 占 23,958 ms 实测 (2026-12-13)", url: "https://pixelieee.github.io/aifind/" },
+      { sourceType: "lab", label: "独立冷启诊断 · 8 个远程 MCP 占 23,958 ms 实测 (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=mcp-protocol-ecosystem&mode=data" },
     ],
     events: [
       ["2024-11-25", "MCP 开源首发走红", "定义统一工具上下文协议，HN 斩获 872 赞。", { sourceType: "official", label: "Anthropic · Model Context Protocol", url: "https://www.anthropic.com/news/model-context-protocol" }, { launchId: "node-164", category: "opensource" }],
       ["2025-04-03", "Invariant Labs 曝光 Tool Poisoning 投毒", "首次公开演示隐藏在工具描述里的静默窃密攻击与 Rug-Pull 变种。", { sourceType: "community", label: "Invariant Labs · Tool Poisoning", url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks" }, { category: "opensource", isBoomerang: true }],
       ["2025-12-09", "捐赠 Linux 基金会 AAIF", "突破 10,000+ 公共服务器，交由多巨头共建中立治理组织。", { sourceType: "official", label: "Anthropic · Donating MCP to AAIF", url: "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" }, { category: "opensource" }],
-      ["2026-12-13", "实测 8 远程 MCP 拖慢冷启 24 秒", "独立 A/B 诊断确认默认远程 MCP 握手吞噬 23,958 毫秒，禁用后回落至 10 毫秒。", { sourceType: "lab", label: "AIFind 基准与实测方法", url: "https://pixelieee.github.io/aifind/" }, { category: "opensource", isBoomerang: true, summaryRoast: "接口统一了，开机先排队握手 24 秒。" }],
+      ["2026-12-13", "实测 8 远程 MCP 拖慢冷启 24 秒", "独立 A/B 诊断确认默认远程 MCP 握手吞噬 23,958 毫秒，禁用后回落至 10 毫秒。", { sourceType: "lab", label: "AIFind · MCP 实测数据页", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=mcp-protocol-ecosystem&mode=data" }, { category: "opensource", isBoomerang: true, summaryRoast: "接口统一了，开机先排队握手 24 秒。" }],
     ],
     danmakuSeeds: [
       "装了 12 个 MCP，上下文还没干活先少一半，开机先等 24 秒握手",
@@ -677,11 +681,13 @@ export function buildAllAifindEntities(nodes, verdicts) {
     if (verdict) {
       events.push(["2026-11-08", "编辑核查 · " + tierLabel, verdict.evidence, typedSource(verdict.source || research)]);
     }
+    const uniqueSources = [...new Map(sources.map(s => [s.url, s])).values()].map(typedSource);
     return {
       id: node.id, node, verdict, name: node.title, short: node.title, aliases: node.family,
       score: null, tier: tierLabel, sourceType,
       data, roast: verdict?.review || data, quip: verdict?.review || data,
-      tags: [node.family, node.stage], sources: [...new Map(sources.map(s => [s.url, s])).values()].map(typedSource),
+      tags: [node.family, node.stage], sources: uniqueSources,
+      sourceTypes: [...new Set(uniqueSources.map(s => s.sourceType))],
       rows: [["发布日期", research.date], ["分类", node.family], ["发展阶段", node.stage]],
       events,
     };
@@ -701,7 +707,9 @@ const vendorRules = [
   [/cursor/i, "Cursor"], [/^github|copilot/i, "GitHub"], [/qwen|通义|阿里|qoder/i, "阿里"],
   [/字节|trae|bytedance/i, "字节"], [/glm|zcode/i, "智谱"], [/grok/i, "xAI"],
   [/replit/i, "Replit"], [/meta (muse|ranking)|code llama/i, "Meta"], [/kiro|amazon/i, "AWS"],
-  [/mimo|xiaomi|小米/i, "小米"],
+  [/mimo|xiaomi|小米/i, "小米"], [/devin|cognition|windsurf/i, "Cognition"],
+  [/opencode/i, "OpenCode"], [/browser[- ]?use/i, "Browser Use"],
+  [/perplexity/i, "Perplexity"], [/\bmcp\b|model context protocol/i, "MCP"],
 ];
 
 function vendorFor(name, source) {
@@ -711,9 +719,11 @@ function vendorFor(name, source) {
 
 const vendors = [...flagships.map(entity => entity.vendor ?? vendorFor(entity.name, entity.sources[0])),
   ...nodes.map(node => vendorFor(node.title, getNodeResearch(node)))];
-export const TIMELINE_VENDORS = ["全部", ...Object.entries(Object.groupBy(vendors, vendor => vendor))
-  .filter(([vendor, items]) => vendor !== "其他" && (items.length > 1 || flagships.some(e => e.vendor === vendor)))
-  .sort((left, right) => right[1].length - left[1].length).map(([vendor]) => vendor)];
+const vendorCounts = new Map();
+for (const vendor of vendors) vendorCounts.set(vendor, (vendorCounts.get(vendor) ?? 0) + 1);
+export const TIMELINE_VENDORS = ["全部", ...[...vendorCounts.entries()]
+  .filter(([vendor, count]) => vendor !== "其他" && (count > 1 || flagships.some(e => e.vendor === vendor)))
+  .sort((left, right) => right[1] - left[1]).map(([vendor]) => vendor)];
 
 function nodeCategory(node, source) {
   if (node.section === "models") return "model";
@@ -745,13 +755,14 @@ export function buildTimelineEvents(entities) {
 }
 
 export function filterTimelineEvents(events, {
-  newestFirst = true, milestonesOnly = true, category = "all", vendor = "全部", sourceType = "all", query = "",
+  newestFirst = true, milestonesOnly = true, category = "all", vendor = "全部", sourceType = "all", sourceTypes = [], query = "",
 } = {}) {
   const term = query.trim().toLowerCase();
+  const activeSources = sourceTypes.length ? sourceTypes : (sourceType !== "all" ? [sourceType] : []);
   const matches = events.filter(event => {
     if (milestonesOnly && !event.isMilestone) return false;
     if (vendor !== "全部" && event.vendor !== vendor) return false;
-    if (sourceType !== "all" && event.sourceType !== sourceType) return false;
+    if (activeSources.length && !activeSources.includes(event.sourceType)) return false;
     if (category === "milestone" && !event.isMilestone) return false;
     if (category === "boomerang" && !event.isBoomerang) return false;
     if (category === "opensource" && event.category !== "opensource" && event.sourceType !== "github"

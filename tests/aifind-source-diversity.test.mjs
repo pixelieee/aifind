@@ -41,6 +41,9 @@ test("all evidence and timeline records have a named public HTTPS source and a k
     assert.match(hostname, /\.[a-z]{2,}$/i);
     assert.doesNotMatch(hostname, /(?:^|\.)(localhost|local)$/i);
     assert.equal(username + password, "");
+    if (sourceType === "lab" && hostname === "pixelieee.github.io") {
+      assert.match(url, /view=dossier&entity=/, e.id);
+    }
   }
 });
 

@@ -33,7 +33,7 @@ function Report({ entity: e, mode }) {
       {e.verdict?.opposition && <p><b>反方　</b>{e.verdict.opposition}</p>}
       <div className="af-tags">{e.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>
     </>}
-    {!e.node && <SourceChips selected={selected} onChange={setSelected} types={e.sourceTypes} />}
+    {(e.sourceTypes?.length ?? 0) > 1 && <SourceChips selected={selected} onChange={setSelected} types={e.sourceTypes} />}
     <div className="af-links">{sources.map(source => <span key={source.url}>
       <SourceBadge type={source.sourceType} /> <Source source={source} />
     </span>)}</div>
@@ -57,7 +57,7 @@ export function AifindDossierView({ entity: e, entities, mode, dossier, duel, sh
         <table><tbody>{e.rows.map(([label, value]) => <tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table>
         <button className="af-solid" onClick={() => archive(e.node)}>查看节点与演进链 ↗</button>
       </section> : <AifindRadar entity={e} />}
-      <Report entity={e} mode={mode} />
+      <Report key={e.id} entity={e} mode={mode} />
     </div>
     <section className="af-paper af-panel">
       <h2>{e.node ? "来源时间线" : "回旋镖打脸时间轴"}</h2>

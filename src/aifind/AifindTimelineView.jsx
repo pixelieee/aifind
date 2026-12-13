@@ -3,19 +3,29 @@ import { ArrowSquareOut, CaretDown, Check, MagnifyingGlass } from "@phosphor-ico
 import { buildTimelineEvents, filterTimelineEvents, SOURCE_TYPES, TIMELINE_CATEGORIES, TIMELINE_VENDORS } from "./aifindData.js";
 import { Logo, SourceBadge } from "./shared.jsx";
 
-const initialFilters = { category: "all", sourceType: "all", vendor: "全部", query: "" };
+const initialFilters = { category: "all", sourceTypes: [], vendor: "全部", query: "" };
 const filterGroups = [
   ["category", "事件分类", Object.entries(TIMELINE_CATEGORIES)],
-  ["sourceType", "信源类型", Object.entries({ all: "全部", ...SOURCE_TYPES })],
+  ["sourceTypes", "信源类型（可多选）", Object.entries({ all: "全部", ...SOURCE_TYPES })],
   ["vendor", "厂商快筛", TIMELINE_VENDORS.map(name => [name, name])],
 ];
 
 function Filters({ filters, update, count }) {
+  const toggleSource = value => {
+    if (value === "all") return update({ sourceTypes: [] });
+    const list = filters.sourceTypes;
+    update({ sourceTypes: list.includes(value) ? list.filter(t => t !== value) : [...list, value] });
+  };
   return <div className="af-facets">
     {filterGroups.map(([key, title, options]) => <section key={key}>
       <h3>{title}</h3>
-      <div>{options.map(([value, label]) => <button key={value} aria-pressed={filters[key] === value}
-        onClick={() => update({ [key]: value })}>{label}</button>)}</div>
+      <div>{options.map(([value, label]) => {
+        const pressed = key === "sourceTypes"
+          ? (value === "all" ? !filters.sourceTypes.length : filters.sourceTypes.includes(value))
+          : filters[key] === value;
+        return <button key={value} aria-pressed={pressed}
+          onClick={() => key === "sourceTypes" ? toggleSource(value) : update({ [key]: value })}>{label}</button>;
+      })}</div>
     </section>)}
     {count > 0 && <button className="af-reset" onClick={() => update(initialFilters)}>清除筛选 · {count}</button>}
   </div>;
@@ -45,7 +55,7 @@ export function AifindTimelineView({ entities, mode, mobile, dossier, openPanora
   const [milestonesOnly, setMilestonesOnly] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const visible = filterTimelineEvents(events, { ...filters, newestFirst, milestonesOnly });
-  const count = Object.keys(initialFilters).filter(key => filters[key] !== initialFilters[key]).length;
+  const count = Object.keys(initialFilters).filter(key => Array.isArray(filters[key]) ? filters[key].length > 0 : filters[key] !== initialFilters[key]).length;
   const months = [...new Set(events.map(event => event.ym))].slice(0, 2);
   const years = [...new Set(events.map(event => event.year))];
   const periods = [...months, ...years];

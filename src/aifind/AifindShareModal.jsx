@@ -51,7 +51,7 @@ function draw(canvas, wide, type, mode, entity, sides) {
       text(scoreLabel(e), x, y + (wide ? 197 : 238), wide ? 117 : 135, i ? red : blue, limit);
     });
     const y = wide ? 615 : 1090;
-    text(pair.winner ? pair.winner.name + " 领先 " + pair.delta.toFixed(1) + " 分" : "图鉴资料对照", pad, y, 46);
+    text(pair.winner ? pair.winner.name + " 领先 " + pair.delta.toFixed(1) + " 分" : pair.delta === 0 ? "档案分持平（0.0 分差）" : "图鉴资料对照", pad, y, 46);
     text(pair[mode], pad, y + 86, wide ? 39 : 42, ink, width, wide ? 4 : 9, 500);
   } else {
     const x = wide ? 920 : pad, limit = wide ? 758 : width;

@@ -12,7 +12,7 @@ const lists = [
   ]],
   ["本周真复活", ChartLineUp, [
     ["openai-codex-astra", "OpenAI Codex 6.3", "五档满分", "三倍额度救场"],
-    ["google-gemini-antigravity", "Google Gemini 4", "三连 HN 千赞", "元素周期表刷屏"],
+    ["google-gemini-antigravity", "Google Gemini 4", "三连 HN 热榜", "元素周期表刷屏"],
     ["xiaomi-mimo", "小米 MiMo / MiMiMo", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
   ]],
   ["回旋镖大赏", ArrowUUpLeft, [
