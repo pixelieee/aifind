@@ -29,9 +29,44 @@ function draw(canvas, wide, type, mode, entity, sides) {
       ctx.fillText(line, x, y + i * size * 1.45);
     }
   }
+  function drawA1Mark(x, y, size) {
+    const s = size / 256;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.fillStyle = "#b02a23";
+    ctx.beginPath();
+    ctx.moveTo(56, 16);
+    ctx.lineTo(186, 16);
+    ctx.lineTo(240, 70);
+    ctx.lineTo(240, 200);
+    ctx.arcTo(240, 240, 200, 240, 40);
+    ctx.lineTo(56, 240);
+    ctx.arcTo(16, 240, 16, 200, 40);
+    ctx.lineTo(16, 56);
+    ctx.arcTo(16, 16, 56, 16, 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#f3eee0";
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.arc(116, 118, 64, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    ctx.moveTo(162, 164);
+    ctx.lineTo(202, 204);
+    ctx.stroke();
+    ctx.fillStyle = "#100e0d";
+    ctx.beginPath();
+    ctx.arc(116, 118, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
   box(0, 0, w, h, "#f7f2e4");
   box(36, 36, w - 72, h - 72, "#fffdf7");
-  text("AIFind", pad, 123, 58);
+  drawA1Mark(pad, 72, 66);
+  text("AIFind", pad + 82, 123, 58);
   text(types[type] + " / " + (mode === "roast" ? "毒舌" : "实测"), pad, 184, 32, muted);
   ctx.save();
   ctx.translate(w - 206, 139);

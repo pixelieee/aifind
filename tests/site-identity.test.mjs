@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const svg = read("../public/site-mark.svg");
@@ -8,9 +8,17 @@ const html = read("../index.html");
 const app = read("../src/App.jsx");
 const css = read("../src/styles.css");
 
-test("favicon and shared header reference the same local vector identity under the app base", () => {
-  assert.match(html, /<link rel="icon" type="image\/svg\+xml" sizes="any" href="%BASE_URL%site-mark\.svg"/);
-  assert.match(app, /<span className="brand-icon" aria-hidden="true"><img src=\{`\$\{import.meta.env.BASE_URL\}site-mark.svg`\} width="38" height="38" alt=""/);
+test("favicon, manifest, touch icon and shared header reference the A1 brand suite under the app base", () => {
+  assert.match(html, /<link rel="icon" href="%BASE_URL%favicon\.ico" sizes="any"/);
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="%BASE_URL%site-mark\.svg"/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="%BASE_URL%favicon-32x32\.png"/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="16x16" href="%BASE_URL%favicon-16x16\.png"/);
+  assert.match(html, /<link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon\.png"/);
+  assert.match(html, /<link rel="manifest" href="%BASE_URL%site\.webmanifest"/);
+  assert.match(app, /<span className="brand-icon" aria-hidden="true"><img src=\{`\$\{import.meta.env.BASE_URL\}aifind-logo\.png`\} width="33" height="33" alt=""/);
+  for (const asset of ["favicon.ico", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png", "aifind-logo.png", "icon-192.png", "icon-512.png", "site.webmanifest"]) {
+    assert.ok(existsSync(new URL("../public/" + asset, import.meta.url)), asset);
+  }
   assert.doesNotMatch(app, /BookOpenText/);
   assert.match(app, />AIFind</);
   assert.match(html, /<title>AIFind · AI 实证评鉴与回旋镖档案室<\/title>/);
@@ -18,14 +26,14 @@ test("favicon and shared header reference the same local vector identity under t
   assert.match(html, /property="og:title" content="AIFind · AI 实证评鉴与回旋镖档案室"/);
   assert.equal(html.match(/description" content="AIFind/g).length, 2);
   assert.match(svg, /<title>AIFind<\/title>/);
-  assert.match(svg, /fill="#c83228"/);
+  assert.match(svg, /fill="#b02a23"/);
   assert.match(svg, /viewBox="0 0 256 256"/);
 });
 
-test("the mark carries its own contrasting colors and no embedded images or external dependencies", () => {
-  assert.match(svg, /fill="#191b1d"/);
-  assert.match(svg, /fill="#f4f2ed"/);
-  assert.match(svg, /fill="#e9b45b"/);
+test("the A1 vector mark carries its own vermilion, paper and ink colors without external dependencies", () => {
+  assert.match(svg, /fill="#b02a23"/);
+  assert.match(svg, /stroke="#f3eee0"/);
+  assert.match(svg, /fill="#100e0d"/);
   assert.doesNotMatch(svg, /currentColor|<script|<image|href=|<filter|<animate/);
   assert.match(read("../public/brand/LICENSE.txt"), /Copyright \(c\) 2020 Phosphor Icons/);
 });

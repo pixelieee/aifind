@@ -72,7 +72,7 @@ export const flagships = [
     summary: "旧 Gemini CLI 迁移窗口只有 30 天。HN 用户报告一条短提示产生 121 英镑账单。",
     data: "Google 在 2026 年秋季密集推出 Gemini 4 家族：9 月 30 日发布 Gemini 4 Argon（HN 1,705 赞、1,199 评），11 月 12 日推出面向 Antigravity 编排的 Gemini 4 Hydrogen（HN 509 赞），11 月 18 日发布 Gemini 4 Neon（HN 1,072 赞、781 评）。生态整合方面，Google 于 2026 年 5 月 19 日宣布旧 Gemini CLI 将于 6 月 18 日停止运行并强制过渡至 Antigravity CLI（HN 406 赞）。商业与额度侧，Antigravity 复用 Google AI 订阅阶梯（免费档、Plus 4.99 美元、Pro 19.99 美元、Ultra 99.99/199.99 美元），但开发者在 HN 多次反馈 AI Studio 免费层限速收紧、重度推理任务在 5 小时窗口内迅速烧光额度，并出现单条短提示词叠加隐式长上下文产生 121 英镑账单的案例。",
     quip: "刚配好 CLI，谷歌就给了一个月搬家期。",
-    roast: "模型发得像元素周期表连载，Argon、Hydrogen、Neon 两个月连炸三轮 HN 千赞首页，多模态和免费试用慷慨度确实没几家打得过。但 Google 祖传的砍产品手艺一点没丢，五月发通告说一个月后旧 Gemini CLI 直接断气，逼着所有人搬家去 Antigravity。至于 AI Studio 免费层，平时用着像慈祥大善人，一旦忘了绑预算上限或者开了长上下文思考，十个字的提问也能给你弹出 121 英镑的账单惊喜。",
+    roast: "模型发得像元素周期表连载，Argon、Hydrogen、Neon 两个月三连冲上 HN 热榜（两款破千赞），多模态和免费试用慷慨度确实没几家打得过。但 Google 祖传的砍产品手艺一点没丢，五月发通告说一个月后旧 Gemini CLI 直接断气，逼着所有人搬家去 Antigravity。至于 AI Studio 免费层，平时用着像慈祥大善人，一旦忘了绑预算上限或者开了长上下文思考，十个字的提问也能给你弹出 121 英镑的账单惊喜。",
     tags: ["Gemini4连发", "停服旧CLI", "免费入口大户", "上下文账单刺客"],
     sources: [
       { sourceType: "official", label: "Google · Introducing Gemini 4 Neon (2026-11-18)", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" },
@@ -786,7 +786,7 @@ export const presets = [
 
 export const headlines = [
   { id: "minimax-m4", title: "MiniMax M4 26 天三重反转：民办 Seed → ICU 健美王 → 一周暂停开源", dates: ["11-17", "12-04", "12-13"] },
-  { id: "google-gemini-antigravity", title: "Google Gemini 4 三连千赞：停服旧 CLI 后推出 Neon", dates: ["05-19", "09-30", "11-18"] },
+  { id: "google-gemini-antigravity", title: "Google Gemini 4 三连 HN 热榜：停服旧 CLI 后推出 Neon", dates: ["05-19", "09-30", "11-18"] },
   { id: "claude-code-harness", title: "Anthropic Claude Code 封堵第三方壳连环回旋镖", dates: ["01-15", "02-19", "03-19", "04-21"] },
   { id: "meta-llama-4-maverick", title: "Meta Llama 4 LMArena 特供版刷榜跌至第 32 名", dates: ["04-05", "04-08", "04-11"] },
   { id: "perplexity-stealth-crawl", title: "Perplexity 隐身爬虫被 Cloudflare 实锤挂名", dates: ["08-04", "08-05"] },

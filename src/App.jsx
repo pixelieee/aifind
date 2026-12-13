@@ -880,7 +880,7 @@ export function App() {
     <div className="site-shell">
       <header className="site-header">
         <button className="header-brand" onClick={() => setViewMode("aifind")}>
-          <span className="brand-icon" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}site-mark.svg`} width="38" height="38" alt="" /></span>
+          <span className="brand-icon" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}aifind-logo.png`} width="33" height="33" alt="" /></span>
           <div><strong>AIFind</strong></div>
         </button>
         <nav className="af-nav" aria-label="视图切换">

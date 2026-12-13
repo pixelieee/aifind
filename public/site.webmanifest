@@ -1,0 +1,23 @@
+{
+  "name": "AIFind · AI 实证评鉴与回旋镖档案室",
+  "short_name": "AIFind",
+  "description": "查 AI 实测账单、回旋镖时间轴与一手原链，任选两个实体对线。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e4",
+  "theme_color": "#f7f2e4",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
