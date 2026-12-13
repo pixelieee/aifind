@@ -58,19 +58,21 @@ function draw(canvas, wide, type, mode, entity, sides) {
     text(entity.name, pad, wide ? 341 : 377, wide ? 66 : 88, ink, limit, 2);
     text(scoreLabel(entity), pad, wide ? 643 : 750, wide ? 164 : 210, red, limit);
     text(entity.node ? entity.node.date : entity.tier, pad, wide ? 742 : 856, 46, muted, limit);
-    if (!entity.node) text(entity.baseScore.toFixed(1) + " − " + totalPenalty(entity).toFixed(1) + " = " + entity.score, pad, wide ? 828 : 941, 40, ink, limit);
+    if (!entity.node) text(entity.baseScore.toFixed(1) + " − " + totalPenalty(entity).toFixed(1) + " = " + scoreLabel(entity), pad, wide ? 828 : 941, 40, ink, limit);
     const right = w - pad - x;
     const start = wide ? 330 : 1070;
     if (type === "event") {
+      const step = (h - 149 - start) / Math.max(3, entity.events.length);
+      const size = Math.min(32, Math.floor(step / 4));
       entity.events.forEach(([date, label, detail], i) => {
-        const y = start + i * (wide ? 201 : 228);
-        text(date + "  /  " + label, x, y, 35, red, right);
-        text(detail, x, y + 58, 32, ink, right, wide ? 2 : 3, 500);
+        const y = start + i * step;
+        text(date + "  /  " + label, x, y, size + 3, red, right);
+        text(detail, x, y + size * 1.5, size, ink, right, step >= 180 ? 3 : 2, 500);
       });
       if (entity.events.length < 3) text(mode === "roast" ? entity.quip : entity.data, x, start + 450, 36, muted, right, 3);
     } else {
-      text(entity.node ? "图鉴记录" : mode === "roast" ? "葬AI 毒舌锐评" : "冷峻实测数据", x, start, 39, red, right);
-      text(entity[mode], x, start + 93, 43, ink, right, wide ? 8 : 10, 500);
+      text(entity.node ? "图鉴记录" : mode === "roast" ? "毒舌锐评" : "冷峻实测数据", x, start, 39, red, right);
+      text(mode === "data" && entity.summary ? entity.summary : entity[mode], x, start + 93, 43, ink, right, wide ? 8 : 10, 500);
     }
   }
   box(pad, h - 149, width, 3, ink);

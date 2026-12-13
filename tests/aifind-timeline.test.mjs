@@ -5,7 +5,7 @@ import nodes from "../src/nodes.json" with { type: "json" };
 import { verdicts } from "../src/verdicts.js";
 import { getPublishedDate } from "../src/nodeSources.js";
 import {
-  SOURCE_TYPES, TIMELINE_CATEGORIES, TIMELINE_VENDORS, buildAllAifindEntities,
+  flagships, SOURCE_TYPES, TIMELINE_CATEGORIES, TIMELINE_VENDORS, buildAllAifindEntities,
   buildTimelineEvents, filterTimelineEvents, inferSourceType, matchesSourceType,
 } from "../src/aifind/aifindData.js";
 
@@ -32,6 +32,9 @@ test("six source badges distinguish publishers, public benchmarks, discussions a
   assert.equal(inferSourceType({ label: "Research Lab Blog", url: "https://example.org/blog" }), "official");
   assert.equal(inferSourceType({ label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite" }), "benchmark");
   assert.equal(inferSourceType({ sourceType: "lab", url: "https://x.com/report" }), "lab");
+  for (const [sourceType, type] of Object.entries({ hn_reddit: "hn", self_test: "lab", commentary: "community" })) {
+    assert.equal(inferSourceType({ sourceType, url: "https://github.com/org/repo" }), type);
+  }
   for (const entity of entities) {
     assert.ok(Object.hasOwn(SOURCE_TYPES, entity.sourceType));
     assert.ok(entity.sources.every(source => Object.hasOwn(SOURCE_TYPES, source.sourceType)));
@@ -57,18 +60,28 @@ test("explicit entity and event types take priority without relabeling linked so
   assert.ok(!matchesSourceType(copilot, "lab"));
 });
 
-test("the stream retains nine dated reports and exactly one launch per node, not editorial audit dates", () => {
-  assert.equal(events.length, 301);
+test("the stream retains all flagship reports and exactly one launch per node, not editorial audit dates", () => {
+  assert.equal(events.length, 359);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   const reports = events.filter(event => !event.entity.node);
-  assert.equal(reports.length, 9);
-  assert.equal(new Set(reports.map(event => event.entityId)).size, 7);
-  assert.ok(reports.every(event => event.isMilestone && /^2026-1[12]/.test(event.ym)));
+  assert.equal(reports.length, 67);
+  assert.equal(new Set(reports.map(event => event.entityId)).size, 19);
+  for (const e of flagships) {
+    const own = reports.filter(event => event.entityId === e.id);
+    assert.equal(own.length, e.events.length, e.id);
+    for (const [date, label, text, source] of e.events) {
+      const event = own.find(item => item.date === date && item.title.includes(label));
+      assert.ok(event?.isMilestone, e.id);
+      assert.equal(event.summaryData, text);
+      assert.deepEqual(event.source, source);
+      assert.equal(event.sourceType, source.sourceType);
+    }
+  }
   assert.equal(events.filter(event => event.date === "2026-11-08").length, 0);
   for (const event of events) {
     assert.equal(event.entityId, event.entity.id);
     assert.equal(event.year, event.date.slice(0, 4));
-    assert.equal(event.ym, event.date.slice(0, 7));
+    assert.equal(event.ym, event.date === '2025–2026' ? '2025' : event.date.slice(0, 7));
     assert.ok(event.title && event.summaryData && event.summaryRoast && event.category && event.vendor);
     assert.ok(event.source.url && Object.hasOwn(SOURCE_TYPES, event.sourceType));
   }
@@ -83,12 +96,21 @@ test("the stream retains nine dated reports and exactly one launch per node, not
 test("default key frames and full chronological order leave the original stream intact", () => {
   const dates = events.map(event => event.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
-  assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }).map(event => event.date), [...dates].sort());
-  assert.deepEqual(filterTimelineEvents(events, full), events);
+  const all = filterTimelineEvents(events, full);
+  assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }), [...all].reverse());
+  assert.deepEqual(events.map(event => event.date), dates);
+  assert.equal(all.length, 353);
+  for (const report of events.filter(event => event.launchId)) {
+    const launch = events.find(event => event.entityId === report.launchId);
+    assert.equal(launch.date, report.date);
+    assert.ok(all.includes(report) && !all.includes(launch));
+  }
+  assert.ok(filterTimelineEvents(events, { ...full, sourceType: "official" }).some(e => e.entityId === "node-224"));
   const keyFrames = filterTimelineEvents(events);
-  assert.equal(keyFrames.length, 41);
+  assert.equal(keyFrames.length, 98);
   assert.equal(keyFrames[0].date, "2026-12-13");
-  assert.deepEqual(keyFrames, events.filter(event => event.isMilestone));
+  assert.ok(keyFrames.some(event => event.entityId === "xiaomi-mimo" && event.date === "2026-12-12"));
+  assert.deepEqual(keyFrames, all.filter(event => event.isMilestone));
   assert.deepEqual(filterTimelineEvents(events, { ...full, category: "milestone" }), keyFrames);
 });
 
@@ -107,12 +129,16 @@ test("categories, vendors, evidence and keywords compose against the event, not 
   const filters = { category: "opensource", vendor: "MiniMax", sourceType: "community", query: "mim 改为" };
   assert.deepEqual(filterTimelineEvents(events, filters).map(event => event.date), ["2026-12-13"]);
   assert.deepEqual(filterTimelineEvents(events, { ...filters, sourceType: "benchmark" }), []);
-  assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "chatgpt-6-astra"));
+  assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "openai-codex-astra"));
   assert.equal(events.find(event => event.title === "OpenCode").sourceType, "github");
   assert.notEqual(events.find(event => event.title === "OpenCode").vendor, "GitHub");
   assert.notEqual(events.find(event => event.title === "ChatGPT").category, "agent");
   for (const sourceType of Object.keys(SOURCE_TYPES)) {
-    assert.deepEqual(filterTimelineEvents(events, { ...full, sourceType }), events.filter(event => event.sourceType === sourceType));
+    const selected = filterTimelineEvents(events, { ...full, sourceType });
+    assert.ok(selected.length && selected.every(event => event.sourceType === sourceType));
+    for (const event of events.filter(e => e.sourceType === sourceType)) {
+      assert.ok(selected.includes(event) || selected.some(report => report.launchId === event.entityId), event.id);
+    }
   }
 });
 

@@ -1,26 +1,27 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, Fire, MagnifyingGlass, PaperPlaneRight, Pause, Play, Sword, X, ChatsCircle } from "@phosphor-icons/react";
-import { comments, flagships, headlines, matchesSourceType, searchEntities } from "./aifindData.js";
-import { Logo, SourceBadge, SourceFilter } from "./shared.jsx";
+import { comments, flagships, headlines, presets, scoreLabel, searchEntities } from "./aifindData.js";
+import { Logo, SourceBadge, SourceChips } from "./shared.jsx";
 
+const orbits = ["openai-codex-astra", "google-gemini-antigravity", "deepseek-v4-harness", "xiaomi-mimo", "claude-code-harness", "minimax-m4"];
 const lists = [
   ["本周最挨骂", Fire, [
-    ["anthropic", "单轮 202 元", "醒来号还在吗"],
-    ["bytedance-seed", "9 人直报", "老板亲自调度"],
-    ["kimi-3-1-pro", "透明度 68", "高模谁做的"],
+    ["meta-llama-4-maverick", "Meta Llama 4 Maverick", "跌至第 32 名", "特供版翻车"],
+    ["cognition-devin-windsurf", "Cognition Devin", "实测 3/20", "实习生月薪 500 刀"],
+    ["perplexity-stealth-crawl", "Perplexity", "隐身爬虫", "被站长点名"],
   ]],
   ["本周真复活", ChartLineUp, [
-    ["minimax-m4", "开源第 1", "ICU 健美王"],
-    ["happywan", "价格约 1/3", "嘴硬真香"],
-    ["qwen-3-8-max", "前端外打平 K3", "低调交卷"],
+    ["openai-codex-astra", "OpenAI Codex 6.3", "五档满分", "三倍额度救场"],
+    ["google-gemini-antigravity", "Google Gemini 4", "三连 HN 千赞", "元素周期表刷屏"],
+    ["xiaomi-mimo", "小米 MiMo / MiMiMo", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
   ]],
   ["回旋镖大赏", ArrowUUpLeft, [
-    ["minimax-m4", "一周暂停开源", "干杯后变脸"],
-    ["anthropic", "捐股可撤销", "赎罪券到期"],
-    ["chatgpt-6-astra", "场景一致性 88", "偷头骑手"],
+    ["claude-code-harness", "Claude Code", "封壳连环反转", "封完又松口"],
+    ["minimax-m4", "MiniMax M4", "一周暂停开源", "干杯后变脸"],
+    ["cursor-ultra", "Cursor Ultra", "27 模型周额度墙", "200 刀碰壁"],
   ]],
 ];
-const prompts = ["查 MiniMax M4，22 块跑赢了谁？", "输入 Kimi vs Astra，看看谁在真干活", "Anthropic 的 14.8 分扣在哪？"];
+const prompts = ["查 Gemini 4 或小米 MiMo，看一手实锤", "输入 Claude Code vs Codex，比一比", "查 MiniMax M4，22 块跑赢了谁？"];
 
 function Search({ entities, dossier, duel }) {
   const [query, setQuery] = useState("");
@@ -49,9 +50,10 @@ function Search({ entities, dossier, duel }) {
       </div>}
     </form>
     <div className="af-hot"><b><Fire weight="fill" /> 热搜</b>
-      <button onClick={() => duel("kimi-3-1-pro", "chatgpt-6-astra")}>Kimi vs Astra</button>
+      <button onClick={() => dossier("google-gemini-antigravity")}>Gemini 4</button>
+      <button onClick={() => dossier("xiaomi-mimo")}>小米 MiMiMo</button>
+      <button onClick={() => duel(...presets[0])}>Claude vs Codex</button>
       <button onClick={() => dossier("minimax-m4")}>M4 暂停开源</button>
-      <button onClick={() => dossier("anthropic")}>IPO 套现</button>
     </div>
   </div>;
 }
@@ -82,14 +84,21 @@ function Ticker() {
   </div>;
 }
 
-export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict, sourceType, setSourceType }) {
+export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict, focusTypes, setFocusTypes }) {
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setPage(i => (i + 1) % headlines.length), 8000);
+    return () => clearInterval(timer);
+  }, [paused]);
   const lead = headlines[page];
-  const focus = flagships.filter(entity => matchesSourceType(entity, sourceType));
+  const focus = flagships.filter(e => !focusTypes.length || e.sourceTypes.some(t => focusTypes.includes(t)));
   const roast = mode === "roast";
   return <main className="af af-home">
-    <section className="af-lead">
+    <section className="af-lead" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
       <b><ArrowUUpLeft weight="bold" size={16} /> 本周最大回旋镖</b>
       <button className="af-title" onClick={() => dossier(lead.id)}>{lead.title.match(/[^：]+：?/g).map(part => <span key={part}>{part}</span>)}</button>
       <div className="af-dates">{lead.dates.map(date => <time key={date}>{date}</time>)}</div>
@@ -100,9 +109,9 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
     <section className="af-hero">
       <Search {...{ entities, dossier, duel }} />
       <div className="af-orbits" aria-label="实测段位">
-        {[0, 2, 1, 3, 4, 5].map(i => flagships[i]).map(e =>
+        {orbits.map(id => byId.get(id)).map(e =>
           <button key={e.id} onClick={() => dossier(e.id)} title={e.tier}>
-            <Logo entity={e} /><strong>{e.score}</strong>{e.short}
+            <Logo entity={e} /><strong>{scoreLabel(e)}</strong>{e.short}
           </button>)}
       </div>
     </section>
@@ -112,22 +121,25 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
     <div className="af-lists">{lists.map(([title, Icon, items], i) =>
       <section className={"af-list af-paper" + (tab === i ? " current" : "")} key={title}>
         <h3><Icon weight="fill" size={20} />{title}</h3>
-        {items.map(([id, fact, joke], j) => {
+        {items.map(([id, name, fact, joke], j) => {
           const e = byId.get(id);
           return <button className="af-rank" key={id} onClick={() => dossier(id)}>
-            <i>0{j + 1}</i><Logo entity={e} /><b>{e.short}</b><span>{roast ? joke : fact}</span>
-            <strong>{e.score}</strong><small className={e.score >= 80 ? "up" : ""}>{e.score >= 80 ? "+" : ""}{(e.score - 80).toFixed(1)}</small>
+            <i>0{j + 1}</i><Logo entity={e} /><b>{name}</b><span>{roast ? joke : fact}</span>
+            <strong>{scoreLabel(e)}</strong><small className={e.score >= 80 ? "up" : ""}>{e.score >= 80 ? "+" : ""}{(e.score - 80).toFixed(1)}</small>
           </button>;
         })}
       </section>)}</div>
-    <div className="af-section"><h2>焦点档案</h2><small>{focus.length} / {flagships.length}</small>
-      <SourceFilter value={sourceType} onChange={setSourceType} />
+    <div className="af-section"><h2>焦点档案</h2><small aria-live="polite">{focus.length} / {flagships.length}</small>
       <button onClick={() => archive()}>全量图鉴 <ArrowRight /></button></div>
-    {!focus.length && <p>焦点档案暂无这类信源。<button onClick={() => archive()}>去图鉴查找 ↗</button></p>}
+    <SourceChips selected={focusTypes} onChange={setFocusTypes} />
     <div className="af-grid">{focus.map(e =>
       <article className="af-card af-paper" key={e.id}>
-        <button className="af-identity" onClick={() => dossier(e.id)}><Logo entity={e} /><span><b>{e.name}</b><small>{e.tier}</small></span><strong>{e.score}</strong></button>
-        <p><SourceBadge type={sourceType === "all" ? e.sourceType : sourceType} /> {roast ? e.quip : e.data}</p>
+        <button className="af-identity" onClick={() => dossier(e.id)}><Logo entity={e} /><span><b title={e.name}>{e.short}</b><small>{e.tier}</small></span><strong>{scoreLabel(e)}</strong></button>
+        <p>{roast ? e.quip : e.summary}</p>
+        <div className="af-evidence">
+          {e.sourceTypes.map(type => <SourceBadge key={type} type={type} />)}
+          <small>{e.sourceTypes.length} 类交叉印证</small>
+        </div>
         <div className="af-actions">
           <button onClick={() => dossier(e.id)}><MagnifyingGlass /> 查档案</button>
           <button onClick={() => duel(e.id)}><Sword /> 拉对线</button>

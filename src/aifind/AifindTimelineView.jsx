@@ -25,7 +25,7 @@ function EventCard({ event, mode, dossier }) {
   const { entity, date, title, source, category, isBoomerang } = event;
   const summary = mode === "roast" ? event.summaryRoast : event.summaryData;
   return <article className={"af-event" + (isBoomerang ? " af-reversal" : "")}>
-    <time dateTime={date}>{date}</time>
+    <time dateTime={date.includes("–") ? undefined : date}>{date}</time>
     <div className="af-paper af-story">
       <Logo entity={entity} />
       <h3><button onClick={() => dossier(event.entityId)}>{title}</button></h3>

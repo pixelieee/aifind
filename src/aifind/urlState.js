@@ -2,10 +2,18 @@ import { presets } from "./aifindData.js";
 
 export const views = { aifind: "发现广场", timeline: "时间线", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴" };
 
+const legacyIds = new Map([
+  ["anthropic", "claude-code-harness"],
+  ["chatgpt-6-astra", "openai-codex-astra"],
+  ["qwen-3-8-max", "qwen-open-ecosystem"],
+  ["bytedance-seed", "bytedance-trae-seed"],
+]);
+const resolveId = id => legacyIds.get(id) ?? id;
+
 export function decodeRoute(search, byId) {
   const params = new URLSearchParams(search);
-  const id = params.get("entity");
-  const pk = params.get("pk")?.split(",") || [];
+  const id = resolveId(params.get("entity"));
+  const pk = params.get("pk")?.split(",").map(resolveId) || [];
   const node = params.get("node");
   const view = params.get("view");
   return {

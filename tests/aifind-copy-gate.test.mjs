@@ -13,16 +13,22 @@ test("scan all feature sources for canned language and internal copy", () => {
     const source = readFileSync(f.parentPath + "/" + f.name, "utf8");
     assert.doesNotMatch(source, AI_SLOP_BLACKLIST, f.name);
     assert.doesNotMatch(source, internal, f.name);
-    for (const line of source.split("\n")) assert.ok((line.match(/——/g) || []).length <= 1, f.name);
+    for (const line of source.split("\n")) assert.ok((line.match(/——?/g) || []).length <= 1, f.name);
   }
 });
 
 test("review paragraphs stay within one dash and contain no process notes", () => {
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => flagships.find(e => e.id === id))));
-  for (const { roast } of [...flagships, ...pairs]) {
-    assert.doesNotMatch(roast, AI_SLOP_BLACKLIST);
-    assert.doesNotMatch(roast, internal);
-    for (const paragraph of roast.split("\n")) assert.ok((paragraph.match(/——?/g) || []).length <= 1);
+  assert.equal(flagships.length, 19);
+  const paragraphs = flagships.flatMap(e => [
+    e.data, e.roast, e.summary, e.quip, ...e.tags, ...(e.danmakuSeeds ?? []),
+    ...e.events.flatMap(([, title, text, , meta]) => [title, text, meta.summaryRoast ?? text]),
+  ]).concat(pairs.flatMap(pair => [pair.data, pair.roast]));
+  for (const text of paragraphs) {
+    assert.ok(text.trim());
+    assert.doesNotMatch(text, AI_SLOP_BLACKLIST);
+    assert.doesNotMatch(text, internal);
+    for (const paragraph of text.split("\n")) assert.ok((paragraph.match(/——?/g) || []).length <= 1, paragraph);
   }
 });
 

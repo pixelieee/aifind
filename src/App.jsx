@@ -224,6 +224,7 @@ export function App() {
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("all");
   const [libraryDate, setLibraryDate] = useState("");
+  const [focusTypes, setFocusTypes] = useState([]);
   const [sourceType, setSourceType] = useState("all");
   const [panoramaDate, setPanoramaDate] = useState("");
   const [developmentStage, setDevelopmentStage] = useState("all");
@@ -888,7 +889,7 @@ export function App() {
         <div className="header-actions">
           <div className="af-mode">{["data", "roast"].map(key =>
             <button key={key} aria-pressed={mode === key} onClick={() => setRoute({ ...route, mode: key })}>
-              <span>{key === "data" ? "冷峻实测" : "葬AI 毒舌"}</span><b>{key === "data" ? "数据" : "毒舌"}</b>
+              <span>{key === "data" ? "冷峻实测" : "毒舌锐评"}</span><b>{key === "data" ? "数据" : "毒舌"}</b>
             </button>)}</div>
           <button type="button" className="theme-toggle" role="switch" aria-checked={theme === "dark"} aria-label="深色主题" title={theme === "dark" ? "切换为浅色主题" : "切换为深色主题"} onClick={themeStore.toggle}>
             {theme === "dark" ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
@@ -901,7 +902,7 @@ export function App() {
       </nav>
 
       {viewMode === "aifind" ? (
-        <AifindHomeView {...features} sourceType={sourceType} setSourceType={setSourceType} />
+        <AifindHomeView {...features} focusTypes={focusTypes} setFocusTypes={setFocusTypes} />
       ) : viewMode === "timeline" ? (
         <AifindTimelineView entities={entities} dossier={dossier} mode={mode} mobile={isMobileTimeline} openPanorama={() => navigate("panorama")} />
       ) : viewMode === "dossier" ? (

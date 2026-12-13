@@ -30,9 +30,12 @@ export function AifindRadar({ entity: e }) {
         <div className="af-measure" key={name}><span>{name}</span><b>{unit ? n + unit : n + "/" + max}</b>
           <progress value={n} max={max} aria-label={name} /></div>)}</div>
     </div>
-    <small>各轴独立，长度表示占标尺的比例，未参与加权。{e.id === "minimax-m4" && "耗时和用量上限为 200 秒、15 万 Token。"}{e.signals.length < 4 && "资料数量以七份档案中的最大值为标尺。"}{e.id === "bytedance-seed" && "直报轴上限为 10 个。"}</small>
+    <small>各轴独立，长度表示占标尺的比例，未参与加权。{e.id === "minimax-m4" && "耗时和用量上限为 200 秒、15 万 Token。"}{e.signals.length < 4 && "资料数量以全部焦点档案中的最大值为标尺。"}</small>
     <details><summary>防水分扣分审计明细　−{penalty.toFixed(1)}</summary>
-      <p>{e.risk}</p><small>仅公布合计扣分，未分配单项权重。</small>
+      {e.penaltyReasons ? <>
+        <p>{e.baseReason}</p>
+        {e.penaltyReasons.map((reason, i) => <p key={reason}><b>−{e.penalties[i].toFixed(1)}</b> {reason}</p>)}
+      </> : <><p>{e.risk}</p><small>仅公布合计扣分，未分配单项权重。</small></>}
     </details>
   </section>;
 }

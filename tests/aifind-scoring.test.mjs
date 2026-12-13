@@ -20,11 +20,26 @@ test("deduct once then round to tenths and clamp", () => {
 });
 
 test("every flagship score is reproducible regardless of commentary", () => {
-  assert.deepEqual(flagships.map(e => [e.id, e.baseScore, e.penalties[0], e.score]), [
-    ["minimax-m4", 91, 6.4, 84.6], ["anthropic", 91, 14.8, 76.2],
-    ["chatgpt-6-astra", 90, 3.6, 86.4], ["kimi-3-1-pro", 87.5, 8.4, 79.1],
-    ["happywan", 84, 2.8, 81.2], ["bytedance-seed", 79, 10.5, 68.5],
-    ["qwen-3-8-max", 83, 2.2, 80.8],
+  assert.deepEqual(flagships.map(e => [e.id, e.baseScore, e.penalties, e.score]), [
+    ["google-gemini-antigravity", 89, [4.5, 4.3], 80.2],
+    ["xiaomi-mimo", 90, [3.6, 2.2], 84.2],
+    ["openai-codex-astra", 92.5, [2.4, 1.5], 88.6],
+    ["minimax-m4", 91, [6.4], 84.6],
+    ["kimi-3-1-pro", 87.5, [8.4], 79.1],
+    ["happywan", 84, [2.8], 81.2],
+    ["cursor-ultra", 92, [5.2, 4.8, 3.6], 78.4],
+    ["claude-code-harness", 95, [6.5, 4, 3], 81.5],
+    ["deepseek-v4-harness", 91.5, [2.2, 2], 87.3],
+    ["qwen-open-ecosystem", 89.5, [2.8, 1.7], 85],
+    ["xai-grok-4-series", 86, [5.4, 3.8], 76.8],
+    ["meta-llama-4-maverick", 79, [11.5, 6], 61.5],
+    ["cognition-devin-windsurf", 81, [9.5, 6, 3.5], 62],
+    ["opencode-byok-wave", 91, [4.8, 2], 84.2],
+    ["zhipu-glm-5", 88.5, [2.2, 1.5], 84.8],
+    ["bytedance-trae-seed", 82, [8.5, 4], 69.5],
+    ["mcp-protocol-ecosystem", 91, [7.4, 4], 79.6],
+    ["perplexity-stealth-crawl", 82, [10.2, 7], 64.8],
+    ["browser-use-agent", 85, [6.3, 3.5], 75.2],
   ]);
   for (const e of flagships) {
     assert.equal(computeDeterministicScore({ ...e, roast: "", score: -1 }), e.score);
@@ -33,9 +48,9 @@ test("every flagship score is reproducible regardless of commentary", () => {
   }
 });
 
-test("299 unique identities retain every node, verdict, rebuttal and research link", () => {
-  assert.equal(entities.length, 299);
-  assert.equal(byId.size, 299);
+test("311 unique identities retain every node, verdict, rebuttal and research link", () => {
+  assert.equal(entities.length, 311);
+  assert.equal(byId.size, 311);
   assert.equal(entities.filter(e => e.verdict).length, 81);
   for (const node of nodes) {
     const e = byId.get(node.id);
@@ -72,10 +87,38 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
     assert.equal(pair.delta, reverse.delta);
     if (b.node) assert.equal(pair.delta, null);
   }
-  const pair = buildDuelPair(...["Kimi", "Astra"].map(s => searchEntities(entities, s)[0]));
-  assert.equal(pair.delta, 7.3);
-  assert.equal(pair.winner.id, "chatgpt-6-astra");
-  assert.deepEqual(pair.rows.map(row => row.slice(1, 3)), [[72,88],[68,80],[64,90],[85,78]]);
+  assert.deepEqual(presets, [
+    ["claude-code-harness", "openai-codex-astra"],
+    ["deepseek-v4-harness", "qwen-open-ecosystem"],
+    ["cursor-ultra", "opencode-byok-wave"],
+    ["kimi-3-1-pro", "minimax-m4"],
+  ]);
+  for (const [i, terms] of [["Claude Code", "Codex"], ["DeepSeek", "Qwen"], ["Cursor", "OpenCode"], ["Kimi", "MiniMax"]].entries()) {
+    assert.deepEqual(terms.map(term => searchEntities(entities, term)[0].id), presets[i]);
+  }
+  const pairs = presets.map(ids => buildDuelPair(...ids.map(id => byId.get(id))));
+  assert.deepEqual(pairs.map(p => p.delta), [7.1, 2.3, 5.8, 5.5]);
+  assert.deepEqual(pairs.map(p => p.winner.id), ["openai-codex-astra", "deepseek-v4-harness", "opencode-byok-wave", "minimax-m4"]);
+  for (const { a, b, rows, data } of pairs) {
+    assert.deepEqual(rows.map(row => row.slice(1, 3)), [
+      [a.score, b.score], [a.baseScore, b.baseScore], [totalPenalty(a), totalPenalty(b)], [a.sources.length, b.sources.length],
+    ]);
+    assert.ok(data.includes(a.short) && data.includes(b.short));
+  }
+});
+
+test("legacy dossier and duel links resolve both sides before validation", () => {
+  for (const [old, current] of [
+    ["anthropic", "claude-code-harness"], ["chatgpt-6-astra", "openai-codex-astra"],
+    ["qwen-3-8-max", "qwen-open-ecosystem"], ["bytedance-seed", "bytedance-trae-seed"],
+  ]) {
+    const state = decodeRoute(`?view=dossier&entity=${old}&mode=roast&pk=node-001,${old}`, byId);
+    assert.equal(state.entity, current);
+    assert.deepEqual(state.pk, ["node-001", current]);
+    assert.deepEqual(decodeRoute(encodeRoute(state), byId), state);
+    assert.deepEqual(decodeRoute(`?pk=${old},${current}`, byId).pk, presets[0]);
+  }
+  assert.deepEqual(decodeRoute("?view=pk&pk=bytedance-seed,qwen-3-8-max", byId).pk, ["bytedance-trae-seed", "qwen-open-ecosystem"]);
 });
 
 test("URLs round trip arbitrary ID pairs without losing other query parameters", () => {

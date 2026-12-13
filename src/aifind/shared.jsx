@@ -1,16 +1,27 @@
 import { useState } from "react";
 import Alibaba from "@lobehub/icons/es/Alibaba/components/Color.js";
 import ByteDance from "@lobehub/icons/es/ByteDance/components/Color.js";
-import Anthropic from "@lobehub/icons/es/Anthropic/components/Mono.js";
+import Meta from "@lobehub/icons/es/Meta/components/Color.js";
+import Grok from "@lobehub/icons/es/Grok/components/Mono.js";
+import Devin from "@lobehub/icons/es/Devin/components/Color.js";
+import MCP from "@lobehub/icons/es/MCP/components/Mono.js";
+import Perplexity from "@lobehub/icons/es/Perplexity/components/Mono.js";
+import XiaomiMiMo from "@lobehub/icons/es/XiaomiMiMo/components/Mono.js";
 import { BrandMark, hasBrandMark } from "../brandAssets.jsx";
 import { SOURCE_TYPES, scoreLabel } from "./aifindData.js";
 
-const marks = { happywan: Alibaba, "bytedance-seed": ByteDance, anthropic: Anthropic };
+const marks = {
+  happywan: Alibaba, "bytedance-trae-seed": ByteDance, "meta-llama-4-maverick": Meta,
+  "xai-grok-4-series": Grok, "cognition-devin-windsurf": Devin,
+  "mcp-protocol-ecosystem": MCP, "perplexity-stealth-crawl": Perplexity,
+  "xiaomi-mimo": XiaomiMiMo,
+};
 export function Logo({ entity }) {
   const Icon = marks[entity.id];
   const node = entity.node || { title: entity.name };
   if (!Icon && hasBrandMark(node)) return <BrandMark node={node} />;
-  return <span className="brand-mark" aria-hidden="true">{Icon ? <Icon size="100%" /> : entity.name.slice(0, 2)}</span>;
+  if (Icon) return <span className="brand-mark" aria-hidden="true"><Icon size="100%" /></span>;
+  return <span className="brand-mark af-initial" aria-hidden="true">{entity.name[0].toUpperCase()}</span>;
 }
 
 export function Picker({ entities, label, value, exclude, onPick }) {
@@ -24,6 +35,16 @@ export function Picker({ entities, label, value, exclude, onPick }) {
 
 export function SourceBadge({ type }) {
   return <span className="af-source-badge" data-source={type}>{SOURCE_TYPES[type]}</span>;
+}
+
+export function SourceChips({ selected, onChange, types = Object.keys(SOURCE_TYPES) }) {
+  const toggle = type => onChange(selected.includes(type) ? selected.filter(t => t !== type) : [...selected, type]);
+  return <div className="af-chips" role="group" aria-label="信源筛选，可多选，匹配任一">
+    <button aria-pressed={!selected.length} onClick={() => onChange([])}>全部信源</button>
+    {types.map(type => <button key={type} aria-pressed={selected.includes(type)} onClick={() => toggle(type)}>
+      {SOURCE_TYPES[type]}
+    </button>)}
+  </div>;
 }
 
 export function SourceFilter({ value, onChange }) {
