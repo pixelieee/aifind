@@ -130,7 +130,7 @@ export const models = [
       "五项跑分涨得够猛，但全是首日官方自报，先等独立第三方榜和长程实测验证"
     ],
     "openRouterStats": {
-      "pricing": "1M ctx · 非高峰 $0.15/$0.60（高峰 $0.30/$1.20）"
+      "pricing": "1M ctx · $0.15/$0.60"
     }
   },
   {

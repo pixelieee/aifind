@@ -67,7 +67,7 @@ export function AifindDossierView({ entity: e, entities, byId, mode, dossier, du
       <div><h1>{e.name}</h1><EntityPill type={e.entityType} /> <b>{e.tier}</b></div>
       {!e.node && <><strong>{scoreLabel(e)}</strong>
         <div>基础分 {e.baseScore.toFixed(1)} − 扣分 {totalPenalty(e).toFixed(1)} = {scoreLabel(e)}<br /><small>算法复算，锐评不改分</small></div>
-        <span className="af-stamp">啪啪打脸</span></>}
+        <span className="af-stamp">{e.events?.some(([, , , , meta]) => meta?.isBoomerang) ? "啪啪打脸" : "多源实锤"}</span></>}
       <div className="af-actions"><button onClick={() => duel(e.id)}><Sword /> 拉它对线</button><button className="af-solid" onClick={() => share(e.id)}><Camera /> 9:16 出图</button></div>
       <RelatedEntities entity={e} byId={byId} dossier={dossier} />
     </header>
