@@ -3,6 +3,8 @@ import { DownloadSimple, X } from "@phosphor-icons/react";
 import { buildDuelPair, scoreLabel, totalPenalty } from "./aifindData.js";
 
 const types = { file: "成分鉴定卡", event: "回旋镖证据卡", pk: "PK 对线裁决卡" };
+const hasBoomerang = entity => Boolean(entity?.events?.some(([, , , , meta]) => meta?.isBoomerang));
+const typeLabel = (key, entity) => (key === "event" && !hasBoomerang(entity) ? "时间线证据卡" : types[key]);
 const ink = "#17191c", red = "#c83228", muted = "#625948", blue = "#2456bc";
 
 function draw(canvas, wide, type, mode, entity, sides) {
@@ -67,7 +69,7 @@ function draw(canvas, wide, type, mode, entity, sides) {
   box(36, 36, w - 72, h - 72, "#fffdf7");
   drawA1Mark(pad, 72, 66);
   text("AIFind", pad + 82, 123, 58);
-  text(types[type] + " / " + (mode === "roast" ? "毒舌" : "实测"), pad, 184, 32, muted);
+  text(typeLabel(type, entity) + " / " + (mode === "roast" ? "毒舌" : "实测"), pad, 184, 32, muted);
   ctx.save();
   ctx.translate(w - 206, 139);
   ctx.rotate(-0.11);
@@ -135,9 +137,9 @@ export function AifindShareModal({ entity, sides, mode, initial, close }) {
   return <dialog ref={modal} className="af af-modal" aria-label="分享图工坊" onCancel={close} onClick={e => { if (e.target === modal.current) close(); }}>
     <div>
       <header><h2>分享图工坊</h2><button aria-label="关闭分享" onClick={close}><X size={22} /></button></header>
-      <div className="af-presets">{Object.entries(types).filter(([key]) => key !== "pk" || initial === "pk").map(([key, name]) =>
-        <button key={key} onClick={() => setType(key)} aria-pressed={type === key}>{name}</button>)}</div>
-      <canvas ref={canvas} width={wide ? 1920 : 1080} height={wide ? 1080 : 1920} aria-label={types[type]} />
+      <div className="af-presets">{Object.entries(types).filter(([key]) => key !== "pk" || initial === "pk").map(([key]) =>
+        <button key={key} onClick={() => setType(key)} aria-pressed={type === key}>{typeLabel(key, entity)}</button>)}</div>
+      <canvas ref={canvas} width={wide ? 1920 : 1080} height={wide ? 1080 : 1920} aria-label={typeLabel(type, entity)} />
       <footer className="af-presets">{["9:16", "16:9"].map((label, i) =>
         <button key={label} aria-pressed={wide === !!i} onClick={() => setWide(!!i)}>{label}</button>)}
         <button className="af-solid" onClick={save}><DownloadSimple /> 保存 PNG</button></footer>

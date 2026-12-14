@@ -6,7 +6,7 @@ export const models = [
     "name": "DeepSeek-V4.1-Flash-1214",
     "short": "DS V4.1 Flash 1214",
     "vendor": "DeepSeek",
-    "aliases": "深度求索 DeepSeek V4.1 Flash 1214 deepseek-flash 昇腾 950DT Computer Use 并行工具调用",
+    "aliases": "深度求索 DeepSeek V4.1 Flash 1214 DeepSeek1214 DS1214 deepseek-flash 昇腾 950DT Computer Use 并行工具调用",
     "entityType": "model",
     "tier": "开源代理跃升 · 昇腾联训",
     "rankTier": "hammer",
