@@ -135,4 +135,6 @@ test("the board unifies 44 curated flagships with historical verdicts and partit
   });
   assert.deepEqual(filtered.map(row => row.id).sort(), all.map(row => row.id).sort());
   assert.ok(all.every(row => verdictTiers.some(tier => tier.id === row.tier)));
+  const app = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
+  assert.match(app, /a === "minimax-m4" \? "gpt-6-3-astra" : "minimax-m4"/);
 });

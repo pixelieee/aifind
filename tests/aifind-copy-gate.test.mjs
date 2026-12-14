@@ -5,7 +5,7 @@ import { AI_SLOP_BLACKLIST, flagships, presets, buildDuelPair } from "../src/aif
 
 const root = new URL("../src/aifind/", import.meta.url);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile());
-const internal = /内部流程|工作树|验收门禁|待上线|占位文案|系统提示词|提示词模板|开发阶段|机器人生成|(?<!\.)\bbot\b|任务指令|测试账号|API[_ -]?KEY|Bearer\s+[\w.-]+/i;
+const internal = /内部流程|工作树|验收门禁|待上线|占位文案|系统提示词|提示词模板|开发阶段|机器人生成|(?<!\.)\bbot\b|任务指令|测试账号|独立只读复核|清零\s*P[01]|ci-ok|API[_ -]?KEY|Bearer\s+[\w.-]+/i;
 
 test("scan all feature sources for canned language and internal copy", () => {
   assert.ok(files.some(f => f.name === "aifindData.js"));

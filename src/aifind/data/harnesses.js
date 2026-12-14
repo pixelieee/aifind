@@ -60,7 +60,7 @@ export const harnesses = [
     ],
     "events": [
       [
-        "2026-04-26",
+        "2026-02-23",
         "主动废止污染旧榜",
         "OpenAI 披露 SWE-bench Verified 59.4% 失败题含错误测试，转向更硬核端到端评测。",
         {
@@ -108,7 +108,7 @@ export const harnesses = [
       4.2,
       2
     ],
-    "baseReason": "原生承接 Gemini 4 Hydrogen/Neon 编排与多模态视觉工具链，实测 25.8 小时承载 594.22M 总 Token 仅消耗 5% 新周额度，耐用度位居实测通道榜首",
+    "baseReason": "原生承接 Gemini 4 Hydrogen/Neon 编排与多模态视觉工具链，实测 25.8 小时累计吞吐 594.22M 总 Token，重置后对齐窗 290.47M 仅耗 5% 周额度（每 1% 扛 58.09M）",
     "penaltyReasons": [
       "2026 年 5 月仅留 30 天过渡期即关停旧 Gemini CLI 强制迁移 Antigravity，重演 Google 砍产品惯性",
       "免费与 Pro 档在重度连续推理下存在 5 小时窗口限流与轮询静默盲窗"
@@ -116,7 +116,7 @@ export const harnesses = [
     "summary": "实测每 1% 周额度扛 58M 总 Token，耐用度全场第一；但 30 天强杀旧 Gemini CLI 引发反感。",
     "data": "Google 于 2026 年 5 月 19 日宣布旧 Gemini CLI 将于 6 月 18 日停止工作并全面过渡至 Antigravity CLI（HN 406 赞、209 评），11 月 12 日进一步集成 Gemini 4 Hydrogen 与 Orchestrator 多任务编排（HN 509 赞）。订阅体系复用 Google AI 阶梯（免费档 / Plus / Pro / Ultra）。2026-12-14 实测日志显示，Antigravity 在 25.8 小时内完成 40 个活跃会话、2,712 次模型步与 594.22M 总 Token，缓存命中率 95.5%–95.8%，重置后 290.47M 总 Token 仅耗 5% 周额度，折算整周容量远超同类订阅工具。",
     "quip": "周额度耐用到像开了外挂，就是搬家前只给旧 CLI 留三十天遗产期。",
-    "roast": "谷歌做基础设施的本事和砍旧产品的手速同样惊人。五月一纸通告给 Gemini CLI 判了 30 天缓刑，全员赶进 Antigravity，评论区一片熟悉的骂声。但真搬进来重度跑了一整天，数据直接让人闭嘴：40 个会话近 6 亿 Token 砸下去，新周期周额度才掉了 5%，缓存命中率 95.8%，拿来做主脑统筹和视觉审图，是目前市面上最不心疼额度的底座。",
+    "roast": "谷歌做基础设施的本事和砍旧产品的手速同样惊人。五月一纸通告给 Gemini CLI 判了 30 天缓刑，全员赶进 Antigravity，评论区一片熟悉的骂声。但真搬进来重度跑了一整天，数据直接让人闭嘴：40 个会话累计跑出 5.94 亿 Token，重置后对齐窗 2.9 亿 Token 仅掉 5% 周额度（每 1% 扛 58M），缓存命中率 95.8%，拿来做多模态统筹和审图，是目前市面上最不心疼额度的底座。",
     "tags": [
       "58M每1%额度",
       "强停旧CLI",
@@ -192,7 +192,7 @@ export const harnesses = [
       [
         "2026-12-14",
         "实测耐用度全场登顶",
-        "25.8 小时跑完 594M Token 仅耗 5% 新周额度。",
+        "25.8 小时累计跑完 594.22M Token，重置后对齐窗 290.47M 仅耗 5% 周额度（每 1% 扛 58.09M）。",
         {
           "sourceType": "self_test",
           "label": "AIFind 实测卡",
@@ -206,7 +206,7 @@ export const harnesses = [
     ],
     "danmakuSeeds": [
       "刚写熟 Gemini CLI 脚本就通知一个月停服，谷歌还是那个谷歌",
-      "骂完搬过来一测周额度，594M Token 才掉 5%，真香得很快",
+      "骂完搬过来一测周额度，290M Token 才掉 5%（每 1% 扛 58M），真香得很快",
       "拿来做多模态视觉审图和主脑拆任务太合适了"
     ]
   },
@@ -769,7 +769,7 @@ export const harnesses = [
       {
         "sourceType": "official",
         "label": "Roo Code · 官方文档与多模式说明",
-        "url": "https://roocode.com/"
+        "url": "https://docs.roocode.com/"
       },
       {
         "sourceType": "openrouter",
@@ -1072,9 +1072,9 @@ export const harnesses = [
       "在压缩回放与并发交互边界持续暴露并修复深层细节（如 #151、#159、#161）"
     ],
     "summary": "极简分层开源 Agent SDK 与 CLI。实测 core 176/176 单测、跨平台 CI 12/12 绿灯。",
-    "data": "开源项目 `pixelieee/pure-agent` 采用 `packages/ai`、`packages/core`、`packages/tui`、`packages/code` 四层极简拆分，强调可回放事件日志、显式审批边界、结构化输出校验与零臃肿依赖。2026-12-14 实测主干最新基线两项极小补丁（PR `#159` 修复压缩回放切点重定位、PR `#161` 修复 `--json` 最终落盘 `sessionId`）经两轮独立只读复核清零 P0/P1，`packages/core` 176/176 与 `packages/code` 定向 46/46 单测全绿，GitHub Actions 跨平台矩阵（Ubuntu Node 20/22 + Windows Node 22）12/12 通过。",
-    "quip": "把 Agent 内核拆得像教科书一样干净，连压缩回放下标偏差都拿独立审查逐行揪出来修。",
-    "roast": "反臃肿派的新生代开源内核。不急着往里塞五十个花哨插件，先把事件日志回放、权限边界和 JSON 契约这几根骨头打牢。实测拉进跨平台 CI 和两轮只读审查，176 个核心单测全绿、改 40 行代码都要查三层别名污染，工程洁癖拉满。目前还是小而美的早期阶段，生态插件和社区声量得靠持续开源交付慢慢攒。",
+    "data": "开源项目 `pixelieee/pure-agent` 采用 `packages/ai`、`packages/core`、`packages/tui`、`packages/code` 四层极简拆分，强调可回放事件日志、显式审批边界、结构化输出校验与零臃肿依赖。2026-12-14 实测主干最新基线两项定向修复（PR `#159` 修复压缩回放切点重定位、PR `#161` 修复 `--json` 最终落盘 `sessionId`），`packages/core` 176/176 与 `packages/code` 定向 46/46 单测全绿，GitHub Actions 跨平台矩阵（Ubuntu Node 20/22 + Windows Node 22）12/12 通过。",
+    "quip": "把 Agent 内核拆得像教科书一样干净，连压缩回放下标偏差都配了定向回归单测。",
+    "roast": "反臃肿派的新生代开源内核。不急着往里塞五十个花哨插件，先把事件日志回放、权限边界和 JSON 契约这几根骨头打牢。实测拉进跨平台 CI 与全量单测，176 个核心单测全绿、改几十行状态机代码也要查透别名污染，工程洁癖拉满。目前还是小而美的早期阶段，生态插件和社区声量得靠持续开源交付慢慢攒。",
     "tags": [
       "极简四层SDK",
       "176单测全绿",
@@ -1113,7 +1113,7 @@ export const harnesses = [
       [
         "2026-12-14",
         "压缩回放与 JSON 契约双 PR 全绿",
-        "两轮独立只读复核清零 P1 缺陷，跨平台 CI 12/12 一次通过。",
+        "PR #159 与 #161 完成压缩回放与会话落盘修复，跨平台 CI 12 项检查全绿通过。",
         {
           "sourceType": "github",
           "label": "PR #159",
@@ -1198,7 +1198,7 @@ export const harnesses = [
         }
       ],
       [
-        "2026-04-26",
+        "2026-02-23",
         "配套旧榜遭污染退场",
         "OpenAI 宣布弃用 SWE-bench Verified，倒逼评测脚手架转向防污染新基准。",
         {

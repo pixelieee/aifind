@@ -329,7 +329,7 @@ export const SELF_TESTS = {
     {
       "testName": "Pure Agent 跨平台 CI 与最小补丁回归实测",
       "date": "2026-12-14",
-      "sampleAndEnv": "pixelieee/pure-agent 主干基线，两轮独立只读复核 + GitHub Actions 跨平台矩阵（Ubuntu Node 20/22 + Windows Node 22）",
+      "sampleAndEnv": "pixelieee/pure-agent 主干基线，PR #159 / #161 定向回归单测 + GitHub Actions 跨平台矩阵（Ubuntu Node 20/22 + Windows Node 22）",
       "metrics": [
         {
           "label": "core 核心包单测",
@@ -341,7 +341,7 @@ export const SELF_TESTS = {
         },
         {
           "label": "远端 CI 全矩阵",
-          "value": "ci-ok 12/12 绿灯（跨 Ubuntu Node 20/22 与 Windows Node 22）"
+          "value": "GitHub Actions 12/12 全部通过（Ubuntu Node 20/22 与 Windows Node 22）"
         }
       ],
       "reproNote": "基于公开仓库独立分支 PR 实跑 GitHub Actions 流水线与本地 npm run check 复现。"

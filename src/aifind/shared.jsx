@@ -166,12 +166,14 @@ export function Source({ source }) {
 
 export function useLocalVote(key, initial) {
   const [value, set] = useState(() => {
+    if (typeof localStorage === "undefined") return initial;
     try { return JSON.parse(localStorage.getItem(key)) ?? initial; }
     catch (error) { console.warn(key, error); return initial; }
   });
   const [error, setError] = useState(false);
   return [value, next => {
     set(next);
+    if (typeof localStorage === "undefined") return;
     try { localStorage.setItem(key, JSON.stringify(next)); }
     catch (reason) { console.warn(key, reason); setError(true); }
   }, error ? "存储不可用，本次选择仅在当前页面有效" : "仅本机统计"];

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, Fire, MagnifyingGlass, PaperPlaneRight, Pause, Play, Sword, X, ChatsCircle } from "@phosphor-icons/react";
-import { comments, flagships, headlines, presets, scoreLabel, searchEntities } from "./aifindData.js";
+import { comments, flagships, headlines, matchesSourceType, presets, scoreLabel, searchEntities } from "./aifindData.js";
 import { EntityPill, Logo, OpenRouterStats, RelatedEntities, SourceBadge, SourceChips, TrackTabs } from "./shared.jsx";
 
 const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4", "mimo-v2-6", "claude-code", "minimax-m4"];
@@ -97,7 +97,7 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
   const [track, setTrack] = useState("all");
   const [keyword, setKeyword] = useState("");
   const matches = searchEntities(flagships, keyword).filter(e =>
-    !focusTypes.length || e.sourceTypes.some(t => focusTypes.includes(t)));
+    !focusTypes.length || focusTypes.some(t => matchesSourceType(e, t)));
   const focus = matches.filter(e => track === "all" || e.entityType === track);
   const roast = mode === "roast";
   return <main className="af af-home">

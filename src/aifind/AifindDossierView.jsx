@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Camera, Sword } from "@phosphor-icons/react";
-import { bills, scoreLabel, totalPenalty } from "./aifindData.js";
+import { bills, inferSourceType, scoreLabel, totalPenalty } from "./aifindData.js";
 import { EntityPill, Logo, OpenRouterStats, Picker, RelatedEntities, Source, SourceBadge, SourceChips, useLocalVote } from "./shared.jsx";
 import { AifindRadar } from "./AifindRadar.jsx";
 
@@ -32,7 +32,8 @@ function SelfTestSection({ cards }) {
 
 function Report({ entity: e, mode }) {
   const [selected, setSelected] = useState([]);
-  const sources = e.sources.filter(s => !selected.length || selected.includes(s.sourceType));
+  const canonicalSelected = selected.map(t => inferSourceType({ sourceType: t }));
+  const sources = e.sources.filter(s => !canonicalSelected.length || canonicalSelected.includes(s.sourceType));
   return <section className="af-panel af-paper">
     {mode === "data" ? <>
       <h2>{e.node ? "图鉴记录" : "数据与来源"}</h2>

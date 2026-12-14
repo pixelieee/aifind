@@ -263,8 +263,10 @@ export function App() {
   const setViewMode = view => navigate(view);
   const dossier = id => navigate("dossier", { entity: id });
   const duel = (a, b) => {
-    const opponent = presets.find(ids => ids.includes(a))?.find(id => id !== a);
-    navigate("pk", { pk: [a, b || opponent || "minimax-m4"] });
+    const presetOpponent = presets.find(ids => ids.includes(a))?.find(id => id !== a);
+    const fallback = a === "minimax-m4" ? "gpt-6-3-astra" : "minimax-m4";
+    const right = b && b !== a ? b : (presetOpponent || fallback);
+    navigate("pk", { pk: [a, right] });
   };
   const share = (id, initial = "file") => setPoster({ id, initial });
   const shareCurrent = () => viewMode === "pk" ? share(pk[0], "pk") : share(selected?.id || entity);
