@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, Fire, MagnifyingGlass, PaperPlaneRight, Pause, Play, Sword, X, ChatsCircle } from "@phosphor-icons/react";
 import { comments, flagships, headlines, presets, scoreLabel, searchEntities } from "./aifindData.js";
-import { Logo, SourceBadge, SourceChips } from "./shared.jsx";
+import { EntityPill, Logo, OpenRouterStats, RelatedEntities, SourceBadge, SourceChips, TrackTabs } from "./shared.jsx";
 
-const orbits = ["openai-codex-astra", "google-gemini-antigravity", "deepseek-v4-harness", "xiaomi-mimo", "claude-code-harness", "minimax-m4"];
+const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4", "xiaomi-mimo", "claude-code-harness", "minimax-m4"];
 const lists = [
   ["本周最挨骂", Fire, [
     ["meta-llama-4-maverick", "Meta Llama 4 Maverick", "跌至第 32 名", "特供版翻车"],
-    ["cognition-devin-windsurf", "Cognition Devin", "实测 3/20", "实习生月薪 500 刀"],
+    ["cognition-devin", "Cognition Devin", "实测 3/20", "实习生月薪 500 刀"],
     ["perplexity-stealth-crawl", "Perplexity", "隐身爬虫", "被站长点名"],
   ]],
   ["本周真复活", ChartLineUp, [
-    ["openai-codex-astra", "OpenAI Codex 6.3", "五档满分", "三倍额度救场"],
-    ["google-gemini-antigravity", "Google Gemini 4", "三连 HN 热榜", "元素周期表刷屏"],
+    ["codex-cli", "Codex CLI", "五档满分", "21 行交卷"],
+    ["gemini-4", "Google Gemini 4", "三连 HN 热榜", "元素周期表刷屏"],
     ["xiaomi-mimo", "小米 MiMo / MiMiMo", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
   ]],
   ["回旋镖大赏", ArrowUUpLeft, [
@@ -50,9 +50,9 @@ function Search({ entities, dossier, duel }) {
       </div>}
     </form>
     <div className="af-hot"><b><Fire weight="fill" /> 热搜</b>
-      <button onClick={() => dossier("google-gemini-antigravity")}>Gemini 4</button>
+      <button onClick={() => dossier("gemini-4")}>Gemini 4</button>
       <button onClick={() => dossier("xiaomi-mimo")}>小米 MiMiMo</button>
-      <button onClick={() => duel(...presets[0])}>Claude vs Codex</button>
+      <button onClick={() => duel(...presets[0])}>Claude Code vs Codex</button>
       <button onClick={() => dossier("minimax-m4")}>M4 暂停开源</button>
     </div>
   </div>;
@@ -84,7 +84,7 @@ function Ticker() {
   </div>;
 }
 
-export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict, focusTypes, setFocusTypes }) {
+export function AifindHomeView({ entities, byId, mode, dossier, duel, share, archive, openVerdict, rankingCount, focusTypes, setFocusTypes }) {
   const [page, setPage] = useState(0);
   const [tab, setTab] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -94,7 +94,11 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
     return () => clearInterval(timer);
   }, [paused]);
   const lead = headlines[page];
-  const focus = flagships.filter(e => !focusTypes.length || e.sourceTypes.some(t => focusTypes.includes(t)));
+  const [track, setTrack] = useState("all");
+  const [keyword, setKeyword] = useState("");
+  const matches = searchEntities(flagships, keyword).filter(e =>
+    !focusTypes.length || e.sourceTypes.some(t => focusTypes.includes(t)));
+  const focus = matches.filter(e => track === "all" || e.entityType === track);
   const roast = mode === "roast";
   return <main className="af af-home">
     <section className="af-lead" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
@@ -116,7 +120,7 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
       </div>
     </section>
     <Ticker />
-    <div className="af-section"><h2>本周热榜</h2><small>12.07 — 12.13</small>{openVerdict ? <button onClick={openVerdict}>从夯到拉 81 条 <ArrowRight /></button> : <span>分差对照 80 分线</span>}</div>
+    <div className="af-section"><h2>本周热榜</h2><small>12.07 — 12.13</small>{openVerdict ? <button onClick={openVerdict}>从夯到拉 {rankingCount} 条 <ArrowRight /></button> : <span>分差对照 80 分线</span>}</div>
     <div className="af-mobile-tabs">{lists.map(([title], i) => <button key={title} aria-pressed={tab === i} onClick={() => setTab(i)}>{title.replace(/本周|大赏/g, "")}</button>)}</div>
     <div className="af-lists">{lists.map(([title, Icon, items], i) =>
       <section className={"af-list af-paper" + (tab === i ? " current" : "")} key={title}>
@@ -131,15 +135,26 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
       </section>)}</div>
     <div className="af-section"><h2>焦点档案</h2><small aria-live="polite">{focus.length} / {flagships.length}</small>
       <button onClick={() => archive()}>全量图鉴 <ArrowRight /></button></div>
+    <div className="af-focus-tools">
+      <TrackTabs items={matches} value={track} onChange={setTrack} />
+      <label className="af-quick-search"><MagnifyingGlass size={16} />
+        <input type="search" value={keyword} onChange={e => setKeyword(e.target.value)} placeholder="筛选名称、厂商或标签" aria-label="筛选焦点档案" />
+      </label>
+    </div>
     <SourceChips selected={focusTypes} onChange={setFocusTypes} />
+    {!focus.length && <div className="af-no-events">没有匹配的档案
+      <button onClick={() => { setKeyword(""); setTrack("all"); setFocusTypes([]); }}>清除筛选</button>
+    </div>}
     <div className="af-grid">{focus.map(e =>
       <article className="af-card af-paper" key={e.id}>
-        <button className="af-identity" onClick={() => dossier(e.id)}><Logo entity={e} /><span><b title={e.name}>{e.short}</b><small>{e.tier}</small></span><strong>{scoreLabel(e)}</strong></button>
+        <button className="af-identity" onClick={() => dossier(e.id)}><Logo entity={e} /><span><b title={e.name}>{e.short}</b><small><EntityPill type={e.entityType} /> {e.tier}</small></span><strong>{scoreLabel(e)}</strong></button>
         <p>{roast ? e.quip : e.summary}</p>
+        {e.openRouterStats && <OpenRouterStats stats={e.openRouterStats} compact />}
         <div className="af-evidence">
-          {e.sourceTypes.map(type => <SourceBadge key={type} type={type} />)}
-          <small>{e.sourceTypes.length} 类交叉印证</small>
+          {e.sourceTypes.slice(0, 4).map(type => <SourceBadge key={type} type={type} />)}
+          {e.sourceTypes.length > 4 && <small>+{e.sourceTypes.length - 4}</small>}
         </div>
+        <RelatedEntities entity={e} byId={byId} dossier={dossier} compact />
         <div className="af-actions">
           <button onClick={() => dossier(e.id)}><MagnifyingGlass /> 查档案</button>
           <button onClick={() => duel(e.id)}><Sword /> 拉对线</button>

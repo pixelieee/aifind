@@ -87,8 +87,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .verdict-search:focus-within { border-color: #9b7b38; box-shadow: 0 0 0 3px rgba(232,161,26,.1); }
 .verdict-search input { min-width: 0; flex: 1; border: 0; outline: 0; color: #222; background: transparent; font-size: var(--text-body); }
 .verdict-search button { display: grid; place-items: center; padding: 2px; border: 0; color: #777c78; background: transparent; cursor: pointer; }
-.verdict-filters { display: flex; align-items: center; gap: 5px; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-x: auto; }
-.verdict-filters button { min-width: 82px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid transparent; border-radius: 7px; color: #656a66; background: transparent; font-size: var(--text-ui); font-weight: 720; white-space: nowrap; cursor: pointer; }
+.verdict-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.verdict-filters button { min-width: max-content; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid transparent; border-radius: 7px; color: #656a66; background: transparent; font-size: var(--text-ui); font-weight: 720; white-space: nowrap; cursor: pointer; }
 .verdict-filters button:hover { color: #111; background: #eceeeb; }
 .verdict-filters button.active { color: #fff; background: #171717; border-color: #171717; }
 .verdict-filters span { color: #969b96; font-size: var(--text-micro); }

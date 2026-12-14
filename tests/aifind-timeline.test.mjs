@@ -13,26 +13,30 @@ const entities = buildAllAifindEntities(nodes, verdicts);
 const events = buildTimelineEvents(entities);
 const full = { milestonesOnly: false };
 
-test("six source badges distinguish publishers, public benchmarks, discussions and measurements", () => {
+test("nine source badges distinguish publishers, public benchmarks, discussions and measurements", () => {
   assert.deepEqual(SOURCE_TYPES, {
-    official: "官方实锤", github: "GitHub", benchmark: "公开榜", hn: "HN热议", lab: "自家实测", community: "社区锐评",
+    official: "官方实锤", openrouter: "OpenRouter", huggingface: "HuggingFace", x_pulse: "X 现场",
+    github: "GitHub", benchmark: "公开榜", hn_reddit: "HN/Reddit", commentary: "社区锐评", self_test: "自家实测",
   });
   const examples = {
     official: ["openai.com/news", "github.blog", "arxiv.org/abs/123", "www.nature.com", "www.linuxfoundation.org", "docs.example.org"],
     github: ["github.com/org/repo", "github.com/org/repo/releases", "github.com/org/repo/issues/2", "github.com/org/repo/pull/3"],
-    benchmark: ["openrouter.ai", "livebench.ai", "www.swebench.com", "lmarena.ai", "artificialanalysis.ai", "osworld.github.io"],
-    hn: ["news.ycombinator.com/item?id=1", "www.reddit.com/r/programming"],
-    community: ["author.substack.com/p/foo", "x.com/reviewer/status/1", "example.com/?url=github.com"],
+    openrouter: ["openrouter.ai", "www.openrouter.ai/rankings"],
+    huggingface: ["huggingface.co/Qwen"],
+    x_pulse: ["x.com/reviewer/status/1", "twitter.com/user"],
+    benchmark: ["www.vals.ai", "swe-bench.com", "livebench.ai", "www.swebench.com", "lmarena.ai", "artificialanalysis.ai", "osworld.github.io"],
+    hn_reddit: ["news.ycombinator.com/item?id=1", "www.reddit.com/r/programming"],
+    commentary: ["author.substack.com/p/foo", "github.com.example.org", "example.com/?url=github.com"],
   };
   for (const [type, paths] of Object.entries(examples)) {
     for (const path of paths) assert.equal(inferSourceType({ url: `https://${path}` }), type, path);
   }
-  assert.equal(inferSourceType({ label: "实测账单与耗时复现" }), "lab");
+  assert.equal(inferSourceType({ label: "实测账单与耗时复现" }), "commentary");
   assert.equal(inferSourceType({ label: "System Card" }), "official");
   assert.equal(inferSourceType({ label: "Research Lab Blog", url: "https://example.org/blog" }), "official");
   assert.equal(inferSourceType({ label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite" }), "benchmark");
-  assert.equal(inferSourceType({ sourceType: "lab", url: "https://x.com/report" }), "lab");
-  for (const [sourceType, type] of Object.entries({ hn_reddit: "hn", self_test: "lab", commentary: "community" })) {
+  assert.equal(inferSourceType({ sourceType: "lab", url: "https://x.com/report" }), "self_test");
+  for (const [sourceType, type] of Object.entries({ hn: "hn_reddit", lab: "self_test", community: "commentary" })) {
     assert.equal(inferSourceType({ sourceType, url: "https://github.com/org/repo" }), type);
   }
   for (const entity of entities) {
@@ -44,8 +48,8 @@ test("six source badges distinguish publishers, public benchmarks, discussions a
 
 test("explicit entity and event types take priority without relabeling linked sources", () => {
   const entity = buildAllAifindEntities([{ ...nodes[0], sourceType: "lab" }], []).at(-1);
-  assert.equal(entity.sourceType, "lab");
-  assert.equal(buildTimelineEvents([entity])[0].sourceType, "lab");
+  assert.equal(entity.sourceType, "official");
+  assert.equal(buildTimelineEvents([entity])[0].sourceType, "official");
   assert.equal(entity.sources[0].sourceType, "official");
   const discussion = buildAllAifindEntities([{ ...nodes[1], sourceType: "hn" }], []).at(-1);
   const mixed = buildTimelineEvents([entity, discussion]);
@@ -61,11 +65,11 @@ test("explicit entity and event types take priority without relabeling linked so
 });
 
 test("the stream retains all flagship reports and exactly one launch per node, not editorial audit dates", () => {
-  assert.equal(events.length, 359);
+  assert.equal(events.length, 362);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   const reports = events.filter(event => !event.entity.node);
-  assert.equal(reports.length, 67);
-  assert.equal(new Set(reports.map(event => event.entityId)).size, 19);
+  assert.equal(reports.length, 70);
+  assert.equal(new Set(reports.map(event => event.entityId)).size, 24);
   for (const e of flagships) {
     const own = reports.filter(event => event.entityId === e.id);
     assert.equal(own.length, e.events.length, e.id);
@@ -99,7 +103,7 @@ test("default key frames and full chronological order leave the original stream 
   const all = filterTimelineEvents(events, full);
   assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }), [...all].reverse());
   assert.deepEqual(events.map(event => event.date), dates);
-  assert.equal(all.length, 353);
+  assert.equal(all.length, 356);
   for (const report of events.filter(event => event.launchId)) {
     const launch = events.find(event => event.entityId === report.launchId);
     assert.equal(launch.date, report.date);
@@ -107,7 +111,7 @@ test("default key frames and full chronological order leave the original stream 
   }
   assert.ok(filterTimelineEvents(events, { ...full, sourceType: "official" }).some(e => e.entityId === "node-224"));
   const keyFrames = filterTimelineEvents(events);
-  assert.equal(keyFrames.length, 98);
+  assert.equal(keyFrames.length, 101);
   assert.equal(keyFrames[0].date, "2026-12-13");
   assert.ok(keyFrames.some(event => event.entityId === "xiaomi-mimo" && event.date === "2026-12-12"));
   assert.deepEqual(keyFrames, all.filter(event => event.isMilestone));
@@ -126,10 +130,10 @@ test("categories, vendors, evidence and keywords compose against the event, not 
     assert.ok(selected.length && selected.every(event => event.category === category));
   }
   assert.deepEqual(filterTimelineEvents(events, { category: "boomerang" }), events.filter(event => event.isBoomerang));
-  const filters = { category: "opensource", vendor: "MiniMax", sourceType: "community", query: "mim 改为" };
+  const filters = { category: "opensource", vendor: "MiniMax", sourceType: "x_pulse", query: "mim 改为" };
   assert.deepEqual(filterTimelineEvents(events, filters).map(event => event.date), ["2026-12-13"]);
   assert.deepEqual(filterTimelineEvents(events, { ...filters, sourceType: "benchmark" }), []);
-  assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "openai-codex-astra"));
+  assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "gpt-6-3-astra"));
   assert.equal(events.find(event => event.title === "OpenCode").sourceType, "github");
   assert.notEqual(events.find(event => event.title === "OpenCode").vendor, "GitHub");
   assert.notEqual(events.find(event => event.title === "ChatGPT").category, "agent");
@@ -141,8 +145,8 @@ test("categories, vendors, evidence and keywords compose against the event, not 
     }
   }
   const combined = filterTimelineEvents(events, { sourceTypes: ["github", "hn"] });
-  assert.ok(combined.some(e => e.sourceType === "github") && combined.some(e => e.sourceType === "hn"));
-  assert.ok(combined.every(e => ["github", "hn"].includes(e.sourceType)));
+  assert.ok(combined.some(e => e.sourceType === "github") && combined.some(e => e.sourceType === "hn_reddit"));
+  assert.ok(combined.every(e => ["github", "hn_reddit"].includes(e.sourceType)));
   assert.ok(filterTimelineEvents(events, { ...full, vendor: "Cognition", query: "Devin Desktop" }).length > 0);
   assert.ok(filterTimelineEvents(events, { ...full, vendor: "OpenCode", query: "OpenCode" }).length > 1);
   assert.ok(entities.find(e => e.id === "node-001").sourceTypes.length > 1);

@@ -2,15 +2,10 @@ import { useMemo, useState } from "react";
 import { ArrowRight, ArrowSquareOut, Brain, CaretDown, CaretUp, CheckCircle, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { hasBrandMark } from "./brandAssets.jsx";
 import { BrandMark, getDevelopmentStage } from "./nodeMeta.jsx";
-import { getPublishedDate } from "./nodeSources.js";
+import { ENTITY_TYPES } from "./aifind/aifindData.js";
+import { filterRankingTrack } from "./aifind/data/ranking.js";
+import { Logo, TrackTabs } from "./aifind/shared.jsx";
 import { verdicts, verdictTiers } from "./verdicts.js";
-
-const filters = [
-  { id: "all", label: "全部" },
-  { id: "products", label: "产品" },
-  { id: "models", label: "模型" },
-  { id: "tech", label: "技术" },
-];
 
 function VerdictMark({ node }) {
   return hasBrandMark(node)
@@ -18,17 +13,16 @@ function VerdictMark({ node }) {
     : <span className="verdict-research-mark" aria-hidden="true"><Brain size={23} weight="duotone" /></span>;
 }
 
-export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
-  const [section, setSection] = useState("all");
+export function VerdictBoard({ ranking, nodes, selected, onSelect, onOpenLibrary }) {
+  const [track, setTrack] = useState("all");
   const [query, setQuery] = useState("");
   const [collapsedTiers, setCollapsedTiers] = useState(() => new Set());
   const [mobileHeaderCollapsed, setMobileHeaderCollapsed] = useState(false);
-  const nodeById = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const entries = useMemo(() => verdicts
-    .map((entry) => ({ ...entry, node: nodeById.get(entry.nodeId) }))
-    .filter((entry) => entry.node && (section === "all" || entry.node.section === section))
-    .filter((entry) => !normalizedQuery || `${entry.node.title} ${entry.node.family} ${entry.review} ${entry.community}`.toLocaleLowerCase().includes(normalizedQuery)), [nodeById, normalizedQuery, section]);
+  const matches = useMemo(() => ranking.filter(({ entity, review, community, evidence, opposition }) =>
+    [entity.name, entity.short, entity.aliases, entity.vendor, review, community, evidence, opposition]
+      .join(" ").toLocaleLowerCase().includes(normalizedQuery)), [ranking, normalizedQuery]);
+  const entries = filterRankingTrack(matches, track);
 
   const toggleTier = (tierId) => setCollapsedTiers((current) => {
     const next = new Set(current);
@@ -42,7 +36,7 @@ export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
       <section className={`verdict-top-panel ${mobileHeaderCollapsed ? "collapsed" : ""}`} aria-label="锐评介绍与分类">
         <section className="verdict-hero">
           <div>
-            <span className="eyebrow">EDITORIAL VERDICT · {verdicts.length} RATED / {nodes.length} NODES</span>
+            <span className="eyebrow">{ranking.length} 条上榜 · {verdicts.length} 条编辑锐评</span>
             <h1>从夯到拉</h1>
           </div>
           <label className="verdict-search">
@@ -52,9 +46,8 @@ export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
           </label>
         </section>
 
-        <nav className="verdict-filters" aria-label="锐评分组">
-          {filters.map((filter) => <button key={filter.id} className={section === filter.id ? "active" : ""} onClick={() => setSection(filter.id)} aria-pressed={section === filter.id}>{filter.label}<span>{filter.id === "all" ? verdicts.length : verdicts.filter((entry) => nodeById.get(entry.nodeId)?.section === filter.id).length}</span></button>)}
-        </nav>
+        <TrackTabs className="verdict-filters" allLabel="全赛道" items={matches.map(entry => entry.entity)}
+          value={track} onChange={setTrack} />
         <button type="button" className="mobile-top-panel-toggle" onClick={() => setMobileHeaderCollapsed((value) => !value)} aria-expanded={!mobileHeaderCollapsed} aria-label={mobileHeaderCollapsed ? "展开介绍与分类" : "收起介绍与分类"}>
           {mobileHeaderCollapsed ? <><span>展开介绍与分类</span><CaretDown size={15} /></> : <><span>收起</span><CaretUp size={15} /></>}
         </button>
@@ -64,7 +57,7 @@ export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
         {verdictTiers.map((tier) => {
           const tierEntries = entries
             .filter((entry) => entry.tier === tier.id)
-            .sort((a, b) => getPublishedDate(b.node).localeCompare(getPublishedDate(a.node)));
+            .sort((a, b) => b.date.localeCompare(a.date));
           if (!tierEntries.length) return null;
           const isCollapsed = collapsedTiers.has(tier.id);
           return (
@@ -82,12 +75,12 @@ export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
               {!isCollapsed && <div className="verdict-tier-content">
                 <p>{tier.description}</p>
                 <div className="verdict-cards">
-                  {tierEntries.map(({ node, review, opposition, evidence, community, communitySources, source }) => (
+                  {tierEntries.map(({ entity: node, date, review, opposition, evidence, community, communitySources, source }) => (
                     <article key={node.id} className={`verdict-card ${selected?.id === node.id ? "selected" : ""}`}>
-                      <button className="verdict-card-main" onClick={() => onSelect(node)} aria-pressed={selected?.id === node.id} aria-label={`${tier.label}：${node.title}。${review} 点击查看节点详情`}>
+                      <button className="verdict-card-main" onClick={() => onSelect(node)} aria-pressed={selected?.id === node.id} aria-label={`${tier.label}：${node.name}。${review} 点击查看实体档案`}>
                         <span className="verdict-card-head">
-                          <VerdictMark node={node} />
-                          <span><strong>{node.title}</strong><small>{getPublishedDate(node)} · {getDevelopmentStage(node).short}</small></span>
+                          {node.node ? <VerdictMark node={node.node} /> : <Logo entity={node} />}
+                          <span><strong>{node.name}</strong><small>{ENTITY_TYPES[node.entityType]} · {node.node ? date + " · " + getDevelopmentStage(node.node).short : node.score.toFixed(1) + " 分"}</small></span>
                           {selected?.id === node.id ? <CheckCircle size={18} weight="fill" /> : <ArrowRight size={18} />}
                         </span>
                         <span className="verdict-copy">{review}</span>
@@ -111,7 +104,8 @@ export function VerdictBoard({ nodes, selected, onSelect, onOpenLibrary }) {
         {!entries.length && <p className="verdict-empty">没有匹配的节点。</p>}
       </div>
       <footer className="verdict-note">
-        核查时间：2026-11-08。本榜只收录完成编辑评级的 {verdicts.length} 个节点；其余 {nodes.length - verdicts.length} 个未评级节点保留在节点库与全景图，不在榜上冒充判断。出现独立复现、规模采用或明确退场后会直接改档。
+        本榜只收录完成编辑评级的 {verdicts.length} 个图鉴节点和有评分的焦点档案。同一产品合并展示，沿用编辑评级。
+        其余档案按 90、85、75、65 分划档。另有 {nodes.length - verdicts.length} 个图鉴节点未评级。
         <button type="button" className="verdict-note-action" onClick={onOpenLibrary}>查看未评级节点</button>
       </footer>
     </main>

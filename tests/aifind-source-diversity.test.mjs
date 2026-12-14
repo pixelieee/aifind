@@ -6,14 +6,16 @@ const retained = ["minimax-m4", "kimi-3-1-pro", "happywan"];
 const links = e => [...e.sources, ...e.events.map(event => event[3])];
 const added = flagships.filter(e => !retained.includes(e.id));
 
-test("19 dossiers use multiple kinds of evidence, including 16 with at least three", () => {
-  assert.equal(flagships.length, 19);
-  assert.equal(added.length, 16);
-  assert.equal(added.flatMap(e => e.sources).length, 89);
-  assert.deepEqual(flagships.slice(0, 2).map(e => e.id), ["google-gemini-antigravity", "xiaomi-mimo"]);
+test("24 dossiers keep distinct evidence, without padding single-platform records", () => {
+  assert.equal(flagships.length, 24);
+  assert.equal(added.length, 21);
+  assert.equal(added.flatMap(e => e.sources).length, 91);
+  assert.deepEqual(flagships.slice(0, 2).map(e => e.id), ["gemini-4", "xiaomi-mimo"]);
   for (const e of flagships) {
     const kinds = new Set(e.sources.map(s => s.sourceType));
-    assert.ok(kinds.size >= (retained.includes(e.id) ? 2 : 3), e.id);
+    const single = ["deepseek-harness", "doubao-seed"].includes(e.id);
+    const dual = ["trae-ide", "cognition-devin", "google-antigravity"].includes(e.id);
+    assert.ok(kinds.size >= (single ? 1 : dual ? 2 : 3), e.id);
     assert.deepEqual(e.sourceTypes, [...kinds], e.id);
     assert.equal(new Set(e.sources.map(s => s.url)).size, e.sources.length, e.id);
     assert.ok(e.events.length, e.id);
@@ -41,7 +43,7 @@ test("all evidence and timeline records have a named public HTTPS source and a k
     assert.match(hostname, /\.[a-z]{2,}$/i);
     assert.doesNotMatch(hostname, /(?:^|\.)(localhost|local)$/i);
     assert.equal(username + password, "");
-    if (sourceType === "lab" && hostname === "pixelieee.github.io") {
+    if (sourceType === "self_test" && hostname === "pixelieee.github.io") {
       assert.match(url, /view=dossier&entity=/, e.id);
     }
   }
@@ -63,17 +65,18 @@ test("supplemental evidence retains its assigned badge even on shared hosts", ()
   for (const [id, required] of [
     ["minimax-m4", [
       ["benchmark", "github.com/js8544/miu-life-bench-lite"],
-      ["community", "x.com/KernelAILab/status/2131937980059378146"],
+      ["x_pulse", "x.com/KernelAILab/status/2131937980059378146"],
       ["official", "www.minimax.io/news"],
       ["github", "github.com/MiniMax-AI"],
     ]],
     ["kimi-3-1-pro", [
       ["official", "www.kimi.com/blog/kimi-k3"],
       ["official", "www.kimi.ai/blog/kimi-k3-1-pro"],
-      ["benchmark", "huggingface.co/moonshotai/Kimi-K3"],
-      ["hn", "news.ycombinator.com/item?id=48935342"],
+      ["huggingface", "huggingface.co/moonshotai/Kimi-K3"],
+      ["hn_reddit", "news.ycombinator.com/item?id=48935342"],
       ["github", "github.com/MoonshotAI/kimi-cli"],
     ]],
+    ["deepseek-v4", [["openrouter", "openrouter.ai/deepseek/deepseek-v4-pro-0813"]]],
     ["happywan", [["github", "github.com/Wan-Video/Wan2.1"], ["official", "wan.video/"]]],
   ]) {
     const { sources } = flagships.find(e => e.id === id);

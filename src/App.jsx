@@ -49,7 +49,7 @@ import { themeStore } from "./theme.js";
 import { VerdictBoard } from "./VerdictBoard.jsx";
 import { verdicts } from "./verdicts.js";
 
-import { buildAllAifindEntities, matchesSourceType, presets } from "./aifind/aifindData.js";
+import { buildAllAifindEntities, buildTierRankingEntries, matchesSourceType, presets } from "./aifind/aifindData.js";
 import { SourceBadge, SourceFilter } from "./aifind/shared.jsx";
 import { AifindTimelineView } from "./aifind/AifindTimelineView.jsx";
 import { views, decodeRoute, encodeRoute } from "./aifind/urlState.js";
@@ -59,6 +59,7 @@ import { AifindPkView } from "./aifind/AifindPkView.jsx";
 import { AifindShareModal } from "./aifind/AifindShareModal.jsx";
 
 const entities = buildAllAifindEntities(nodes, verdicts);
+const ranking = buildTierRankingEntries(entities);
 const byId = new Map(entities.map(e => [e.id, e]));
 const mobileTabs = [["aifind", "发现", Compass], ["timeline", "时间线", CalendarDots], ["pk", "PK", Sword], ["verdict", "夯拉", Fire], ["index", "图鉴", ListBullets]];
 const HAMMER_COUNT = verdicts.filter((entry) => entry.tier === "hammer").length;
@@ -902,7 +903,7 @@ export function App() {
       </nav>
 
       {viewMode === "aifind" ? (
-        <AifindHomeView {...features} focusTypes={focusTypes} setFocusTypes={setFocusTypes} />
+        <AifindHomeView {...features} rankingCount={ranking.length} focusTypes={focusTypes} setFocusTypes={setFocusTypes} />
       ) : viewMode === "timeline" ? (
         <AifindTimelineView entities={entities} dossier={dossier} mode={mode} mobile={isMobileTimeline} openPanorama={() => navigate("panorama")} />
       ) : viewMode === "dossier" ? (
@@ -972,7 +973,7 @@ export function App() {
           </section>
         </main>
       ) : viewMode === "verdict" ? (
-        <VerdictBoard nodes={nodes} selected={selected} onSelect={node => dossier(node.id)} onOpenLibrary={() => setViewMode("index")} />
+        <VerdictBoard ranking={ranking} nodes={nodes} selected={selected} onSelect={node => dossier(node.id)} onOpenLibrary={() => setViewMode("index")} />
       ) : (
         <main className={`panorama-page ${isMobileTimeline ? "mobile-timeline-page" : ""}`}>
           <div className="panorama-toolbar">

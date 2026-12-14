@@ -40,8 +40,10 @@ function EventCard({ event, mode, dossier }) {
       <Logo entity={entity} />
       <h3><button onClick={() => dossier(event.entityId)}>{title}</button></h3>
       <span className="af-kind">{TIMELINE_CATEGORIES[category] ?? (category === "product" ? "产品发布" : "关键技术")}</span>
-      {entity.verdict && <span className="af-grade" title="编辑评级">{entity.tier}</span>}
-      <SourceBadge type={event.sourceType} />
+      <div className="af-story-labels">
+        <SourceBadge type={event.sourceType} />
+        {entity.verdict && <span className="af-grade" title="编辑评级">{entity.tier}</span>}
+      </div>
       <p title={summary}>{summary}</p>
       <a href={source.url} target="_blank" rel="noreferrer" title={source.label} aria-label={`打开来源：${source.label}`}>来源 <ArrowSquareOut size={14} /></a>
     </div>
@@ -77,7 +79,10 @@ export function AifindTimelineView({ entities, mode, mobile, dossier, openPanora
   const anchors = <nav className="af-periods" aria-label="时间快跳">
     {periods.map(period => {
       const total = groups.get(period)?.length ?? visible.filter(event => event.date.startsWith(period)).length;
-      return <button key={period} disabled={!total} onClick={() => jump(period)}>{period}<small>{total}</small></button>;
+      const label = mobile && months.includes(period) ? Number(period.slice(5)) + "月" : period;
+      return <button key={period} disabled={!total} onClick={() => jump(period)} aria-label={period + "，" + total + " 条"}>
+        {label}<small>{total}</small>
+      </button>;
     })}
   </nav>;
   const search = <label className="af-quick-search"><MagnifyingGlass size={16} />

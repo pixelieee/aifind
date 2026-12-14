@@ -1,6 +1,14 @@
 import { useState } from "react";
 import Alibaba from "@lobehub/icons/es/Alibaba/components/Color.js";
-import ByteDance from "@lobehub/icons/es/ByteDance/components/Color.js";
+import OpenAI from "@lobehub/icons/es/OpenAI/components/Mono.js";
+import Codex from "@lobehub/icons/es/Codex/components/Color.js";
+import Gemini from "@lobehub/icons/es/Gemini/components/Color.js";
+import Antigravity from "@lobehub/icons/es/Antigravity/components/Color.js";
+import DeepSeek from "@lobehub/icons/es/DeepSeek/components/Color.js";
+import Doubao from "@lobehub/icons/es/Doubao/components/Color.js";
+import Trae from "@lobehub/icons/es/Trae/components/Color.js";
+import Windsurf from "@lobehub/icons/es/Windsurf/components/Mono.js";
+import { Browser } from "@phosphor-icons/react";
 import Meta from "@lobehub/icons/es/Meta/components/Color.js";
 import Grok from "@lobehub/icons/es/Grok/components/Mono.js";
 import Devin from "@lobehub/icons/es/Devin/components/Color.js";
@@ -8,11 +16,13 @@ import MCP from "@lobehub/icons/es/MCP/components/Mono.js";
 import Perplexity from "@lobehub/icons/es/Perplexity/components/Mono.js";
 import XiaomiMiMo from "@lobehub/icons/es/XiaomiMiMo/components/Mono.js";
 import { BrandMark, hasBrandMark } from "../brandAssets.jsx";
-import { SOURCE_TYPES, scoreLabel } from "./aifindData.js";
+import { ENTITY_TYPES, SOURCE_TYPES, scoreLabel } from "./aifindData.js";
 
 const marks = {
-  happywan: Alibaba, "bytedance-trae-seed": ByteDance, "meta-llama-4-maverick": Meta,
-  "xai-grok-4-series": Grok, "cognition-devin-windsurf": Devin,
+  "gpt-6-3-astra": OpenAI, "codex-cli": Codex, "gemini-4": Gemini, "google-antigravity": Antigravity,
+  "deepseek-v4": DeepSeek, "deepseek-harness": DeepSeek, "doubao-seed": Doubao, "trae-ide": Trae,
+  "windsurf-ide": Windsurf, "browser-use-agent": Browser, happywan: Alibaba, "meta-llama-4-maverick": Meta,
+  "xai-grok-4-series": Grok, "cognition-devin": Devin,
   "mcp-protocol-ecosystem": MCP, "perplexity-stealth-crawl": Perplexity,
   "xiaomi-mimo": XiaomiMiMo,
 };
@@ -24,9 +34,49 @@ export function Logo({ entity }) {
   return <span className="brand-mark af-initial" aria-hidden="true">{entity.name[0].toUpperCase()}</span>;
 }
 
+const typeLabels = { model: "模型", harness: "Harness", ide: "IDE", infra: "生态" };
+export function EntityPill({ type }) {
+  return <span className="af-type" title={ENTITY_TYPES[type]}>{typeLabels[type]}</span>;
+}
+
+export function TrackTabs({ items, value, onChange, allLabel = "全部", className = "af-tracks" }) {
+  return <nav className={className} aria-label="实体赛道">
+    {Object.entries({ all: allLabel, ...ENTITY_TYPES }).map(([type, label]) =>
+      <button key={type} className={value === type ? "active" : ""} aria-pressed={value === type} onClick={() => onChange(type)}>
+        {label}<span>{type === "all" ? items.length : items.filter(item => item.entityType === type).length}</span>
+      </button>)}
+  </nav>;
+}
+
+const relations = { model: "主力模型", harness: "搭配 Harness", ide: "关联 IDE", infra: "关联生态" };
+export function RelatedEntities({ entity, byId, dossier, compact = false }) {
+  if (!entity.relatedEntities?.length) return null;
+  const ids = compact ? entity.relatedEntities.slice(0, 2) : entity.relatedEntities;
+  return <nav className="af-related" aria-label="关联档案">
+    {ids.map(id => {
+      const target = byId.get(id);
+      const label = target.entityType === entity.entityType ? "同赛道" : relations[target.entityType];
+      return <button key={id} onClick={e => { e.stopPropagation(); dossier(id); }}>
+        {!compact && <small>{label}</small>}↔ {target.short}
+      </button>;
+    })}
+  </nav>;
+}
+
+export function OpenRouterStats({ stats, compact = false }) {
+  const { rank, tokenShare, pricing } = stats;
+  const share = typeof tokenShare === "number" ? tokenShare + "%" : tokenShare;
+  return <div className="af-router">
+    <SourceBadge type="openrouter" />
+    {rank != null && <b>#{String(rank).replace(/^#/, "")}</b>}
+    {share != null && <span>调用占比 {share}</span>}
+    {!compact && pricing && <span>{pricing}</span>}
+  </div>;
+}
+
 export function Picker({ entities, label, value, exclude, onPick }) {
   return <select aria-label={label} value={value} onChange={e => onPick(e.target.value)}>
-    {["实测档案", "从夯到拉", "图鉴节点"].map((group, i) => <optgroup key={group} label={group}>
+    {["焦点档案", "从夯到拉", "图鉴节点"].map((group, i) => <optgroup key={group} label={group}>
       {entities.filter(e => (e.node ? e.verdict ? 1 : 2 : 0) === i).map(e =>
         <option key={e.id} value={e.id} disabled={e.id === exclude}>{e.name} · {scoreLabel(e)}{e.node && " · " + e.node.date}</option>)}
     </optgroup>)}

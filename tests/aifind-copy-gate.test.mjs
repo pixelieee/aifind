@@ -19,9 +19,11 @@ test("scan all feature sources for canned language and internal copy", () => {
 
 test("review paragraphs stay within one dash and contain no process notes", () => {
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => flagships.find(e => e.id === id))));
-  assert.equal(flagships.length, 19);
+  assert.equal(flagships.length, 24);
   const paragraphs = flagships.flatMap(e => [
     e.data, e.roast, e.summary, e.quip, ...e.tags, ...(e.danmakuSeeds ?? []),
+    ...(e.selfTest ? [e.selfTest.testName, e.selfTest.sampleAndEnv, e.selfTest.reproNote,
+      ...e.selfTest.metrics.flatMap(m => [m.label, String(m.value), ...(m.detail ? [m.detail] : [])])] : []),
     ...e.events.flatMap(([, title, text, , meta]) => [title, text, meta.summaryRoast ?? text]),
   ]).concat(pairs.flatMap(pair => [pair.data, pair.roast]));
   for (const text of paragraphs) {
@@ -34,7 +36,7 @@ test("review paragraphs stay within one dash and contain no process notes", () =
 
 test("feature styles use warm paper, ink and flat colors in both themes", () => {
   const css = files.filter(f => f.name.endsWith(".css")).map(f => readFileSync(f.parentPath + "/" + f.name, "utf8")).join("\n");
-  assert.match(css, /--paper:\s*#fffdf7/i);
+  assert.match(css, /--paper:\s*#f7f2e4/i);
   assert.match(css, /:root\[data-theme="dark"\]/);
   assert.doesNotMatch(css, /gradient\s*\(|neon|#(?:0[0-9a-f]){2}2[0-9a-f]|#(?:8b5cf6|7c3aed|a855f7)|text-shadow/i);
 });

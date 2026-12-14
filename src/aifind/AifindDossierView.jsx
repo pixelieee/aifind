@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Camera, Sword } from "@phosphor-icons/react";
 import { bills, scoreLabel, totalPenalty } from "./aifindData.js";
-import { Logo, Picker, Source, SourceBadge, SourceChips, useLocalVote } from "./shared.jsx";
+import { EntityPill, Logo, OpenRouterStats, Picker, RelatedEntities, Source, SourceBadge, SourceChips, useLocalVote } from "./shared.jsx";
 import { AifindRadar } from "./AifindRadar.jsx";
 
 function Reactions({ id }) {
@@ -14,12 +14,25 @@ function Reactions({ id }) {
   </section>;
 }
 
+function SelfTestCard({ card }) {
+  return <section className="af-self-test af-panel af-paper">
+    <h2>自家实测 · 量化证据卡</h2>
+    <div><b>{card.testName}</b> <time dateTime={card.date}>{card.date}</time></div>
+    <p>{card.sampleAndEnv}</p>
+    <dl>{card.metrics.map(({ label, value, detail }) =>
+      <div key={label}><dt>{label}</dt><dd>{value}</dd>{detail && <dd>{detail}</dd>}</div>)}</dl>
+    <p><b>复现说明　</b>{card.reproNote}</p>
+  </section>;
+}
+
 function Report({ entity: e, mode }) {
   const [selected, setSelected] = useState([]);
   const sources = e.sources.filter(s => !selected.length || selected.includes(s.sourceType));
   return <section className="af-panel af-paper">
     {mode === "data" ? <>
-      <h2>{e.node ? "图鉴记录" : "冷峻实测数据"}</h2><p>{e.data}</p>
+      <h2>{e.node ? "图鉴记录" : "数据与来源"}</h2>
+      {e.openRouterStats && <OpenRouterStats stats={e.openRouterStats} />}
+      <p>{e.data}</p>
       {e.bill && <table><caption>MiuLifeBench · 单轮账单</caption><tbody>{bills.map(([name, price]) =>
         <tr key={name} className={price === e.bill ? "af-highlight" : ""}><th>{name}</th><td>{price} 元</td></tr>)}</tbody></table>}
       {e.rows && !e.node && <table><tbody>{e.rows.map(([label, value]) => <tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table>}
@@ -40,17 +53,19 @@ function Report({ entity: e, mode }) {
   </section>;
 }
 
-export function AifindDossierView({ entity: e, entities, mode, dossier, duel, share, archive }) {
+export function AifindDossierView({ entity: e, entities, byId, mode, dossier, duel, share, archive }) {
   return <main className="af af-file">
     <div className="af-filebar"><b>实体档案</b><Picker label="切换实体" entities={entities} value={e.id} onPick={dossier} /></div>
     <header className="af-paper af-profile">
       <Logo entity={e} />
-      <div><h1>{e.name}</h1><b>{e.tier}</b></div>
+      <div><h1>{e.name}</h1><EntityPill type={e.entityType} /> <b>{e.tier}</b></div>
       {!e.node && <><strong>{scoreLabel(e)}</strong>
         <div>基础分 {e.baseScore.toFixed(1)} − 扣分 {totalPenalty(e).toFixed(1)} = {scoreLabel(e)}<br /><small>算法复算，锐评不改分</small></div>
         <span className="af-stamp">啪啪打脸</span></>}
       <div className="af-actions"><button onClick={() => duel(e.id)}><Sword /> 拉它对线</button><button className="af-solid" onClick={() => share(e.id)}><Camera /> 9:16 出图</button></div>
+      <RelatedEntities entity={e} byId={byId} dossier={dossier} />
     </header>
+    {e.selfTest && <SelfTestCard card={e.selfTest} />}
     <div className="af-split">
       {e.node ? <section className="af-panel af-paper">
         <h2>全量图鉴 · {e.node.date}</h2>

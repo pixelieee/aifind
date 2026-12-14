@@ -4,9 +4,14 @@ export const views = { aifind: "发现广场", timeline: "时间线", dossier: "
 
 const legacyIds = new Map([
   ["anthropic", "claude-code-harness"],
-  ["chatgpt-6-astra", "openai-codex-astra"],
+  ["chatgpt-6-astra", "gpt-6-3-astra"],
+  ["openai-codex-astra", "gpt-6-3-astra"],
+  ["google-gemini-antigravity", "gemini-4"],
+  ["deepseek-v4-harness", "deepseek-v4"],
+  ["bytedance-trae-seed", "trae-ide"],
+  ["cognition-devin-windsurf", "cognition-devin"],
   ["qwen-3-8-max", "qwen-open-ecosystem"],
-  ["bytedance-seed", "bytedance-trae-seed"],
+  ["bytedance-seed", "doubao-seed"],
 ]);
 const resolveId = id => legacyIds.get(id) ?? id;
 

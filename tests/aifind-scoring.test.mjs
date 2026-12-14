@@ -21,22 +21,27 @@ test("deduct once then round to tenths and clamp", () => {
 
 test("every flagship score is reproducible regardless of commentary", () => {
   assert.deepEqual(flagships.map(e => [e.id, e.baseScore, e.penalties, e.score]), [
-    ["google-gemini-antigravity", 89, [4.5, 4.3], 80.2],
+    ["gemini-4", 89, [4.3], 84.7],
     ["xiaomi-mimo", 90, [3.6, 2.2], 84.2],
-    ["openai-codex-astra", 92.5, [2.4, 1.5], 88.6],
+    ["gpt-6-3-astra", 92.5, [1.5], 91],
     ["minimax-m4", 91, [6.4], 84.6],
     ["kimi-3-1-pro", 87.5, [8.4], 79.1],
     ["happywan", 84, [2.8], 81.2],
-    ["cursor-ultra", 92, [5.2, 4.8, 3.6], 78.4],
-    ["claude-code-harness", 95, [6.5, 4, 3], 81.5],
-    ["deepseek-v4-harness", 91.5, [2.2, 2], 87.3],
+    ["deepseek-v4", 91.5, [2.2], 89.3],
+    ["doubao-seed", 82, [], 82],
     ["qwen-open-ecosystem", 89.5, [2.8, 1.7], 85],
     ["xai-grok-4-series", 86, [5.4, 3.8], 76.8],
     ["meta-llama-4-maverick", 79, [11.5, 6], 61.5],
-    ["cognition-devin-windsurf", 81, [9.5, 6, 3.5], 62],
-    ["opencode-byok-wave", 91, [4.8, 2], 84.2],
     ["zhipu-glm-5", 88.5, [2.2, 1.5], 84.8],
-    ["bytedance-trae-seed", 82, [8.5, 4], 69.5],
+    ["codex-cli", 92.5, [2.4], 90.1],
+    ["google-antigravity", 89, [4.5], 84.5],
+    ["deepseek-harness", 91.5, [2], 89.5],
+    ["cognition-devin", 81, [9.5], 71.5],
+    ["claude-code-harness", 95, [6.5, 4, 3], 81.5],
+    ["opencode-byok-wave", 91, [4.8, 2], 84.2],
+    ["cursor-ultra", 92, [5.2, 4.8, 3.6], 78.4],
+    ["trae-ide", 82, [8.5, 4], 69.5],
+    ["windsurf-ide", 81, [6, 3.5], 71.5],
     ["mcp-protocol-ecosystem", 91, [7.4, 4], 79.6],
     ["perplexity-stealth-crawl", 82, [10.2, 7], 64.8],
     ["browser-use-agent", 85, [6.3, 3.5], 75.2],
@@ -48,9 +53,9 @@ test("every flagship score is reproducible regardless of commentary", () => {
   }
 });
 
-test("311 unique identities retain every node, verdict, rebuttal and research link", () => {
-  assert.equal(entities.length, 311);
-  assert.equal(byId.size, 311);
+test("316 unique identities retain every node, verdict, rebuttal and research link", () => {
+  assert.equal(entities.length, 316);
+  assert.equal(byId.size, 316);
   assert.equal(entities.filter(e => e.verdict).length, 81);
   for (const node of nodes) {
     const e = byId.get(node.id);
@@ -88,8 +93,8 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
     if (b.node) assert.equal(pair.delta, null);
   }
   assert.deepEqual(presets, [
-    ["claude-code-harness", "openai-codex-astra"],
-    ["deepseek-v4-harness", "qwen-open-ecosystem"],
+    ["claude-code-harness", "codex-cli"],
+    ["deepseek-v4", "qwen-open-ecosystem"],
     ["cursor-ultra", "opencode-byok-wave"],
     ["kimi-3-1-pro", "minimax-m4"],
   ]);
@@ -97,8 +102,8 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
     assert.deepEqual(terms.map(term => searchEntities(entities, term)[0].id), presets[i]);
   }
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => byId.get(id))));
-  assert.deepEqual(pairs.map(p => p.delta), [7.1, 2.3, 5.8, 5.5]);
-  assert.deepEqual(pairs.map(p => p.winner.id), ["openai-codex-astra", "deepseek-v4-harness", "opencode-byok-wave", "minimax-m4"]);
+  assert.deepEqual(pairs.map(p => p.delta), [8.6, 4.3, 5.8, 5.5]);
+  assert.deepEqual(pairs.map(p => p.winner.id), ["codex-cli", "deepseek-v4", "opencode-byok-wave", "minimax-m4"]);
   for (const { a, b, rows, data } of pairs) {
     assert.deepEqual(rows.map(row => row.slice(1, 3)), [
       [a.score, b.score], [a.baseScore, b.baseScore], [totalPenalty(a), totalPenalty(b)], [a.sources.length, b.sources.length],
@@ -109,8 +114,11 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
 
 test("legacy dossier and duel links resolve both sides before validation", () => {
   for (const [old, current] of [
-    ["anthropic", "claude-code-harness"], ["chatgpt-6-astra", "openai-codex-astra"],
-    ["qwen-3-8-max", "qwen-open-ecosystem"], ["bytedance-seed", "bytedance-trae-seed"],
+    ["anthropic", "claude-code-harness"], ["chatgpt-6-astra", "gpt-6-3-astra"],
+    ["openai-codex-astra", "gpt-6-3-astra"], ["google-gemini-antigravity", "gemini-4"],
+    ["deepseek-v4-harness", "deepseek-v4"], ["bytedance-trae-seed", "trae-ide"],
+    ["cognition-devin-windsurf", "cognition-devin"],
+    ["qwen-3-8-max", "qwen-open-ecosystem"], ["bytedance-seed", "doubao-seed"],
   ]) {
     const state = decodeRoute(`?view=dossier&entity=${old}&mode=roast&pk=node-001,${old}`, byId);
     assert.equal(state.entity, current);
@@ -118,7 +126,7 @@ test("legacy dossier and duel links resolve both sides before validation", () =>
     assert.deepEqual(decodeRoute(encodeRoute(state), byId), state);
     assert.deepEqual(decodeRoute(`?pk=${old},${current}`, byId).pk, presets[0]);
   }
-  assert.deepEqual(decodeRoute("?view=pk&pk=bytedance-seed,qwen-3-8-max", byId).pk, ["bytedance-trae-seed", "qwen-open-ecosystem"]);
+  assert.deepEqual(decodeRoute("?view=pk&pk=bytedance-seed,qwen-3-8-max", byId).pk, ["doubao-seed", "qwen-open-ecosystem"]);
 });
 
 test("URLs round trip arbitrary ID pairs without losing other query parameters", () => {
