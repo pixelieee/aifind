@@ -25,13 +25,13 @@ test("the v1.1 entry point is a barrel and loads without newer platform helpers"
     const { flagships } = await import(${JSON.stringify(entry.href)});
     console.log(flagships.length);
   `], { encoding: "utf8" });
-  assert.equal(output.trim(), "44");
+  assert.equal(output.trim(), "45");
 });
 
-test("44 separated products have explicit tracks and reciprocal, distinct jumps", () => {
+test("45 separated products have explicit tracks and reciprocal, distinct jumps", () => {
   assert.deepEqual(ENTITY_TYPES, { model: "底座模型", harness: "Harness & CLI", ide: "AI IDE", infra: "协议与生态" });
-  assert.equal(catalog.size, 44);
-  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [16, 14, 7, 7]);
+  assert.equal(catalog.size, 45);
+  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [17, 14, 7, 7]);
   for (const e of flagships) {
     assert.ok(tracks.includes(e.entityType), e.id);
     assert.doesNotMatch(e.name, /Codex.*Astra|Gemini.*Antigravity|V4.*Harness|Trae.*Seed|Devin.*Windsurf|Cursor.*Composer|Claude.*Code.*Opus/i, e.id);
@@ -50,6 +50,10 @@ test("44 separated products have explicit tracks and reciprocal, distinct jumps"
   assert.equal(catalog.get("antigravity").entityType, "harness");
   assert.ok(catalog.get("gemini-4").relatedEntities.includes("antigravity"));
   assert.ok(catalog.get("antigravity").relatedEntities.includes("gemini-4"));
+  assert.equal(catalog.get("deepseek-v4-1-flash-1214").entityType, "model");
+  assert.ok(catalog.get("deepseek-v4-1-flash-1214").relatedEntities.includes("deepseek-v4"));
+  assert.ok(catalog.get("deepseek-v4-1-flash-1214").relatedEntities.includes("deepseek-harness"));
+  assert.ok(catalog.get("deepseek-v4").relatedEntities.includes("deepseek-v4-1-flash-1214"));
 });
 
 test("nine canonical source filters accept legacy queries and source records", () => {
@@ -119,7 +123,7 @@ test("invalidating a measurement strips its source and linked event during hydra
   }
 });
 
-test("the board unifies 44 curated flagships with historical verdicts and partitions every row once", () => {
+test("the board unifies 45 curated flagships with historical verdicts and partitions every row once", () => {
   const all = buildTierRankingEntries(entities, "all");
   assert.equal(new Set(all.map(entry => entry.id)).size, all.length);
   assert.ok(all.length >= 100);

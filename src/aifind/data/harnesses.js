@@ -31,6 +31,7 @@ export const harnesses = [
     "relatedEntities": [
       "gpt-6-3-astra",
       "gpt-6-2",
+      "deepseek-v4-1-flash-1214",
       "mcp",
       "pure-agent",
       "swe-agent",
@@ -243,6 +244,7 @@ export const harnesses = [
     ],
     "relatedEntities": [
       "claude-fable-opus",
+      "deepseek-v4-1-flash-1214",
       "opencode",
       "mcp",
       "pi-agent",
@@ -362,6 +364,7 @@ export const harnesses = [
     ],
     "relatedEntities": [
       "deepseek-v4",
+      "deepseek-v4-1-flash-1214",
       "mcp",
       "pi-agent",
       "opencode"
@@ -456,6 +459,7 @@ export const harnesses = [
     "relatedEntities": [
       "claude-code",
       "openrouter",
+      "deepseek-v4-1-flash-1214",
       "glm-5",
       "kimi-k3",
       "qwen-3",

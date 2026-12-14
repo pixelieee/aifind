@@ -2,6 +2,138 @@ export const bills = [["MiniMax M4", 22], ["GPT-6.2 Astra", 93], ["Claude Fable 
 
 export const models = [
   {
+    "id": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "short": "DS V4.1 Flash 1214",
+    "vendor": "DeepSeek",
+    "aliases": "深度求索 DeepSeek V4.1 Flash 1214 deepseek-flash 昇腾 950DT Computer Use 并行工具调用",
+    "entityType": "model",
+    "tier": "开源代理跃升 · 昇腾联训",
+    "rankTier": "hammer",
+    "baseScore": 92.5,
+    "penalties": [
+      2.3,
+      1.7
+    ],
+    "baseReason": "2026-12-14 以 MIT 协议开源权重并同步全端上线，官方 API 与 OpenRouter 非高峰维持 $0.15/$0.60（1M 上下文 / 384K 输出 / 缓存命中 $0.003）；官方基准较 1017 大幅跃升（Terminal-Bench 4.1 达 61.1、SWE-sweep 13.1 超越 GPT-6.2 Sol 与 Claude Opus 5.5、OSWorld V2.1 离线 82 题子集 83.3），并原生支持多工具并行调用与长程电脑操控",
+    "penaltyReasons": [
+      "目前五项核心基准提分均来自发布首日官方自报（编码项经 Claude Code 框架测得，OSWorld V2.1 为 82 题官方离线子集），独立第三方榜复现与本地量化实测尚待补齐",
+      "官方 API 仍执行工作日峰谷双价（高峰翻倍至 $0.30/$1.20），且 HuggingFace 完整 FP8/FP4 权重总存储参数约 763.2B（含 Engram 记忆表与视觉模块），自建推理门槛依然较高"
+    ],
+    "summary": "MIT 开源 1M 上下文多模态新权重，非高峰仍卖 $0.15/$0.60；官方基准 SWE-sweep 达 13.1，首次公开披露英伟达与昇腾 950DT 联合训练。",
+    "data": "DeepSeek 于 2026 年 12 月 14 日发布 DeepSeek-V4.1-Flash-1214（Web、App 与 API 同步切换，`deepseek-flash` 调用方式与价格不变，旧别名 `deepseek-v4-flash` 自动路由至本版），并首次在官方更新日志中披露该模型由英伟达 GPU 与华为昇腾 950DT 联合训练。架构为 `deepseek_v41` 原生图文多模态 MoE（1,048,576 Token 上下文、384K 最大输出，FP8 激活与 FP4 专家量化，HuggingFace 仓 `deepseek-ai/DeepSeek-V4.1-Flash-1214` 采用 MIT 协议，Safetensors 总存储参数约 763.2B，含 40 层 384 路由专家、Engram 条件记忆表与 32 层视觉编码器；上线首日即获 1,298 Likes）。官方五项基准较 1017 全面大涨：Terminal-Bench 4.1 由 39.2 升至 61.1（对比 MiniMax M4 56.6、GPT-6.2 Sol 61.5、Claude Opus 5.5 66.4、Kimi K3.1 Pro 68.2），Terminal-Bench Science 0.1 由 11.3 升至 46.5，SWE-sweep 由 4.9 升至 13.1（高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1），OSWorld V2.1（82 题官方离线子集）由 74.9 升至 83.3，清华大学 65 题研究级数学集 THU-ResearchMath 由 42.7 升至 65.7；官方同时说明编码基准均经 Claude Code 框架跑出，并坦承整体仍落后顶级闭源模型。工程特性上重点补齐两项：多工具并行调用在不拉长总输出的前提下大幅压缩工具等待轮次与端到端耗时，以及面向长程任务与后台桌面执行的原生 Computer Use（支持 DeepSeek Harness、Codex、Claude Code、OpenCode 与 DSH CUA、Trycua、Codex CUA 后端）。定价方面，官方 API 与 OpenRouter（`deepseek/deepseek-v4.1-flash-1214`）完全对齐峰谷电价：非高峰输入 $0.15 / 百万 Token、输出 $0.60 / 百万 Token、缓存命中 $0.003 / 百万 Token；工作日高峰（UTC 01:00–04:00 与 06:00–10:00，不含中国法定节假日）翻倍至 $0.30/$1.20 与 $0.006 缓存命中，并发上限 2,500。发布当日 HN 主帖冲上 858 赞 / 429 评。",
+    "quip": "卖一毛五还送并行工具调用和电脑操控，首日官宣英伟达加昇腾 950DT 联训直接把 HN 聊穿。",
+    "roast": "别的厂商发个小数点更新恨不得连办三场发布会，DeepSeek 周一悄悄把 `deepseek-flash` 底座换成 1214，价钱一分没涨，顺手在更新日志第一行轻描淡写甩出一句「由英伟达与昇腾 950DT 联合训练」，HN 评论区当场炸成八百赞热帖。看数据确实狠：SWE-sweep 13.1 直接压过 GPT-6.2 Sol 和 Claude Opus 5.5，OSWorld 干到 83.3，多工具并行把以前干等工具返回的卡顿砍掉一大截，MIT 权重也照样往 HuggingFace 上一扔。当然该泼的冷水一点不能少：五项漂亮数字目前全是发布首日官方自报，而且编码分数是套着 Claude Code 跑出来的，自家实测和独立第三方榜单还没来得及接棒；全量 763B 存储参数也不是普通个人机器能轻松扛动的。先把价格屠夫和国产算力联训两张明牌记在账上，等独立复现和真实工程长跑出炉再看成色。",
+    "tags": [
+      "MIT开源",
+      "$0.15/$0.60",
+      "昇腾950DT联训",
+      "并行工具调用",
+      "电脑操控"
+    ],
+    "relatedEntities": [
+      "deepseek-v4",
+      "deepseek-harness",
+      "claude-code",
+      "codex-cli",
+      "opencode",
+      "openrouter",
+      "huggingface"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "DeepSeek API Docs · 2026-12-14 V4.1-Flash-1214 更新日志",
+        "url": "https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update"
+      },
+      {
+        "sourceType": "official",
+        "label": "DeepSeek API Docs · Models & Pricing（deepseek-flash 峰谷价目表）",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+      },
+      {
+        "sourceType": "official",
+        "label": "DeepSeek API Docs · Computer Use 桌面操控接入指南",
+        "url": "https://api-docs.deepseek.com/guides/computer_use/"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · deepseek-ai/DeepSeek-V4.1-Flash-1214（MIT 权重 / 首日 1,298 Likes）",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · deepseek/deepseek-v4.1-flash-1214（1M ctx · 非高峰 $0.15/$0.60）",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @deepseek_ai 官方发布 V4.1-Flash-1214 原帖 (2026-12-14)",
+        "url": "https://x.com/deepseek_ai/status/2132452693746864478"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · deepseek-ai/deepseek-recipe（官方提示词编码工具仓 · 2.99k Stars）",
+        "url": "https://github.com/deepseek-ai/deepseek-recipe"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · DeepSeek V4.1 Flash 系列独立评测追踪（1214 独立子页待同步）",
+        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · DeepSeek-v4.1-Flash-1214 发布主帖（858 pts / 429 cmts）",
+        "url": "https://news.ycombinator.com/item?id=50889013"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "Reddit r/LocalLLaMA · DeepSeek-V4.1-Flash-1214 开源权重首日讨论",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-14",
+        "发布 V4.1-Flash-1214：并行工具调用与电脑操控",
+        "价格维持非高峰 $0.15/$0.60，Terminal-Bench 4.1 升至 61.1、SWE-sweep 达 13.1、OSWorld V2.1 离线子集 83.3，首发支持长程 GUI 操控。",
+        {
+          "sourceType": "official",
+          "label": "DeepSeek 更新日志",
+          "url": "https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false,
+          "summaryRoast": "加量不加价，一毛五塞进多工具并行和电脑操控，SWE-sweep 直接超过两家闭源旗舰。"
+        }
+      ],
+      [
+        "2026-12-14",
+        "MIT 开源 763B 权重并披露英伟达+昇腾 950DT 联训",
+        "HuggingFace 同步放出 FP8/FP4 全量权重（首日 1,298 Likes），官方日志首次明确列出华为昇腾 950DT 与英伟达混合训练，HN 冲上 858 赞。",
+        {
+          "sourceType": "huggingface",
+          "label": "HF Model Card",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "category": "opensource",
+          "isBoomerang": false,
+          "summaryRoast": "一边甩 MIT 权重一边轻描淡写官宣英伟达加昇腾 950DT 联训，HN 评论区直接聊爆。"
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "一毛五加量不加价，把并行工具调用和电脑操控全塞进 MIT 开源权重里了",
+      "更新日志第一行轻描淡写写着英伟达加昇腾 950DT 联训，含金量比长篇通稿高多了",
+      "五项跑分涨得够猛，但全是首日官方自报，先等独立第三方榜和长程实测验证"
+    ],
+    "openRouterStats": {
+      "pricing": "1M ctx · 非高峰 $0.15/$0.60（高峰 $0.30/$1.20）"
+    }
+  },
+  {
     "id": "gpt-6-3-astra",
     "name": "GPT-6.3 Astra",
     "short": "GPT-6.3 Astra",
@@ -373,7 +505,7 @@ export const models = [
   },
   {
     "id": "deepseek-v4",
-    "name": "DeepSeek（R1 / V4 / V4.1 Flash）",
+    "name": "DeepSeek（R1 / V4 / V4.1 系列）",
     "short": "DeepSeek V4",
     "vendor": "DeepSeek",
     "aliases": "深度求索 DeepSeek R1 V3 V4 V4.1 Flash",
@@ -401,6 +533,7 @@ export const models = [
       "峰谷电价"
     ],
     "relatedEntities": [
+      "deepseek-v4-1-flash-1214",
       "deepseek-harness",
       "pi-agent",
       "openrouter",

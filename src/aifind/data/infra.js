@@ -153,6 +153,7 @@ export const infra = [
       "gemini-4",
       "claude-fable-opus",
       "deepseek-v4",
+      "deepseek-v4-1-flash-1214",
       "grok-4",
       "qwen-3",
       "glm-5",
@@ -275,6 +276,7 @@ export const infra = [
     ],
     "relatedEntities": [
       "deepseek-v4",
+      "deepseek-v4-1-flash-1214",
       "qwen-3",
       "glm-5",
       "kimi-k3",

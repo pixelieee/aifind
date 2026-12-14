@@ -5,10 +5,10 @@ import { flagships, SOURCE_TYPES, headlines, comments } from "../src/aifind/aifi
 const retained = ["minimax-m4", "kimi-k3", "wan-video"];
 const links = e => [...e.sources, ...e.events.map(event => event[3])];
 
-test("44 dossiers cover all 9 source types with distinct verified evidence", () => {
-  assert.equal(flagships.length, 44);
-  assert.equal(flagships.flatMap(e => e.sources).length, 205);
-  assert.deepEqual(flagships.slice(0, 4).map(e => e.id), ["gpt-6-3-astra", "gemini-4", "mimo-v2-6", "deepseek-v4"]);
+test("45 dossiers cover all 9 source types with distinct verified evidence", () => {
+  assert.equal(flagships.length, 45);
+  assert.equal(flagships.flatMap(e => e.sources).length, 215);
+  assert.deepEqual(flagships.slice(0, 4).map(e => e.id), ["deepseek-v4-1-flash-1214", "gpt-6-3-astra", "gemini-4", "mimo-v2-6"]);
   const allTypes = new Set(flagships.flatMap(e => e.sourceTypes));
   assert.deepEqual([...allTypes].sort(), Object.keys(SOURCE_TYPES).sort());
   for (const e of flagships) {
@@ -64,4 +64,8 @@ test("openrouter, huggingface, x_pulse and benchmark badges retain exact host as
   assert.ok(flagships.find(e => e.id === "mimo-v2-6").sourceTypes.includes("huggingface"));
   assert.ok(flagships.find(e => e.id === "minimax-m4").sources.some(s => s.sourceType === "benchmark" && s.url.includes("miu-life-bench")));
   assert.ok(flagships.find(e => e.id === "deepseek-v4").sources.some(s => s.sourceType === "openrouter"));
+  const ds1214 = flagships.find(e => e.id === "deepseek-v4-1-flash-1214");
+  assert.equal(ds1214.sources.length, 10);
+  assert.deepEqual(ds1214.sourceTypes, ["official", "huggingface", "openrouter", "x_pulse", "github", "benchmark", "hn_reddit"]);
+  assert.equal(ds1214.selfTests.length, 0);
 });

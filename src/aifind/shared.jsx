@@ -43,6 +43,7 @@ const marks = {
   "gpt-6-2": OpenAI,
   "gemini-4": Gemini,
   "claude-fable-opus": Claude,
+  "deepseek-v4-1-flash-1214": DeepSeek,
   "deepseek-v4": DeepSeek,
   "grok-4": Grok,
   "qwen-3": Qwen,

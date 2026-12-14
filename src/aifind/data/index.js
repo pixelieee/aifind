@@ -182,17 +182,17 @@ export function filterTimelineEvents(events, {
 export const presets = DUEL_PRESETS.map(entry => [entry.a, entry.b]);
 
 export const headlines = [
+  { id: "deepseek-v4-1-flash-1214", tag: "最新开源热点", title: "DeepSeek-V4.1-Flash-1214 发布：一毛五开源权重塞进并行工具、电脑操控与昇腾 950DT 联训", dates: ["09-10", "10-17", "12-14"] },
   { id: "minimax-m4", title: "MiniMax M4 26 天三重反转：民办 Seed → ICU 健美王 → 一周暂停开源", dates: ["11-17", "12-04", "12-13"] },
-  { id: "gemini-4", title: "Gemini 4 两个月连发三款模型，Argon 与 Neon 均破千赞", dates: ["09-30", "11-12", "11-18"] },
+  { id: "gemini-4", tag: "热点连发", title: "Gemini 4 两个月连发三款模型，Argon 与 Neon 均破千赞", dates: ["09-30", "11-12", "11-18"] },
   { id: "claude-code", title: "Anthropic Claude Code 封堵第三方壳连环回旋镖", dates: ["01-15", "02-19", "03-19", "04-21"] },
   { id: "llama-4", title: "Meta Llama 4 LMArena 特供版刷榜跌至第 32 名", dates: ["04-05", "04-08", "04-11"] },
-  { id: "perplexity", title: "Perplexity 隐身爬虫被 Cloudflare 实锤挂名", dates: ["08-04", "08-05"] },
   { id: "cursor", title: "Cursor $200 Ultra 31 模型探活 27 个被拦截", dates: ["06-17", "07-04", "12-13"] },
 ];
 
 const featuredSeeds = [
-  ["cursor", 0], ["claude-code", 0], ["gpt-6-3-astra", 0],
-  ["deepseek-v4", 0], ["gemini-4", 0], ["mimo-v2-6", 0], ["qwen-3", 0],
+  ["deepseek-v4-1-flash-1214", 0], ["cursor", 0], ["claude-code", 0], ["gpt-6-3-astra", 0],
+  ["gemini-4", 0], ["mimo-v2-6", 0], ["qwen-3", 0],
   ["grok-4", 0], ["opencode", 0], ["browser-use", 0],
 ];
 export const comments = [

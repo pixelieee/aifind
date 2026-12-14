@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, F
 import { comments, flagships, headlines, matchesSourceType, presets, scoreLabel, searchEntities } from "./aifindData.js";
 import { EntityPill, Logo, OpenRouterStats, RelatedEntities, SourceBadge, SourceChips, TrackTabs } from "./shared.jsx";
 
-const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4", "mimo-v2-6", "claude-code", "minimax-m4"];
+const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4-1-flash-1214", "mimo-v2-6", "claude-code", "minimax-m4"];
 const lists = [
   ["本周最挨骂", Fire, [
     ["llama-4", "Meta Llama 4 Maverick", "跌至第 32 名", "特供版翻车"],
@@ -11,9 +11,9 @@ const lists = [
     ["perplexity", "Perplexity", "隐身爬虫", "被站长点名"],
   ]],
   ["本周真复活", ChartLineUp, [
+    ["deepseek-v4-1-flash-1214", "DeepSeek V4.1 Flash 1214", "SWE-sweep 13.1", "一毛五还送昇腾联训"],
     ["codex-cli", "Codex CLI", "97.85% 缓存", "21 行交卷"],
     ["gemini-4", "Google Gemini 4", "三连 HN 热榜", "元素周期表刷屏"],
-    ["mimo-v2-6", "小米 MiMo-V2.6", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
   ]],
   ["回旋镖大赏", ArrowUUpLeft, [
     ["claude-code", "Claude Code", "封壳连环反转", "封完又松口"],
@@ -21,7 +21,7 @@ const lists = [
     ["cursor", "Cursor", "27 模型周额度墙", "200 刀碰壁"],
   ]],
 ];
-const prompts = ["查 GPT-6.3 Astra、Gemini 4 或小米 MiMo，看一手实锤", "输入 Claude Code vs Codex CLI，同赛道对线", "查 MiniMax M4，22 块跑赢了谁？"];
+const prompts = ["查 DeepSeek-V4.1-Flash-1214、GPT-6.3 Astra 或 Gemini 4，看一手实锤", "输入 DeepSeek-V4.1-Flash-1214 vs MiniMax M4，同赛道对线", "查 Claude Code vs Codex CLI，看缓存命中与真实成本"];
 
 function Search({ entities, dossier, duel }) {
   const [query, setQuery] = useState("");
@@ -50,10 +50,10 @@ function Search({ entities, dossier, duel }) {
       </div>}
     </form>
     <div className="af-hot"><b><Fire weight="fill" /> 热搜</b>
+      <button onClick={() => dossier("deepseek-v4-1-flash-1214")}>DeepSeek 1214</button>
       <button onClick={() => dossier("gemini-4")}>Gemini 4</button>
       <button onClick={() => dossier("mimo-v2-6")}>小米 MiMiMo</button>
       <button onClick={() => duel("codex-cli", "claude-code")}>Codex CLI vs Claude Code</button>
-      <button onClick={() => dossier("minimax-m4")}>M4 暂停开源</button>
     </div>
   </div>;
 }
@@ -103,7 +103,7 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
   return <main className="af af-home">
     <section className="af-lead" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
-      <b><ArrowUUpLeft weight="bold" size={16} /> 本周最大回旋镖</b>
+      <b><ArrowUUpLeft weight="bold" size={16} /> {lead.tag ?? "本周最大回旋镖"}</b>
       <button className="af-title" onClick={() => dossier(lead.id)}>{lead.title.match(/[^：]+：?/g).map(part => <span key={part}>{part}</span>)}</button>
       <div className="af-dates">{lead.dates.map(date => <time key={date}>{date}</time>)}</div>
       <button className="af-jump" onClick={() => dossier(lead.id)}>直看档案 ↗</button>
@@ -120,7 +120,7 @@ export function AifindHomeView({ entities, byId, mode, dossier, duel, share, arc
       </div>
     </section>
     <Ticker />
-    <div className="af-section"><h2>本周热榜</h2><small>12.07 — 12.13</small>{openVerdict ? <button onClick={openVerdict}>从夯到拉 {rankingCount} 条 <ArrowRight /></button> : <span>分差对照 80 分线</span>}</div>
+    <div className="af-section"><h2>本周热榜</h2><small>12.08 — 12.15</small>{openVerdict ? <button onClick={openVerdict}>从夯到拉 {rankingCount} 条 <ArrowRight /></button> : <span>分差对照 80 分线</span>}</div>
     <div className="af-mobile-tabs">{lists.map(([title], i) => <button key={title} aria-pressed={tab === i} onClick={() => setTab(i)}>{title.replace(/本周|大赏/g, "")}</button>)}</div>
     <div className="af-lists">{lists.map(([title, Icon, items], i) =>
       <section className={"af-list af-paper" + (tab === i ? " current" : "")} key={title}>

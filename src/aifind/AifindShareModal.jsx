@@ -111,7 +111,7 @@ function draw(canvas, wide, type, mode, entity, sides) {
     }
   }
   box(pad, h - 149, width, 3, ink);
-  text("AIFind · 2026-12-13", pad, h - 80, 32);
+  text("AIFind · 2026-12-15", pad, h - 80, 32);
   text("确定性硬分 · 锐评不改分", w - pad - 365, h - 80, 31, muted, 365);
 }
 

@@ -1,5 +1,23 @@
 export const TIER_RANKINGS = [
   {
+    "entityId": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek-V4.1-Flash-1214",
+    "short": "DS V4.1 Flash 1214",
+    "track": "model",
+    "tier": "hammer",
+    "tierLabel": "夯",
+    "score": 88.5,
+    "oneLiner": "卖一毛五还送并行工具调用和电脑操控，首日官宣英伟达加昇腾 950DT 联训直接把 HN 聊穿。",
+    "opposition": "五项提分目前全部为发布首日官方自报，独立第三方基准与本地量化实测尚待验证，且 763B 全量权重自建门槛偏高。",
+    "evidence": "MIT 开源 1M 上下文新权重，非高峰 $0.15/$0.60；官方测得 Terminal-Bench 4.1 61.1、SWE-sweep 13.1、OSWorld V2.1 离线子集 83.3，HN 858 赞。",
+    "hasSelfTest": false,
+    "source": {
+      "sourceType": "official",
+      "label": "DeepSeek API Docs · 2026-12-14 V4.1-Flash-1214 更新日志",
+      "url": "https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update"
+    }
+  },
+  {
     "entityId": "gpt-6-3-astra",
     "name": "GPT-6.3 Astra",
     "short": "GPT-6.3 Astra",
@@ -73,7 +91,7 @@ export const TIER_RANKINGS = [
   },
   {
     "entityId": "deepseek-v4",
-    "name": "DeepSeek（R1 / V4 / V4.1 Flash）",
+    "name": "DeepSeek（R1 / V4 / V4.1 系列）",
     "short": "DeepSeek V4",
     "track": "model",
     "tier": "hammer",
@@ -794,6 +812,18 @@ export const TIER_RANKINGS = [
 ];
 
 export const DUEL_PRESETS = [
+  {
+    "a": "deepseek-v4-1-flash-1214",
+    "b": "minimax-m4",
+    "track": "model",
+    "title": "DS V4.1 Flash 1214 vs MiniMax M4：MIT 真开源并行工具 vs 一周暂停开源价格战"
+  },
+  {
+    "a": "deepseek-v4-1-flash-1214",
+    "b": "gpt-6-2",
+    "track": "model",
+    "title": "DS V4.1 Flash 1214 vs GPT-6.2：一毛五开源代理单挑四十刀闭源老将"
+  },
   {
     "a": "gpt-6-3-astra",
     "b": "gemini-4",
