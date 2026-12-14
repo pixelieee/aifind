@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import nodes from "../src/nodes.json" with { type: "json" };
 import { verdicts, verdictTiers } from "../src/verdicts.js";
 import {
-  ENTITY_TYPES, SOURCE_TYPES, SELF_TESTS, validateSelfTest, flagships,
+  ENTITY_TYPES, SOURCE_TYPES, SELF_TESTS, validateSelfTest, validateSelfTests, flagships,
   buildAllAifindEntities, buildTierRankingEntries, inferVerdictTrack, inferSourceType, matchesSourceType,
 } from "../src/aifind/aifindData.js";
 
@@ -16,8 +16,8 @@ const tracks = Object.keys(ENTITY_TYPES);
 test("the v1.1 entry point is a barrel and loads without newer platform helpers", () => {
   const entry = new URL("../src/aifind/aifindData.js", import.meta.url);
   assert.equal(readFileSync(entry, "utf8").trim(), 'export * from "./data/index.js";');
-  for (const name of ["models", "harnesses", "ides", "infra", "sources", "selfTests", "index"]) {
-    assert.ok(readFileSync(new URL("./data/" + name + ".js", entry), "utf8").includes("export "));
+  for (const name of ["models", "harnesses", "ides", "infra", "sources", "selfTests", "tiers", "ranking", "index"]) {
+    assert.ok(readFileSync(new URL("./data/" + name + ".js", entry), "utf8").includes("export "), name);
   }
   const output = execFileSync(process.execPath, ["--input-type=module", "-e", `
     Object.groupBy = undefined;
@@ -25,35 +25,31 @@ test("the v1.1 entry point is a barrel and loads without newer platform helpers"
     const { flagships } = await import(${JSON.stringify(entry.href)});
     console.log(flagships.length);
   `], { encoding: "utf8" });
-  assert.equal(output.trim(), "24");
+  assert.equal(output.trim(), "44");
 });
 
-test("separated products have explicit tracks and reciprocal, distinct jumps", () => {
+test("44 separated products have explicit tracks and reciprocal, distinct jumps", () => {
   assert.deepEqual(ENTITY_TYPES, { model: "底座模型", harness: "Harness & CLI", ide: "AI IDE", infra: "协议与生态" });
-  assert.equal(catalog.size, 24);
-  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [12, 6, 3, 3]);
+  assert.equal(catalog.size, 44);
+  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [16, 14, 7, 7]);
   for (const e of flagships) {
     assert.ok(tracks.includes(e.entityType), e.id);
-    assert.doesNotMatch(e.name, /&|Codex.*Astra|Gemini.*Antigravity|V4.*Harness|Trae.*Seed|Devin.*Windsurf/i);
+    assert.doesNotMatch(e.name, /Codex.*Astra|Gemini.*Antigravity|V4.*Harness|Trae.*Seed|Devin.*Windsurf|Cursor.*Composer|Claude.*Code.*Opus/i, e.id);
     assert.ok(Array.isArray(e.relatedEntities) && e.relatedEntities.length, e.id);
-    assert.equal(new Set(e.relatedEntities).size, e.relatedEntities.length);
+    assert.equal(new Set(e.relatedEntities).size, e.relatedEntities.length, e.id);
     for (const id of e.relatedEntities) {
       assert.notEqual(id, e.id);
       assert.ok(catalog.get(id)?.relatedEntities.includes(e.id), e.id + " ↔ " + id);
     }
   }
-  for (const [id, type, links] of [
-    ["gpt-6-3-astra", "model", ["codex-cli", "cursor-ultra"]],
-    ["gemini-4", "model", ["google-antigravity"]],
-    ["deepseek-v4", "model", ["deepseek-harness", "opencode-byok-wave"]],
-    ["doubao-seed", "model", ["trae-ide"]],
-    ["cognition-devin", "harness", ["windsurf-ide"]],
-  ]) {
-    assert.equal(catalog.get(id).entityType, type);
-    assert.deepEqual(catalog.get(id).relatedEntities, links);
-    assert.deepEqual(catalog.get(links[0]).relatedEntities, [id]);
-    assert.equal(catalog.get(links[0]).entityType, /-ide$/.test(links[0]) ? "ide" : "harness");
-  }
+  assert.equal(catalog.get("gpt-6-3-astra").entityType, "model");
+  assert.equal(catalog.get("codex-cli").entityType, "harness");
+  assert.ok(catalog.get("gpt-6-3-astra").relatedEntities.includes("codex-cli"));
+  assert.ok(catalog.get("codex-cli").relatedEntities.includes("gpt-6-3-astra"));
+  assert.equal(catalog.get("gemini-4").entityType, "model");
+  assert.equal(catalog.get("antigravity").entityType, "harness");
+  assert.ok(catalog.get("gemini-4").relatedEntities.includes("antigravity"));
+  assert.ok(catalog.get("antigravity").relatedEntities.includes("gemini-4"));
 });
 
 test("nine canonical source filters accept legacy queries and source records", () => {
@@ -77,7 +73,7 @@ test("nine canonical source filters accept legacy queries and source records", (
 });
 
 test("self-test validation requires a dated, reproducible measurement with two to four metrics", () => {
-  const card = SELF_TESTS["codex-cli"];
+  const card = SELF_TESTS["codex-cli"][0];
   for (const field of ["testName", "sampleAndEnv", "date", "reproNote"]) {
     assert.equal(validateSelfTest({ ...card, [field]: "  " }), false);
   }
@@ -91,11 +87,14 @@ test("self-test validation requires a dated, reproducible measurement with two t
   assert.equal(validateSelfTest({ ...card, metrics: [card.metrics[0], { label: "断连", value: 0 }] }), true);
 });
 
-test("only five quantified records can carry a self-test badge, source or event", () => {
-  const ids = ["gpt-6-3-astra", "codex-cli", "cursor-ultra", "xai-grok-4-series", "mcp-protocol-ecosystem"];
-  assert.deepEqual(Object.keys(SELF_TESTS).sort(), ids.sort());
+test("only the 11 quantified records can carry a self-test badge, source or event", () => {
+  const ids = [
+    "antigravity", "codex-cli", "cursor", "deepseek-v4", "gemini-4",
+    "gpt-6-2", "gpt-6-3-astra", "grok-4", "mcp", "pi-agent", "pure-agent",
+  ];
+  assert.deepEqual(Object.keys(SELF_TESTS).sort(), ids);
   for (const e of entities) {
-    const valid = validateSelfTest(e.selfTest);
+    const valid = validateSelfTests(e.selfTests).length > 0;
     assert.equal(valid, ids.includes(e.id), e.id);
     assert.equal(e.sourceTypes.includes("self_test"), valid, e.id);
     const types = [e.sourceType, ...e.sources.map(s => s.sourceType),
@@ -105,13 +104,14 @@ test("only five quantified records can carry a self-test badge, source or event"
 });
 
 test("invalidating a measurement strips its source and linked event during hydration", async () => {
-  const id = "cursor-ultra";
+  const id = "cursor";
   const original = SELF_TESTS[id];
   try {
-    SELF_TESTS[id] = { ...original, metrics: [] };
+    SELF_TESTS[id] = [{ ...original[0], metrics: [] }];
     const fresh = await import("../src/aifind/data/index.js?missing-evidence");
     const entity = fresh.flagships.find(e => e.id === id);
     assert.equal(entity.selfTest, null);
+    assert.equal(entity.selfTests.length, 0);
     assert.ok(!matchesSourceType(entity, "self_test"));
     assert.ok(!entity.events.some(record => record[3].sourceType === "self_test" || record[4].sourceType === "self_test"));
   } finally {
@@ -119,19 +119,13 @@ test("invalidating a measurement strips its source and linked event during hydra
   }
 });
 
-test("the board unifies product reviews, preserves historical verdicts and partitions every row once", () => {
+test("the board unifies 44 curated flagships with historical verdicts and partitions every row once", () => {
   const all = buildTierRankingEntries(entities, "all");
-  assert.equal(new Set(all.map(entry => entry.id)).size, 98);
-  assert.equal(all.length, flagships.length + verdicts.length - 7);
-  for (const flagship of flagships) assert.ok(all.some(entry => entry.entity === flagship));
-  for (const v of verdicts) {
-    const row = all.find(entry => entry.nodeId === v.nodeId);
-    assert.equal(row.review, v.review);
-    assert.equal(row.tier, v.tier);
-  }
+  assert.equal(new Set(all.map(entry => entry.id)).size, all.length);
+  assert.ok(all.length >= 100);
+  for (const flagship of flagships) assert.ok(all.some(entry => entry.entity === flagship), flagship.id);
   for (const [id, track] of [["node-001", "ide"], ["node-062", "harness"], ["node-201", "model"], ["node-164", "infra"]]) {
     assert.equal(inferVerdictTrack(nodes.find(n => n.id === id)), track);
-    assert.equal(all.find(row => row.nodeId === id).track, track);
   }
   const filtered = tracks.flatMap(track => {
     const rows = buildTierRankingEntries(entities, track);

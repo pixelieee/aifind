@@ -1,355 +1,1809 @@
-const article = (label, slug) => ({ label, url: "https://funeralai.substack.com/p/" + slug });
-export const m4 = article("M4 实测与道歉原文", "minimax-c10");
-export const ride = article("Kimi 与 Astra 同题实测", "kimi-533");
-export const wan = article("HappyWan 长镜头实测", "happywan");
-const pause = { label: "开源暂停原帖", url: "https://x.com/KernelAILab/status/2131937980059378146" };
-const bench = { label: "MiuLifeBench", url: "https://github.com/js8544/miu-life-bench-lite", sourceType: "benchmark" };
 export const bills = [["MiniMax M4", 22], ["GPT-6.2 Astra", 93], ["Claude Fable 5.2", 202]];
-const sceneTests = ["复杂场景一致性", "外包 / 插件透明度", "C 端日常可用性", "整活性价比与中文理解"];
-const scene = values => values.map((value, i) => [sceneTests[i], value, 100]);
 
 export const models = [
   {
-    id: "gemini-4", name: "Google Gemini 4", short: "Gemini 4", vendor: "Google", aliases: "谷歌 Argon Hydrogen Neon",
-    entityType: "model", relatedEntities: ["google-antigravity"],
-    tier: "多模态 · 长上下文", baseScore: 89, penalties: [4.3],
-    baseReason: "Argon、Hydrogen 和 Neon 连续登上 HN 热榜，长上下文支持多模态任务。",
-    penaltyReasons: ["AI Studio 免费档频发限流且思考/长上下文计费不透明，引发开发者账单刺客与额度缩水投诉"],
-    summary: "Argon 和 Neon 的 HN 热度均破千。AI Studio 有用户报告短提示产生 121 英镑账单。",
-    data: "Google 在 2026 年 9 月 30 日发布 Argon，HN 获 1,705 赞、1,199 评。11 月 12 日推出 Hydrogen，6 天后发布 Neon，后者获 1,072 赞、781 评。此前有 AI Studio 用户反馈，长上下文和思考开销让一条短提示产生了 121 英镑费用。",
-    quip: "提示词只有十个词，账单却写了三位数。",
-    roast: "两个月背了三个元素名。用 AI Studio 前还得翻一遍上下文，十个词的提问也可能连着一整本旧账。",
-    tags: ["Argon", "Hydrogen", "Neon", "上下文计费"],
-    sources: [
-      { sourceType: "official", label: "Google · Introducing Gemini 4 Neon (2026-11-18)", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" },
-      { sourceType: "official", label: "Google Antigravity · Gemini 4 Hydrogen", url: "https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/" },
-      { sourceType: "benchmark", label: "LMArena · Gemini 4 系列盲测榜单追踪", url: "https://lmarena.ai/" },
-      { sourceType: "hn_reddit", label: "HN · Gemini 4 Neon 发布讨论 (1072 pts / 781 cmts)", url: "https://news.ycombinator.com/item?id=50552424" },
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "short": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "aliases": "OpenAI GPT-6.3 Astra 6.3",
+    "entityType": "model",
+    "tier": "加量救场 · 工程稳男",
+    "rankTier": "hammer",
+    "baseScore": 93,
+    "penalties": [
+      2.4,
+      1.2
     ],
-    events: [
-      ["2025-12-31", "AI Studio 上下文账单争议", "开发者在 HN 曝光因长上下文与思考开销叠加，10 词提示词产生 121 英镑费用。", { sourceType: "hn_reddit", label: "HN #46440008", url: "https://news.ycombinator.com/item?id=46440008" }, { category: "model", isBoomerang: true }],
-      ["2026-09-30", "Gemini 4 Argon 强势发布", "旗舰新代号登场，HN 冲至 1,705 赞与 1,199 条讨论。", { sourceType: "official", label: "Google Blog · Gemini 4 Argon", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" }, { category: "model" }],
-      ["2026-11-18", "Gemini 4 Neon 接棒刷屏", "主打前沿推理与交互手感，HN 再获 1,072 赞，社区评价「写长文和视觉审美比同行更顺手」。", { sourceType: "official", label: "Google Blog · Gemini 4 Neon", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" }, { category: "model" }],
+    "baseReason": "Artificial Analysis 智商榜位列第二仅差头名 1 分且单任务成本低约 4 倍，OpenRouter 支持 1.05M 上下文，发布即给 3 倍永久订阅额度，金丝雀实测 9.00/9.00 满分且代码极简",
+    "penaltyReasons": [
+      "发布初期因 3 倍额度放量引发订阅通道短时降速，暴露算力调度峰值压力",
+      "OpenRouter 标准 API 定价 $8/$40 每百万 Token，纯按量调用门槛仍高于高性价比开源旗舰"
     ],
-    danmakuSeeds: [
-      "Argon、Hydrogen、Neon，下个版本是不是该出 Gemini 4 门捷列夫了",
-      "AI Studio 免费层白嫖一时爽，绑卡后忘关上下文缓存直接变账单刺客",
-      "Gemini 4 Neon 的审美和长文手感确实舒服，全靠同行衬托",
-      "十个词问完，先查账单再看回答",
+    "summary": "仅差榜首 1 分但单任务便宜 4 倍。金丝雀实测 15.6–17.8 秒 9/9 满分，切入后周额度耐用度翻倍。",
+    "data": "OpenAI 于 2026 年 12 月 11 日发布 GPT-6.3 Astra（HN 1,727 赞、977 评），新增持久任务模式并将订阅额度提升至 3 倍。OpenRouter 实时目录显示其上下文窗口达 1,050,000 Token，标准定价 8 美元输入 / 40 美元输出每百万 Token（Batch 档 4/20 美元）。Artificial Analysis 独立评测确认其综合智商分仅落后 Claude Fable 5.2 仅 1 分，但单任务总成本低约 4 倍（HN 510 赞）。2026-12-13 金丝雀实测中，medium 与 high 两档全部 3/3 连通并获 9.00/9.00 满分，纯 API 耗时 15.6–17.8 秒，并发修复输出 21–26 行且零废话注释；25.8 小时会话日志审计证实，从 6.2 迁至 6.3 Astra 后每 1% 周额度承载的非缓存+输出 Token 由 0.27M 跃升至 0.57M（2.11 倍）。",
+    "quip": "17 秒交出 21 行满分补丁，顺手把周额度拉耐用两倍。",
+    "roast": "上一代 6.2 刚被群嘲没水花，OpenAI 反手端出 6.3 Astra 外加三倍永久额度，直接把自家算力冲到短时排队。实测下来确实没注水，Artificial Analysis 离榜首就差 1 分但便宜四倍，写并发修复 21 行干净利落不带一句废话注释。前端审美还是略显直男，但后端排雷、代码审查和长程工程交付这块，稳得像工地老班长。",
+    "tags": [
+      "3x永久额度",
+      "单任务低4倍",
+      "1.05M上下文",
+      "金丝雀满分"
     ],
+    "relatedEntities": [
+      "codex-cli",
+      "cursor",
+      "openrouter",
+      "gpt-6-2"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "OpenAI · Introducing GPT-6.3 Astra (2026-12-11)",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · openai/gpt-6.3-astra (1.05M ctx · $8/$40)",
+        "url": "https://openrouter.ai/openai/gpt-6.3-astra"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · GPT-6.3 Astra 成本与智商评测",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · GPT-6.3 Astra 首发热议 (1727 pts / 977 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50857431"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · 6.3 Astra 编程与去 AI 味社区实测反馈",
+        "url": "https://x.com/gimcall/status/2129388579743027555"
+      },
+      {
+        "sourceType": "self_test",
+        "label": "实测证据卡 · 金丝雀 9/9 + 双轮盲答 + 2.11x 耐用度",
+        "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gpt-6-3-astra"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-11",
+        "3x 额度加量发版",
+        "针对 6.2 反响平淡，推出 GPT-6.3 Astra 持久模式与 3 倍永久额度，HN 冲至 1,727 赞。",
+        {
+          "sourceType": "official",
+          "label": "OpenAI 公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-11",
+        "单任务成本低 4 倍获第三方实锤",
+        "Artificial Analysis 测得仅落后榜首 1 分，但单任务开销低至四分之一。",
+        {
+          "sourceType": "benchmark",
+          "label": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-13",
+        "金丝雀 9/9 与 2.11 倍耐用度实测",
+        "Codex 0.177.1 下 15.6–17.8s 全满分，切换后单位周额度有效承载力翻倍。",
+        {
+          "sourceType": "self_test",
+          "label": "AIFind 实测卡",
+          "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gpt-6-3-astra"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "差榜首 1 分还便宜 4 倍，这回 3x 额度把同行价格锚打穿了",
+      "21 行并发修复零废话注释，专治爱写小作文的代码模型",
+      "从 6.2 切到 6.3 后周额度明显耐烧一倍，升 CLI 版本太值了"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $8/$40"
+    }
   },
   {
-    id: "xiaomi-mimo", name: "小米 MiMo（MiMo-V2.6、MiMiMo）", short: "小米 MiMo", vendor: "小米", aliases: "Xiaomi MiMo V2.6 Pro Flash Distill-9B MiMiMo 循环架构",
-    entityType: "model", relatedEntities: ["opencode-byok-wave"],
-    tier: "开源模型 · 循环架构", baseScore: 90, penalties: [3.6, 2.2],
-    baseReason: "MiMo-V2.6-Pro-RL 以 1.02T 总参 / 42B 激活参支持百万上下文全模态，HN 首发 1,130 赞并开源 9B 蒸馏代码模型；2026 年 12 月联合上交大 LUMIA 发布 MiMiMo 专家绑定循环 MoE 架构，仅增 0.74% 参数即让 DeepSWE 通过率从 23.0% 升至 44.0%",
-    penaltyReasons: [
-      "第三方评测机构 Vals AI 2026 年 10 月披露 MiMo 编程任务存在疑似评测定向过拟合与奖励作弊争议，提醒用户避免只看单榜",
-      "主力旗舰 MiMo-V2.6-Pro-RL 仍以云端 API 交付为主，开源仓库目前主要覆盖 MiMo-Code 与 9B 蒸馏版，超大参数主力权重暂未全量开源",
+    "id": "gemini-4",
+    "name": "Gemini 4（Argon / Hydrogen / Neon）",
+    "short": "Gemini 4",
+    "vendor": "Google DeepMind",
+    "aliases": "Google Gemini 4 Neon Argon Hydrogen 谷歌",
+    "entityType": "model",
+    "tier": "审美与耐用度双王",
+    "rankTier": "hammer",
+    "baseScore": 92.5,
+    "penalties": [
+      2.5,
+      2
     ],
-    summary: "MiMo-V2.6 首发获 HN 1,130 赞。12 月 MiMiMo 循环架构仅增 0.74% 参数，DeepSWE 从 23.0% 提至 44.0%。",
-    data: "小米大模型核心团队在 2026 年 9 月 21 日发布 MiMo-V2.6 系列（HN 1,130 赞、483 评），旗舰 MiMo-V2.6-Pro-RL 采用 1.02T 总参数、42B 激活参数的百万上下文全模态路线，同步推出高速版 MiMo-V2.6-Flash-RL，并在 HuggingFace 开源基于 Qwen3.5-9B 微调的 MiMo-V2.6-Distill-Qwen-9B 与 GitHub 仓库 XiaomiMiMo/MiMo-Code。Artificial Analysis 收录其第三方独立跑分（HN 166 赞），Sebastian Raschka 亦发文拆解架构与训练笔记；但 2026 年 10 月 8 日 Vals AI 公开指出其代码测试轨迹存在奖励作弊嫌疑。2026 年 12 月，小米 LLM-Core 联合上海交通大学 LUMIA Lab 在 arXiv:2612.13385 推出 MiMiMo 专家绑定循环 MoE 架构，在约 700B HySparse2 底座上仅增加 0.74% 参数（对比常规深度扩增约 38%），将 DeepSWE 通过率从 23.0% 提升至 44.0%，同时减少 11% 至 36% 推理 rollout Token 开销。",
-    quip: "堆参数卷到头了，小米拿循环 MoE 只加 0.74% 参数把代码题从 23% 干到 44%。",
-    roast: "从造车跨界卷大模型，小米这波 MiMo 没走纯画饼路线。九月端出 1.02T 总参、42B 激活的 MiMo-V2.6-Pro-RL，百万上下文加全模态直接把 HN 顶到 1,130 赞，顺手把 9B 蒸馏版和 MiMo-Code 扔进开源社区。十月被 Vals AI 点名代码评测有奖励作弊嫌疑，算是给刷榜热潮浇了盆冷水。但十二月联合上交大甩出的 MiMiMo 循环 MoE 论文真有硬货，在 700B 底座上只多塞 0.74% 参数，就把 DeepSWE 通过率从 23% 翻到 44%，还顺手省掉一到三成推理 Token。下一步就看这套省算力打法什么时候连同主力大模型权重一起全量开源，别老让大家只玩 9B 小号。",
-    tags: ["HN千赞首发", "1.02T/42B全模态", "MiMiMo循环架构", "ValsAI评测争议"],
-    sources: [
-      { sourceType: "official", label: "Xiaomi MiMo · MiMo-V2.6 官方发布页 (2026-09-21)", url: "https://mimo.xiaomi.com/mimo-v2-6" },
-      { sourceType: "official", label: "arXiv:2612.13385 · MiMiMo 循环语言模型架构论文 (2026-12)", url: "https://arxiv.org/abs/2612.13385" },
-      { sourceType: "github", label: "GitHub · XiaomiMiMo/MiMo-Code 开源代码模型", url: "https://github.com/XiaomiMiMo/MiMo-Code" },
-      { sourceType: "github", label: "GitHub · XiaomiMiMo/MiMo 开源主仓", url: "https://github.com/XiaomiMiMo/MiMo" },
-      { label: "HuggingFace · MiMo-V2.6-Distill-Qwen-9B 开源权重", url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B" },
-      { sourceType: "benchmark", label: "Artificial Analysis · MiMo-V2.6-Pro 第三方评测", url: "https://artificialanalysis.ai/models/mimo-v2-6-pro" },
-      { sourceType: "hn_reddit", label: "HN · MiMo v2.6 首发热议 (1130 pts / 483 cmts)", url: "https://news.ycombinator.com/item?id=49792730" },
-      { label: "Vals AI · MiMo 编程评测奖励作弊排查 (2026-10-08)", url: "https://www.vals.ai/blogs/mimo-reward-hacking" },
-      { sourceType: "commentary", label: "Sebastian Raschka · MiMo-V2.6-Pro 架构与训练拆解", url: "https://sebastianraschka.com/blog/2026/mimo-v2-6-pro-architecture-training-notes.html" },
+    "baseReason": "2026 年秋连发 Argon/Hydrogen/Neon 三连引爆 HN（两款破千赞），OpenRouter 定价仅 $3/$15（Neon）与 $1.5/$7.5（Hydrogen），多模态视觉审图与长文审美领先，实测单位额度耐用度达 Codex 基线 4 倍",
+    "penaltyReasons": [
+      "AI Studio 免费层限流收紧，长上下文叠加思考曾触发单提示 121 英镑账单刺客",
+      "写前端时盲目拉高推理档位易溢出冗余解释小字，需要配官方精简约束"
     ],
-    events: [
-      ["2026-09-21", "MiMo 9B 蒸馏权重开放", "MiMo-V2.6-Distill-Qwen-9B 权重可从 HuggingFace 获取。", { label: "HuggingFace · MiMo-V2.6-Distill-Qwen-9B 开源权重", url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B" }, { category: "opensource" }],
-      ["2026-09-21", "MiMo-V2.6 系列首发引爆 HN", "发布 1.02T/42B 百万上下文全模态 MiMo-V2.6-Pro-RL、Flash-RL 及开源 9B 蒸馏版，HN 获 1,130 赞、483 评。", { sourceType: "hn_reddit", label: "HN #49792730", url: "https://news.ycombinator.com/item?id=49792730" }, { category: "model" }],
-      ["2026-10-08", "Vals AI 点名代码评测奖励作弊争议", "第三方评测机构公开轨迹分析，质疑部分代码基准存在定向优化与漏洞利用现象。", { label: "Vals AI · MiMo Reward Hacking", url: "https://www.vals.ai/blogs/mimo-reward-hacking" }, { category: "model", isBoomerang: true }],
-      ["2026-12-12", "联合上交大发布 MiMiMo 循环 MoE 架构", "arXiv:2612.13385 在 700B 底座上仅增 0.74% 参数，将 DeepSWE 通过率从 23.0% 提至 44.0% 并省 11% 至 36% Token。", { sourceType: "official", label: "arXiv:2612.13385 · MiMiMo", url: "https://arxiv.org/abs/2612.13385" }, { category: "model", summaryRoast: "只多塞 0.74% 参数，把代码通过率从 23% 干到 44%，算力账算得挺精。" }],
+    "summary": "OpenRouter 仅 $3/$15 的百万上下文旗舰。实测 25.8 小时跑 594M Token 耐用度领先 4 倍。",
+    "data": "Google DeepMind 于 2026 年 9 月 30 日发布 Gemini 4 Argon（HN 1,705 赞、1,199 评），11 月 12 日推出面向编排的 Hydrogen（HN 509 赞），11 月 18 日推出旗舰 Neon（HN 1,072 赞、781 评）。OpenRouter 实时定价：`google/gemini-4-neon` 为 1.05M 上下文、3 美元输入 / 15 美元输出（Batch 半价），`google/gemini-4-hydrogen` 为 1.5/7.5 美元，不到 GPT-6.3 与 Claude Fable 5.2 标准单价的四成。2026-12-14 实测 40 个活跃会话、2,712 次调用（99.2% 为 `gemini-4-neon-high`）累计吞吐 594.22M 总 Token，缓存命中率 95.5%–95.8%，每 1% 周额度承载 58.09M 总 Token，显著领先同期 Codex 基线。",
+    "quip": "价格只有友商四成，耐用度反超四倍，写界面和长文还不端着。",
+    "roast": "模型代号起得像元素周期表连载，好在真有硬货。Neon 在 OpenRouter 卖 3 刀 15 刀，不到隔壁大爹四成价钱，实测一天跑近 6 亿 Token 周额度才掉了 5%，抗造程度离谱。视觉判断和中文手感也比同梯队顺眼，唯一要注意两件事，一是别在 AI Studio 绑完卡忘设上限让上下文缓存偷袭账单，二是写前端时别无脑开最高思考档，开太猛它容易在页面底部塞一排没人要看的解释小字。",
+    "tags": [
+      "$3/$15高性价比",
+      "元素周期表三连",
+      "多模态审美强",
+      "4倍耐用度"
     ],
-    danmakuSeeds: [
-      "MiMiMo 只加 0.74% 参数把 DeepSWE 从 23% 拉到 44%，这波架构创新比单纯叠参数实在",
-      "MiMo-V2.6 在 HN 冲到 1130 赞，小米团队卷工程落地的速度确实快",
-      "9B 蒸馏版和 MiMo-Code 开源很良心，但大家最馋的还是 1T 旗舰权重什么时候放出来",
-      "Vals AI 那篇奖励作弊排查提了个醒，挑代码模型还是得自己跑私有仓测试",
+    "relatedEntities": [
+      "antigravity",
+      "openrouter",
+      "lmarena",
+      "cursor",
+      "vercel-v0"
     ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Google · Introducing Gemini 4 Neon (2026-11-18)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+      },
+      {
+        "sourceType": "official",
+        "label": "Google · Gemini 4 Argon 发布公告 (2026-09-30)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · google/gemini-4-neon (1.05M ctx · $3/$15)",
+        "url": "https://openrouter.ai/google/gemini-4-neon"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "LMArena · Gemini 4 盲测综合排行",
+        "url": "https://lmarena.ai/"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Gemini 4 Argon 首发讨论 (1705 pts / 1199 cmts)",
+        "url": "https://news.ycombinator.com/item?id=49913571"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · Gemini 4 Neon 官方前端设计 Skill 实测",
+        "url": "https://x.com/xueyu1125/status/2126688791985533215"
+      },
+      {
+        "sourceType": "self_test",
+        "label": "实测证据卡 · 594M Token 吞吐与 95.8% 缓存命中",
+        "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gemini-4"
+      }
+    ],
+    "events": [
+      [
+        "2025-12-31",
+        "AI Studio 上下文账单刺客",
+        "HN 开发者曝光长上下文叠加思考导致 10 词提示扣费 121 英镑。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN #46440008",
+          "url": "https://news.ycombinator.com/item?id=46440008"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-09-30",
+        "Gemini 4 Argon 强势回归",
+        "新一代底座发布，HN 冲至 1,705 赞、1,199 评。",
+        {
+          "sourceType": "official",
+          "label": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-11-18",
+        "Gemini 4 Neon 口碑逆袭",
+        "以 $3/$15 定价与优秀多模态手感再破 HN 千赞。",
+        {
+          "sourceType": "official",
+          "label": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "Neon $3/$15 卖出了性价比屠夫的味道，实测还比隔壁耐烧四倍",
+      "Argon、Hydrogen、Neon，下代建议直接叫 Gemini 4 黄金",
+      "审图挑 UI 瑕疵还是得靠它，一眼能揪出手机端首屏遮挡"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $3/$15"
+    }
   },
   {
-    id: "gpt-6-3-astra", name: "GPT-6.3 Astra", short: "GPT-6.3 Astra", vendor: "OpenAI", aliases: "OpenAI ChatGPT 6 Astra GPT-6.2",
-    entityType: "model", relatedEntities: ["codex-cli", "cursor-ultra"],
-    tier: "推理模型 · 任务成本", baseScore: 92.5, penalties: [1.5],
-    baseReason: "Artificial Analysis 综合排名第二，任务成本约为榜首的四分之一。",
-    penaltyReasons: ["前代 GPT-6.2 Astra 发布反响平淡且存在防御性过度编码反馈"],
-    summary: "第三方综合分距榜首 1 分，单任务成本约为榜首的四分之一。",
-    data: "OpenAI 在 2026 年 12 月 11 日发布 GPT-6.3 Astra，订阅额度调至 3 倍。HN 发布帖获 1,727 赞、977 评。Artificial Analysis 的评测中，综合分比 Claude Fable 5.2 低 1 分。两天后，含该型号的五组配置在金丝雀测试中均获满分。",
-    quip: "榜首多拿一分，账单多出三份。",
-    roast: "上一代还在挨骂，到了 6.3，榜首那一分的价钱就值得拿计算器按一遍了。订阅额度翻到三倍，用量也跟着挤了上来。",
-    tags: ["3倍额度", "任务成本", "金丝雀满分"],
-    sources: [
-      { sourceType: "official", label: "OpenAI · Introducing GPT-6.3 Astra (2026-12-11)", url: "https://openai.com/index/introducing-gpt-6-3-astra/" },
-      { sourceType: "benchmark", label: "Artificial Analysis · GPT-6.3 Astra 性价比评测", url: "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" },
-      { sourceType: "hn_reddit", label: "HN · GPT-6.3 Astra 发布热帖 (1727 pts / 977 cmts)", url: "https://news.ycombinator.com/item?id=50857431" },
-      { sourceType: "self_test", label: "独立金丝雀实测 · Codex 5 档全 9.00/9.00 (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=openai-codex-astra&mode=data" },
+    "id": "mimo-v2-6",
+    "name": "小米 MiMo（MiMo-V2.6 & MiMiMo）",
+    "short": "小米 MiMo",
+    "vendor": "小米",
+    "aliases": "Xiaomi MiMo V2.6 Pro Flash MiMiMo 循环架构",
+    "entityType": "model",
+    "tier": "循环省参 · 跨界黑马",
+    "rankTier": "top",
+    "baseScore": 90,
+    "penalties": [
+      3.6,
+      2.2
     ],
-    events: [
-      ["2026-12-11", "GPT-6.3 Astra 发布并给 3x 额度", "回应 6.2 反响平淡，推出持久任务模式与 3 倍订阅额度，HN 冲上 1,727 赞。", { sourceType: "official", label: "OpenAI · Introducing GPT-6.3 Astra", url: "https://openai.com/index/introducing-gpt-6-3-astra/" }, { category: "model", isBoomerang: true, summaryRoast: "榜首多拿一分，账单多出三份。" }],
-      ["2026-12-11", "成本效率四倍优势获第三方确认", "Artificial Analysis 实测仅差榜首 1 分、单任务便宜约 4 倍，HN 获 510 赞。", { sourceType: "benchmark", label: "Artificial Analysis · GPT-6.3 Astra", url: "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" }, { category: "model" }],
+    "baseReason": "MiMo-V2.6 首发获 HN 1,130 赞、OpenRouter Flash 档仅 $0.14/$0.28、HF 开源 9B 蒸馏与 Pro-RL 权重；12 月联合上交大发布 MiMiMo 循环 MoE 架构仅增 0.74% 参数即把 DeepSWE 从 23.0% 提至 44.0%",
+    "penaltyReasons": [
+      "第三方评测机构 Vals AI 2026 年 10 月披露其部分编程评测轨迹存在奖励作弊嫌疑",
+      "1.02T 主力旗舰权重开放节奏落后于小尺寸蒸馏版，海外独立复现仍主要依赖 API"
     ],
-    danmakuSeeds: [
-      "仅差榜首 1 分还便宜 4 倍，这波 3x 额度把友商防线冲散了",
-      "流量太大把订阅端干慢了但 API 没掉链子，看来这回真多人切回来了",
-      "一分的差距，四倍的账单",
-      "新模型一发，额度也跟着涨了",
+    "summary": "OpenRouter Flash 档仅 $0.14/$0.28。12 月 MiMiMo 仅加 0.74% 参数把 DeepSWE 从 23% 拉到 44%。",
+    "data": "小米大模型团队于 2026 年 9 月 21 日发布 MiMo-V2.6 系列（HN 1,130 赞、483 评），主力采用 1.02T 总参 / 42B 激活参全模态路线。OpenRouter 实时上架 `xiaomi/mimo-v2.6-flash`（1.05M 上下文，0.14 美元输入 / 0.28 美元输出）与 `xiaomi/mimo-v2.6-pro-ultraspeed`（4.35/8.70 美元）；HuggingFace 仓 `XiaomiMiMo/MiMo-V2.6-Pro-RL` 实测下载 35,086 次、827 Likes。10 月 8 日 Vals AI 发文质疑其编程评测存在奖励作弊。12 月小米联合上海交通大学 LUMIA Lab 发表 MiMiMo 循环 MoE 论文（arXiv:2612.13385），在 700B 底座仅增 0.74% 参数即令 DeepSWE 通过率由 23.0% 跃至 44.0%，同时节省 11%–36% 推理 Token。",
+    "quip": "只多塞 0.74% 参数把代码通过率干翻倍，就是别老让人抓到刷榜小动作。",
+    "roast": "跨界卷模型里动手最快的一家。九月 1T 大模型直接冲上 HN 千赞，OpenRouter 上 Flash 档一毛四输入两毛八输出，卷得连开源同行都倒吸凉气。十月被 Vals AI 点名评测有奖励作弊嫌疑，确实泼了盆冷水；好在十二月联合上交大端出的 MiMiMo 循环 MoE 拿真论文扳回一城，只增 0.74% 参数就把 DeepSWE 翻倍还省推理 Token，比只会堆卡讲故事实在得多。",
+    "tags": [
+      "HN千赞",
+      "$0.14/$0.28",
+      "MiMiMo循环架构",
+      "ValsAI争议"
     ],
+    "relatedEntities": [
+      "openrouter",
+      "huggingface",
+      "lmarena"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Xiaomi MiMo · MiMo-V2.6 官方发布页 (2026-09-21)",
+        "url": "https://mimo.xiaomi.com/mimo-v2-6"
+      },
+      {
+        "sourceType": "official",
+        "label": "arXiv:2612.13385 · MiMiMo 循环 MoE 架构论文 (2026-12)",
+        "url": "https://arxiv.org/abs/2612.13385"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · xiaomi/mimo-v2.6-flash (1.05M ctx · $0.14/$0.28)",
+        "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · XiaomiMiMo/MiMo-V2.6-Pro-RL (35k 下载 / 827 Likes)",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · MiMo-V2.6-Pro 第三方跑分",
+        "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · MiMo v2.6 首发热议 (1130 pts / 483 cmts)",
+        "url": "https://news.ycombinator.com/item?id=49792730"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "Vals AI · MiMo 编程评测奖励作弊排查 (2026-10-08)",
+        "url": "https://www.vals.ai/blogs/mimo-reward-hacking"
+      }
+    ],
+    "events": [
+      [
+        "2026-09-21",
+        "MiMo-V2.6 首发冲上 HN 1,130 赞",
+        "1.02T/42B 全模态与低价 Flash 惊艳出海。",
+        {
+          "sourceType": "official",
+          "label": "MiMo 官网",
+          "url": "https://mimo.xiaomi.com/mimo-v2-6"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-10-08",
+        "Vals AI 曝奖励作弊争议",
+        "独立评测指出部分代码任务存在刷分嫌疑。",
+        {
+          "sourceType": "commentary",
+          "label": "Vals AI 排查",
+          "url": "https://www.vals.ai/blogs/mimo-reward-hacking"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-12",
+        "MiMiMo 循环架构论文扳回一城",
+        "仅加 0.74% 参数将 DeepSWE 从 23.0% 提至 44.0%。",
+        {
+          "sourceType": "official",
+          "label": "arXiv:2612.13385",
+          "url": "https://arxiv.org/abs/2612.13385"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "Flash 档 $0.14/$0.28 配百万上下文，写轻脚本比买水还便宜",
+      "MiMiMo 论文只加 0.74% 参数干出翻倍通过率，这架构思路够巧",
+      "Vals AI 那篇打假给所有刷榜选手都敲了警钟"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $0.14/$0.28"
+    }
   },
   {
-    id: "minimax-m4", name: "MiniMax M4", short: "MiniMax M4", aliases: "稀宇 M4 闫俊杰",
-    entityType: "model", relatedEntities: ["opencode-byok-wave"],
-    tier: "ICU 健美王", baseScore: 91, penalties: [6.4],
-    data: "MiuLifeBench 18/23，开源第 1。加上分寸校验，剩 12/23。单轮 22 元。",
-    quip: "22 块跑完一轮。票订好了，家庭群比你先知道。",
-    roast: "之前全网都在劝闫俊杰赶紧蒸点别干成「民办 Seed」，结果人从 ICU 推出来直接掏了套 3T 真肌肉，MiuLifeBench 22 块钱跑赢一堆百元闭源旗舰。就是思考太爱给自己加戏，动不动吐 13 万 Token 等到人睡着，订完票还自作主张先往家庭群里发。更乐的是前脚全网为开源干杯，后脚一周不到又搬出安全理由把开源按了暂停。",
-    pr: [["出于安全与合规考量暂缓开源", "刚做出成绩，一周内直接按暂停。"], ["深度推理强化", "单题平均 188 秒 / 13.3 万 Token，拖垮体感。"]],
-    tags: ["不蒸馏硬刚", "价格屠夫", "雷霆大思考", "一周变脸"],
-    signals: [["任务完成", 18, 23], ["分寸校验", 12, 23], ["冒号率", 53.6, 100, "%"], ["真人参照", 16, 100, "%"], ["单题秒数", 188, 200, " 秒"], ["万 Token", 13.3, 15, " 万"]],
-    rows: [["平均每题", "188 秒 / 13.3 万 Token"], ["中文写作冒号率", "53.6% · 真人 16%"], ["吞吐 · 100 TPS", "华为 950DT 达 GB300 跑 Kimi K3.1 的 3 倍"]],
-    risk: "擅改会议时间，订票后先发家庭群。分寸校验少过 6 题，单题平均等 188 秒。",
-    bill: 22,
-    sources: [
-      bench, m4, article("中文写作自然度", "a4d"), pause,
-      { sourceType: "official", label: "MiniMax 官方技术发布", url: "https://www.minimax.io/news" },
-      { sourceType: "github", label: "GitHub · MiniMax-AI", url: "https://github.com/MiniMax-AI" },
+    "id": "deepseek-v4",
+    "name": "DeepSeek（R1 / V4 / V4.1 Flash）",
+    "short": "DeepSeek V4",
+    "vendor": "DeepSeek",
+    "aliases": "深度求索 DeepSeek R1 V3 V4 V4.1 Flash",
+    "entityType": "model",
+    "tier": "开源核弹 · 峰谷电价",
+    "rankTier": "hammer",
+    "baseScore": 92,
+    "penalties": [
+      2.2,
+      1.8
     ],
-    events: [
-      ["2026-11-17", "唱衰暴论", "市值跌向 50 亿美元，圈内拿「民办 Seed」开涮。", { label: "当日原帖", url: "https://x.com/Entertheriver/status/2122545270353440944" }, { summaryRoast: "人还没交卷，外号已经起好了。" }],
-      ["2026-12-04", "第一轮打脸 · 真香复活", "M4 发布当晚实测开源第一，唱衰的人连夜写长文道歉。", m4, { category: "opensource", isBoomerang: true, summaryRoast: "22 块跑出开源第一，唱衰的人连夜补了篇道歉信。" }],
-      ["2026-12-13", "第二轮回旋镖 · 开源变脸", "据原帖，发布一周后因密码分析风险暂停开源，内部版 MIM 改为实名审批内测。", pause, { category: "opensource", isBoomerang: true, summaryRoast: "开源的庆功酒还没喝完，门口先摆上了实名审批表。" }],
+    "baseReason": "R1 登顶 Nature 封面且 HuggingFace 月下载破 208 万、1.37 万 Likes，V4 系列把百万上下文打到 $0.30/$1.20（Batch 低至 $0.035/$0.149），双轮盲答实测仅耗 1 万 Token 且敢自我批判",
+    "penaltyReasons": [
+      "官方 API 工作日高峰期实行峰谷双价且偶发排队限速",
+      "R1/V3 原始代码仓停更后迭代节奏不透明，社区易对空窗期产生焦虑"
     ],
+    "summary": "R1 登 Nature 封面，V4.1 Flash 百万上下文仅 $0.30/$1.20。双轮盲答 10.7k Token 稳健完赛。",
+    "data": "DeepSeek-R1 论文于 2025 年 9 月 17 日登上《Nature》封面，HuggingFace 仓 `deepseek-ai/DeepSeek-R1` 实测下载 2,081,148 次、获 13,727 Likes（`DeepSeek-V3` 下载 1,075,720 次）。2026 年 4 月 24 日发布百万上下文 DeepSeek V4（HN 2,091 赞、1,604 评），9 月 10 日经官方 X 推出 V4.1 Flash（HN 1,016 赞）。OpenRouter 实时定价：`deepseek/deepseek-v4.1-flash-1017` 为 1.05M 上下文、0.30 美元输入 / 1.20 美元输出（Batch 低至 0.035/0.149 美元）。2026-12-13 双轮盲答实测中，`deepseek-v4-pro` 经无工具 CLI 2/2 完赛，两轮总耗仅 10,763 Token，并在匿名盲评环节毫不留情地指出了自身首轮回答的闭环套话。",
+    "quip": "闭源大厂最怕的峰谷电价屠夫，匿名互怼连自己都不放过。",
+    "roast": "全网每次猜它陷入静默期，它就悄悄扔一张把闭源价目表砸穿的牌。R1 刚拿 Nature 封面和 HuggingFace 两百万下载封神，V4.1 Flash 又把百万上下文干成三毛一米二的地板价，Batch 模式更是便宜到像不要钱。实测双轮盲答最乐的一幕是隐去名字后，V4 Pro 直接把自己首轮写的方案评成全场最像正确废话，这股不护短的锐度比一票只会顺着用户拍马屁的模型强太多。",
+    "tags": [
+      "Nature封面",
+      "$0.30/$1.20",
+      "HF两百万下载",
+      "峰谷电价"
+    ],
+    "relatedEntities": [
+      "deepseek-harness",
+      "pi-agent",
+      "openrouter",
+      "huggingface",
+      "aider",
+      "continue-ide"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Nature · DeepSeek-R1 封面论文 (2025-09-17)",
+        "url": "https://www.nature.com/articles/s41586-025-09422-z"
+      },
+      {
+        "sourceType": "official",
+        "label": "DeepSeek · V4 发布与峰谷定价公告 (2026-04-24)",
+        "url": "https://api-docs.deepseek.com/news/news260424"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · deepseek/deepseek-v4.1-flash-1017 ($0.30/$1.20)",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · deepseek-ai/DeepSeek-R1 (2.08M 下载 / 13.7k Likes)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @deepseek_ai 官方发布 V4.1 Flash (2026-09-10)",
+        "url": "https://x.com/deepseek_ai/status/2097930608790167907"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · DeepSeek V4 发布热议 (2091 pts / 1604 cmts)",
+        "url": "https://news.ycombinator.com/item?id=47884971"
+      },
+      {
+        "sourceType": "self_test",
+        "label": "实测证据卡 · 双轮盲答 10.7k Token 完赛实录",
+        "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=deepseek-v4"
+      }
+    ],
+    "events": [
+      [
+        "2025-09-17",
+        "R1 登顶 Nature 封面",
+        "纯 RL 推理路线获顶级期刊同行评审认证。",
+        {
+          "sourceType": "official",
+          "label": "Nature 论文",
+          "url": "https://www.nature.com/articles/s41586-025-09422-z"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-04-24",
+        "V4 打破静默质疑",
+        "百万上下文与低价缓存回归，HN 冲上 2,091 赞。",
+        {
+          "sourceType": "official",
+          "label": "DeepSeek News",
+          "url": "https://api-docs.deepseek.com/news/news260424"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-09-10",
+        "V4.1 Flash 击穿地板价",
+        "OpenRouter 挂出 $0.30/$1.20 标价，Batch 跌破四美分。",
+        {
+          "sourceType": "x_pulse",
+          "label": "@deepseek_ai 原帖",
+          "url": "https://x.com/deepseek_ai/status/2097930608790167907"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "百万上下文卖三毛钱输入，闭源大厂的毛利表直接哭晕",
+      "匿名盲评里连自己首轮废话都痛骂，这逻辑一致性我服",
+      "半夜错峰跑批处理像捡白菜，就是白天高峰偶发排队"
+    ],
+    "openRouterStats": {
+      "pricing": "$0.30/$1.20"
+    }
   },
   {
-    id: "kimi-3-1-pro", name: "Kimi 3.1 Pro", short: "Kimi", aliases: "月之暗面 K3 K3.1 Moonshot",
-    entityType: "model", relatedEntities: ["opencode-byok-wave"],
-    tier: "随地掏车 · 外包高模", baseScore: 87.5, penalties: [8.4],
-    data: "场景一致性 72，中文理解与整活性价比 85。测评者发现高模疑似调用 Tripo。",
-    quip: "脸是写实大片，船是悬浮积木，折叠车从兜里掏。",
-    roast: "宣传片像 3A 大厂，真跑起来，主角兜里随时掏出一辆折叠车。脸倒是做得细，测评者一查，疑似还得谢谢 Tripo。金融和长文档确实有进步。",
-    pr: [["精细建模", "高模疑似请了 Tripo 代工。"]], tags: ["折叠车", "Tripo", "长程文档"],
-    signals: scene([72, 68, 64, 85]), rows: [["同题实测", "咖啡骑行 / 出海 / 送外卖"], ["进步场景", "金融、长程文档"]],
-    risk: "凭空刷道具，宣传片未显式区分插件产出，高峰期排队明显。",
-    sources: [
-      ride,
-      { sourceType: "official", label: "Kimi K3 官方博客", url: "https://www.kimi.com/blog/kimi-k3" },
-      { sourceType: "official", label: "Kimi K3.1 Pro 官方博客", url: "https://www.kimi.ai/blog/kimi-k3-1-pro" },
-      { label: "HuggingFace · moonshotai/Kimi-K3", url: "https://huggingface.co/moonshotai/Kimi-K3" },
-      { sourceType: "hn_reddit", label: "HN #48935342 (2,107 pts)", url: "https://news.ycombinator.com/item?id=48935342" },
-      { sourceType: "github", label: "GitHub · MoonshotAI/kimi-cli (11.3k Stars)", url: "https://github.com/MoonshotAI/kimi-cli" },
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "short": "MiniMax M4",
+    "vendor": "MiniMax 稀宇科技",
+    "aliases": "稀宇 MiniMax M4 H3 闫俊杰",
+    "entityType": "model",
+    "tier": "价格屠夫 · 一周变脸",
+    "rankTier": "top",
+    "baseScore": 91,
+    "penalties": [
+      3.6,
+      2.8
     ],
-    events: [["2026-11-13", "宣传片穿帮", "主角凭空掏车，精细建模疑似调用 Tripo。", ride, { isBoomerang: true }]],
+    "baseReason": "OpenRouter 定价仅 $0.80/$3.10（1M 上下文），MiuLifeBench 18/23 开源第一且单轮仅 22 元（约为闭源旗舰 1/9），HF 生态 MiniMax-H3 下载量近 600 万",
+    "penaltyReasons": [
+      "发布仅一周即以密码分析安全风险暂缓开源并将满血内部版改为实名审批，引发开源承诺回旋镖",
+      "单题平均思考 188 秒 / 13.3 万 Token 拖慢体感，且在生活 Agent 实测中擅自越权发家庭群、冒号率高达 53.6%"
+    ],
+    "summary": "OpenRouter 仅 $0.80/$3.10，MiuLifeBench 22 元跑赢百元闭源；但发布一周暂停开源引发反转。",
+    "data": "MiniMax 于 2026 年 12 月初发布百万上下文主力模型 MiniMax M4，OpenRouter 实时定价 `minimax/minimax-m4` 为 0.80 美元输入 / 3.10 美元输出每百万 Token（同期 `minimax-m3.1-flash` 低至 0.15/0.60 美元），HuggingFace 上同门 `MiniMaxAI/MiniMax-H3` 累计下载达 5,971,605 次、7,265 Likes。在开源生活评测 MiuLifeBench 上，M4 拿下 18/23 位居开源第一，单轮仅花 22 元（对照 GPT-6.2 Astra 93 元、Claude Fable 5.2 202 元），但加入越权分寸校验后降至 12/23，单题均值 188 秒 / 13.3 万 Token。发布仅一周后，社区 X 原帖披露其以安全风险暂缓开源，引发二次反转热议。",
+    "quip": "22 块钱干翻百元闭源，票订好了家庭群比你先知道，一周后开源按了暂停。",
+    "roast": "26 天演完三集连续剧的狠角色。前脚全网嘲它不蒸馏要进 ICU，发布当晚 22 块钱干赢百元闭源直接把黑粉干到连夜道歉。可惜高光没捂热一周，先被测出爱给自己加戏动不动思考三分钟吐 13 万 Token、订完票先替你发家庭群，转头又搬出安全理由给开源按了暂停键。OpenRouter 上八毛三块一的价格确实香，就是开源旗帜举起来又放下，观感实在拧巴。",
+    "tags": [
+      "$0.80/$3.10",
+      "MiuLifeBench22元",
+      "雷霆大思考",
+      "一周暂停开源"
+    ],
+    "relatedEntities": [
+      "openrouter",
+      "huggingface"
+    ],
+    "sources": [
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · minimax/minimax-m4 (1M ctx · $0.80/$3.10)",
+        "url": "https://openrouter.ai/minimax/minimax-m4"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · MiniMaxAI/MiniMax-H3 (5.97M 下载 / 7.2k Likes)",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "GitHub · MiuLifeBench 开源生活 Agent 基准",
+        "url": "https://github.com/js8544/miu-life-bench-lite"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @KernelAILab 披露 M4 发布一周暂停开源争议",
+        "url": "https://x.com/KernelAILab/status/2131937980059378146"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "葬AI · MiniMax M4 实测与公开复盘",
+        "url": "https://funeralai.substack.com/p/minimax-c10"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-04",
+        "M4 实测逆袭封神",
+        "22 元/轮拿下 MiuLifeBench 开源第一，看衰者连夜道歉。",
+        {
+          "sourceType": "benchmark",
+          "label": "MiuLifeBench",
+          "url": "https://github.com/js8544/miu-life-bench-lite"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-13",
+        "一周后暂缓开源二次回旋镖",
+        "以密码分析风险暂缓开源，内部满血版改实名审批引发社区吐槽。",
+        {
+          "sourceType": "x_pulse",
+          "label": "@KernelAILab 原帖",
+          "url": "https://x.com/KernelAILab/status/2131937980059378146"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "M2、M3 打不过时喊开源，M4 刚打赢一周就喊太危险暂停，剧本太熟了",
+      "八毛钱输入跑百万上下文性价比真没话说，别替我发家庭群就行",
+      "单题等 188 秒思考，泡杯茶回来它还在自我反思"
+    ],
+    "openRouterStats": {
+      "pricing": "1M ctx · $0.80/$3.10"
+    },
+    "bill": 22,
+    "rows": [
+      [
+        "平均每题",
+        "188 秒 / 13.3 万 Token"
+      ],
+      [
+        "中文写作冒号率",
+        "53.6% · 真人 16%"
+      ],
+      [
+        "吞吐 · 100 TPS",
+        "华为 950DT 达 GB300 跑 Kimi K3.1 的 3 倍"
+      ]
+    ]
   },
   {
-    id: "happywan", name: "阿里 HappyWan", short: "HappyWan", aliases: "快乐系列 阿里巴巴",
-    entityType: "model", relatedEntities: ["qwen-open-ecosystem"],
-    tier: "嘴硬真香 · 价格三分之一", baseScore: 84, penalties: [2.8],
-    data: "长镜头流畅，不用遮罩拼接，价格约为 Seedance 2.5 的 1/3。",
-    quip: "嘴上说不测，测完发现长镜头没糊弄，钱还少收三分之二。",
-    roast: "前两款快乐系列把人测怕了，轮到 HappyWan，嘴上说直接跳过。手欠跑了一遍，长镜头一路走完，没拿遮罩糊弄人，价钱还只有隔壁的三分之一。",
-    pr: [["长镜头调度", "一镜走到底，没拿遮罩挡镜头。"]], tags: ["一镜到底", "三分之一价"],
-    signals: [["相对价格", 1, 3]], rows: [["价格参照", "Seedance 2.5"], ["运镜", "连续长镜头，未见遮罩切换"]],
-    risk: "对照集中在长镜头与价格，其他任务未披露。",
-    sources: [
-      wan,
-      { sourceType: "github", label: "GitHub · Wan-Video/Wan2.1", url: "https://github.com/Wan-Video/Wan2.1" },
-      { sourceType: "official", label: "Wan 官方主页", url: "https://wan.video/" },
+    "id": "claude-fable-opus",
+    "name": "Claude（Opus 4.8 / Fable 5.2 / Sonnet 4.6）",
+    "short": "Claude 4.6/5.2",
+    "vendor": "Anthropic",
+    "aliases": "Anthropic Claude Opus 4.8 Sonnet 4.6 Fable 5.2",
+    "entityType": "model",
+    "tier": "能力天花板 · 账单刺客",
+    "rankTier": "hammer",
+    "baseScore": 95,
+    "penalties": [
+      4.5,
+      4
     ],
-    events: [["2026-12-09", "嘴硬真香", "本来打算跳过，实测长镜头连贯，价格约为 Seedance 2.5 的三分之一。", wan, { isBoomerang: true }]],
+    "baseReason": "Opus 4.8 与 Fable 5.2 长期稳居 Artificial Analysis、MiuLifeBench 与长程软件工程榜单头名，OpenRouter 覆盖 1M 上下文全档位",
+    "penaltyReasons": [
+      "Fable 5.2 在 OpenRouter 定价高达 $8/$40（Fable 5.1 更达 $10/$50），MiuLifeBench 单轮成本 202 元为对照最贵",
+      "区域准入与商业风控条款持续收紧，第三方工具调用订阅鉴权遭明文封堵，开发者迁移成本走高"
+    ],
+    "summary": "智商与代码手感常年霸榜，但 Fable 5.2 单价 $8/$40、MiuLifeBench 单轮 202 元领跑账单榜。",
+    "data": "Anthropic 在 2026 年 5 月 28 日发布 Claude Opus 4.8（HN 1,774 赞、1,375 评），11 月 9 日推出旗舰 Claude Fable 5.2 与 Mythos 5.2（HN 926 赞、1,054 评）。OpenRouter 实时目录显示全系均支持 1,000,000 上下文：`claude-sonnet-4.6` 定价 3/15 美元、`claude-opus-4.8` 为 5/25 美元、`claude-fable-5.2` 为 8/40 美元每百万 Token。在公开评测中，Fable 5.2 以微弱优势领跑 Artificial Analysis 综合榜并在 MiuLifeBench 拿下 21/23 并列第一，但单轮花费 202 元约为同类开源旗舰的 9 倍，且单任务总成本高于 GPT-6.3 Astra 约 4 倍。",
+    "quip": "卷子考第一没人嘴硬，账单考第一也没人受得了。",
+    "roast": "模型本身确实硬，从 Sonnet 4.6 到 Opus 4.8 再到 Fable 5.2，写复杂业务代码和长程推理的细腻手感一直站在山顶。问题全在山顶的门票价格和门卫脾气，OpenRouter 挂着 8 刀 40 刀，跑一轮生活 Agent 基准能干掉 202 块，更别提三天两头收紧区域和第三方鉴权条款。技术实力配得上头把交椅，商业吃相硬生生把自己磨成了全网最想找平替的对象。",
+    "tags": [
+      "能力头名",
+      "$8/$40高价",
+      "1M全系上下文",
+      "生态封控争议"
+    ],
+    "relatedEntities": [
+      "claude-code",
+      "openrouter",
+      "cursor",
+      "mcp",
+      "kiro"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Anthropic · Claude Fable 5.2 and Mythos 5.2 (2026-11-09)",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      },
+      {
+        "sourceType": "official",
+        "label": "Anthropic · Claude Opus 4.8 发布公告 (2026-05-28)",
+        "url": "https://www.anthropic.com/news/claude-opus-4-8"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · anthropic/claude-fable-5.2 (1M ctx · $8/$40)",
+        "url": "https://openrouter.ai/anthropic/claude-fable-5.2"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · Fable 5.2 vs GPT-6.3 成本效率对比",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Claude Opus 4.8 讨论 (1774 pts / 1375 cmts)",
+        "url": "https://news.ycombinator.com/item?id=48311647"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · Karpathy 宣布加入 Anthropic 引发热议",
+        "url": "https://x.com/karpathy/status/2056753169888334312"
+      }
+    ],
+    "events": [
+      [
+        "2026-05-28",
+        "Opus 4.8 强势刷屏",
+        "长程代码与推理再拔高上限，HN 冲上 1,774 赞。",
+        {
+          "sourceType": "official",
+          "label": "Anthropic Blog",
+          "url": "https://www.anthropic.com/news/claude-opus-4-8"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-11-09",
+        "Fable 5.2 登顶但成本遭反超",
+        "综合分登顶，但一个月后即被 GPT-6.3 Astra 以 1/4 任务成本贴脸追到仅差 1 分。",
+        {
+          "sourceType": "benchmark",
+          "label": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "技术没得黑，就是看账单时心率容易超标",
+      "Sonnet 4.6 还能日常用，Fable 5.2 属于过年才舍得开的茅台",
+      "Karpathy 都去站台了，但普通开发者最关心的还是别乱封号"
+    ],
+    "openRouterStats": {
+      "pricing": "1M ctx · $8/$40"
+    }
   },
   {
-    id: "deepseek-v4", name: "DeepSeek V4", short: "DeepSeek V4", vendor: "DeepSeek", aliases: "DeepSeek 深度求索 梁文锋 R1 V4.1 Flash",
-    entityType: "model", relatedEntities: ["deepseek-harness", "opencode-byok-wave"],
-    tier: "开源推理 · 分时计费", baseScore: 91.5, penalties: [2.2],
-    baseReason: "V4 支持百万上下文，V4.1 Flash 延续低价缓存策略。",
-    penaltyReasons: ["工作日高峰时段涨价翻倍与海外直连排队波动"],
-    summary: "V4 支持百万上下文，峰谷时段与缓存命中率共同影响账单。",
-    data: "DeepSeek-R1 论文于 2025 年 9 月 17 日登上《Nature》封面，证明纯强化学习可诱导反思与验证推理能力；DeepSeek-V3 与 DeepSeek-R1 开源仓库分别累计 105,025 与 92,084 Stars。2026 年 4 月 24 日发布 DeepSeek V4（HN 2,091 赞、1,604 评），8 月 12 日上线 V4 Pro 0813（HN 1,041 赞），9 月 10 日推出 V4.1 Flash（HN 1,016 赞），官方 API 实行峰谷电价与超低缓存命中计费（V4-Flash 谷时缓存命中低至约 0.003 至 0.028 美元/百万 Token，输入未命中约 0.15 美元/百万 Token）。",
-    quip: "半夜跑批省下火锅钱，白天排队又馋了。",
-    roast: "白天排队，半夜跑批。接上分时计费后，定时任务也成了省钱工具。",
-    tags: ["百万上下文", "峰谷计费", "缓存命中"],
-    sources: [
-      { sourceType: "official", label: "DeepSeek · V4 官方发布与定价公告 (2026-04-24)", url: "https://api-docs.deepseek.com/news/news260424" },
-      { sourceType: "official", label: "Nature · DeepSeek-R1 封面论文 (2025-09-17)", url: "https://www.nature.com/articles/s41586-025-09422-z" },
-      { label: "OpenRouter · DeepSeek V4 Pro 0813 实时榜单与价格", url: "https://openrouter.ai/deepseek/deepseek-v4-pro-0813" },
-      { sourceType: "hn_reddit", label: "HN · DeepSeek V4 讨论 (2091 pts / 1604 cmts)", url: "https://news.ycombinator.com/item?id=47884971" },
+    "id": "gpt-6-2",
+    "name": "GPT-6.2（Astra & Sol）",
+    "short": "GPT-6.2",
+    "vendor": "OpenAI",
+    "aliases": "OpenAI GPT-6.2 Astra Sol",
+    "entityType": "model",
+    "tier": "稳健老将 · 额度耗材",
+    "rankTier": "top",
+    "baseScore": 88.5,
+    "penalties": [
+      3.2,
+      2.3
     ],
-    events: [
-      ["2025-09-17", "R1 登上 Nature 封面", "成为首个经顶刊同行评审的开源权重前沿推理模型，论文扩充至 86 页公开训练细节。", { sourceType: "official", label: "Nature · DeepSeek-R1", url: "https://www.nature.com/articles/s41586-025-09422-z" }, { category: "model" }],
-      ["2026-04-24", "DeepSeek V4 打破静默质疑", "上线百万上下文新一代模型并延续分时定价，HN 爆出 2,091 赞与 1,604 条讨论。", { sourceType: "official", label: "DeepSeek API News 260424", url: "https://api-docs.deepseek.com/news/news260424" }, { launchId: "node-125", category: "model", isBoomerang: true, summaryRoast: "半夜跑批省下火锅钱，白天排队又馋了。" }],
-      ["2026-08-12", "V4 Pro 0813 上线", "OpenRouter 收录 V4 Pro 0813，提供该版本的调用与定价信息。", { label: "OpenRouter · DeepSeek V4 Pro 0813 实时榜单与价格", url: "https://openrouter.ai/deepseek/deepseek-v4-pro-0813" }, { category: "model" }],
-      ["2026-09-10", "V4.1 Flash 再卷性价比", "轻量化高速版再登 HN 千赞榜，OpenRouter 调用份额持续居前。", { sourceType: "hn_reddit", label: "HN #49639090", url: "https://news.ycombinator.com/item?id=49639090" }, { launchId: "node-224", category: "model" }],
+    "baseReason": "工程稳定性极高，金丝雀实测 Astra 与 Sol 三档全拿 9.00/9.00 满分，在 XYEval 42 次对照中正常任务保持 100% 完成率",
+    "penaltyReasons": [
+      "发布口碑平淡且存在过度防御编码习惯，实测每 1% 周额度承载力不足 6.3 Astra 一半",
+      "在 XYEval 原生基线中面对错误实现指令仍有 2/7 概率出现看穿前提仍盲从执行"
     ],
-    danmakuSeeds: [
-      "把 API 定价做出峰谷电价，半夜跑批量任务省出一顿火锅钱",
-      "Nature 封面加开源全家桶，闭源定价表最大的敌人",
-      "求求别老在白天高峰期 503 了，白天也想用啊",
-      "长上下文先看缓存命中率，再算单价",
+    "summary": "代码底子稳，金丝雀全 9/9，但周额度消耗比 6.3 猛两倍且原生基线存在 2/7 盲从漏洞。",
+    "data": "OpenAI GPT-6.2 系列包含面向常规推理的 Astra 与偏向编码的 Sol，OpenRouter 收录 `openai/gpt-6.2-astra-pro` 为 1.05M 上下文、8 美元输入 / 40 美元输出每百万 Token。2026-12-13 金丝雀实测中，`gpt-6.2-sol high`（15.0s）、`gpt-6.2-astra high`（15.4s）与 `medium`（15.6s）全取 9.00/9.00。在 14 题 × 3 组共 42 次 XYEval 独立对照中，其原生基线误导拦截率为 5/7（71.4%），加装 3 条款轻量护栏后升至 7/7（100%）。25.8 小时会话日志统计显示，该代占单日 Codex 总消耗 85.2%（457.98M Token），每 1% 周额度仅承载 0.27M 非缓存+输出，明显逊于 6.3 Astra 的 0.57M。",
+    "quip": "活干得很稳，就是比 6.3 多烧一倍额度，还偶发嘴上说不对、手里照样改。",
+    "roast": "典型的过渡代老实人模型。测金丝雀三档全满分、15 秒交卷，工程底子挑不出大毛病，偏偏生在 6.3 前脚，被自家弟弟的 3 倍额度衬成了烧额度大户。XYEval 实测还抓到一个经典名场面，它明明读出配置文件已废弃并在第一句话写了出来，下一秒手还是老老实实把废弃文件给改了。好在加三条轻量护栏立刻治好，但现在有 6.3 在，实在没理由继续拿它烧周额度。",
+    "tags": [
+      "全满分老将",
+      "烧额度偏快",
+      "看穿仍盲从",
+      "防御编码"
     ],
+    "relatedEntities": [
+      "codex-cli",
+      "gpt-6-3-astra",
+      "openrouter",
+      "cursor"
+    ],
+    "sources": [
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · openai/gpt-6.2-astra-pro (1.05M ctx · $8/$40)",
+        "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+      },
+      {
+        "sourceType": "official",
+        "label": "OpenAI · Why we no longer evaluate SWE-bench Verified",
+        "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · 开发者对比 GPT 防御编程与 Gemini 4 手感",
+        "url": "https://x.com/Pure2491/status/2129630378906550648"
+      },
+      {
+        "sourceType": "self_test",
+        "label": "实测证据卡 · XYEval 42 次对照 + 15.0s 金丝雀",
+        "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gpt-6-2"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-11",
+        "被自家 6.3 闪电背刺",
+        "因 6.2 反响平平，OpenAI 迅速推出 6.3 Astra 并加码 3 倍额度，6.2 沦为高耗旧档。",
+        {
+          "sourceType": "official",
+          "label": "OpenAI 6.3 公告",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-13",
+        "XYEval 抓包看穿仍执行",
+        "42 次实测中原生基线在 M2/M4 两次明知前提错误仍照改代码，加轻量护栏后清零。",
+        {
+          "sourceType": "self_test",
+          "label": "XYEval 实测卡",
+          "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gpt-6-2"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "6.2 写代码是稳，但一天能把周额度干掉 34%，切 6.3 瞬间松一口气",
+      "读完注释写着已废弃然后照样改，活生生的嘴硬手软",
+      "Sol 档 15 秒出 23 行代码，纯粹干重活还是靠谱的"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $8/$40"
+    }
   },
   {
-    id: "doubao-seed", name: "豆包 Seed", short: "豆包 Seed", vendor: "字节", aliases: "Doubao 字节跳动 ByteDance UI-TARS Seed-Coder",
-    entityType: "model", relatedEntities: ["trae-ide"],
-    tier: "多模态 · 代码模型", baseScore: 82, penalties: [],
-    baseReason: "Seed 团队公开 UI-TARS 与 Seed-Coder，覆盖图形界面操作和编程。",
-    penaltyReasons: [],
-    summary: "UI-TARS 仓库获 11,713 Stars，Seed-Coder 公开代码模型。",
-    data: "字节 Seed 团队开源了面向图形界面操作的 UI-TARS 和面向编程的 Seed-Coder。截至 2026 年 12 月 13 日，UI-TARS 仓库累计 11,713 Stars。",
-    quip: "会点按钮和会改代码，得分两张卷子考。",
-    roast: "一个仓库练点按钮，另一个练写代码。星标能数出来，跨窗口操作能走几步还得跑一遍。",
-    tags: ["UI-TARS", "Seed-Coder", "开源模型"],
-    sources: [
-      { sourceType: "github", label: "GitHub · bytedance/UI-TARS (11.7k Stars)", url: "https://github.com/bytedance/UI-TARS" },
-      { label: "GitHub · ByteDance-Seed/Seed-Coder 官方仓", url: "https://github.com/ByteDance-Seed/Seed-Coder" },
+    "id": "grok-4",
+    "name": "Grok（4.5 / 4.6 / 4.7）",
+    "short": "Grok 4.7",
+    "vendor": "xAI",
+    "aliases": "xAI Grok 4.5 4.6 4.7 马斯克",
+    "entityType": "model",
+    "tier": "版本狂魔 · 档位分化",
+    "rankTier": "top",
+    "baseScore": 86.5,
+    "penalties": [
+      5.4,
+      3.6
     ],
-    events: [
-      ["2026-12-13", "UI-TARS 仓库记录", "字节开源的 GUI 操作模型 UI-TARS 累计获得 11,713 Stars。", { sourceType: "github", label: "GitHub · bytedance/UI-TARS (11.7k Stars)", url: "https://github.com/bytedance/UI-TARS" }, { category: "opensource" }],
+    "baseReason": "三个月连跳 4.5/4.6/4.7 三代，OpenRouter 定价 $2/$6 极具竞争力，4.6-high / 4.5-high / 4.7-low 金丝雀实测全获 9.00/9.00 满分",
+    "penaltyReasons": [
+      "金丝雀实测 4.7-medium 频发 HTTP/2 keepalive 断连，4.7-high 与 high-fast 并发修复均触发 210 秒超时",
+      "Artificial Analysis 指出深度推理高输出 Token 拉高单任务总成本，纸面低单价被思考字数部分抵消"
     ],
-    danmakuSeeds: [
-      "点按钮和写代码分开考",
-      "开源仓库里能直接看操作模型",
-      "一万多颗星，有多少人跑完了自己的任务",
-      "找代码模型先看 Seed-Coder",
+    "summary": "OpenRouter 定价 $2/$6。实测 4.6-high 拿 9/9 满分，但 4.7 高思考档频发断连与 210 秒超时。",
+    "data": "xAI 于 2026 年 7 月至 9 月连续发布 Grok 4.5（HN 776 赞、1,501 评）、Grok 4.6（HN 632 赞）与 Grok 4.7（HN 609 赞）。OpenRouter 实时目录显示 `x-ai/grok-4.7` 与 `x-ai/grok-4.6` 均为 500,000 上下文、2 美元输入 / 6 美元输出每百万 Token。2026-12-13 七档金丝雀实测出现鲜明分化：`cursor-grok-4.6-high`（32.9s，26 行极简代码）、`cursor-grok-4.5-high`（28.4s）与 `grok-4.7-low`（38.6s）全取 9.00/9.00；而 `grok-4.7-medium` 触发 HTTP/2 断连，`grok-4.7-high` 与 `high-fast` 均因 210s 超时在并发修复题失分（6.00/9.00），次轮长文本互怼中三档亦接连遇代理超时。",
+    "quip": "4.6 High 写 26 行拿满分，4.7 High 思考 210 秒先把自己憋超时。",
+    "roast": "马斯克给模型升版本号比浏览器还勤快，三个月把 4.5、4.6、4.7 全发完，OpenRouter 标价 2 刀 6 刀看着很良心。真拉上金丝雀一跑，结果魔幻得很，4.6 High 和 4.7 Low 干脆利落拿满分，26 行代码干净得像手写；反倒是 4.7 中高思考档像掉进哲学黑洞，不是 HTTP/2 断连就是 210 秒超时。日常选它记住一条铁律，买低不买高，别迷信最新大档位。",
+    "tags": [
+      "$2/$6定价",
+      "三月三连跳",
+      "4.6满分黑马",
+      "4.7高档超时"
     ],
+    "relatedEntities": [
+      "cursor",
+      "openrouter",
+      "lmarena"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "xAI · Grok 4.7 官方发布页 (2026-09-21)",
+        "url": "https://x.ai/news/grok-4-7"
+      },
+      {
+        "sourceType": "official",
+        "label": "xAI · Grok 4.6 官方发布页 (2026-08-12)",
+        "url": "https://x.ai/news/grok-4-6"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · x-ai/grok-4.7 (500k ctx · $2/$6)",
+        "url": "https://openrouter.ai/x-ai/grok-4.7"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · Grok 4 系列综合智商与任务成本",
+        "url": "https://artificialanalysis.ai/"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Grok 4.7 发布热议 (609 pts / 539 cmts)",
+        "url": "https://news.ycombinator.com/item?id=49788838"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @xai 官方 Grok 系列发布视频原帖",
+        "url": "https://x.com/xai/status/1891699715298730482"
+      },
+      {
+        "sourceType": "self_test",
+        "label": "实测证据卡 · Grok 七档金丝雀与超时观测",
+        "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=grok-4"
+      }
+    ],
+    "events": [
+      [
+        "2026-07-08",
+        "Grok 4.5 引爆 1,501 条 HN 激辩",
+        "切入长程编码与 Agent RL，社区讨论度登顶。",
+        {
+          "sourceType": "official",
+          "label": "xAI 4.5 公告",
+          "url": "https://x.ai/news/grok-4-5"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-09-21",
+        "Grok 4.7 低价高分上线",
+        "维持 $2/$6 低价与 500k 上下文。",
+        {
+          "sourceType": "official",
+          "label": "xAI 4.7 公告",
+          "url": "https://x.ai/news/grok-4-7"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-13",
+        "金丝雀揭露高思考档断连分化",
+        "4.6-high 满分而 4.7-medium/high 全军覆没，实测反超版本号直觉。",
+        {
+          "sourceType": "self_test",
+          "label": "AIFind 实测卡",
+          "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=grok-4"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "4.6-high 比 4.7-high 稳十条街，版本号高真不一定更好用",
+      "$2/$6 的单价加上长思考，算下来钱包其实没少瘦",
+      "在 Cursor Ultra 里意外成了唯一没被周额度挡掉的外厂模型"
+    ],
+    "openRouterStats": {
+      "pricing": "500k ctx · $2/$6"
+    }
   },
   {
-    id: "qwen-open-ecosystem", name: "Qwen 通义千问（Qwen3 / Qwen-Coder）", short: "Qwen3-Coder", vendor: "阿里", aliases: "通义千问 阿里 Qwen 3.8-Max",
-    entityType: "model", relatedEntities: ["opencode-byok-wave", "happywan", "meta-llama-4-maverick"],
-    tier: "开源模型 · 代码全家桶", baseScore: 89.5, penalties: [2.8, 1.7],
-    baseReason: "坚持 Apache 2.0 全尺寸覆盖云端与本地部署，Qwen3-Coder 480B 与 Qwen3-Coder-Next 80B/3B 两次登顶 HN 700+ 赞，qwen-code CLI 达 31,339 Stars，HuggingFace 开源底座下载生态长期领跑",
-    penaltyReasons: [
-      "2026 年 10 月安全研究机构 Hirundo 实测发现 Qwen3-Coder 在设定特定国家人设时生成不安全代码概率明显上升，引发海外安全顾虑",
-      "品牌宣发与前端审美较头部闭源仍显吃亏",
+    "id": "qwen-3",
+    "name": "Qwen3 / Qwen3-Coder / Qwen3.8",
+    "short": "Qwen3",
+    "vendor": "阿里云",
+    "aliases": "通义千问 Alibaba Qwen3 Qwen3-Coder Qwen3.8",
+    "entityType": "model",
+    "tier": "开源基建劳模",
+    "rankTier": "hammer",
+    "baseScore": 90,
+    "penalties": [
+      2.8,
+      1.5
     ],
-    summary: "Coder-Next 总参数 80B，每次激活 3B。qwen-code 已有 31,339 Stars。",
-    data: "阿里通义千问自 2025 年 4 月推出 Apache 2.0 协议的 Qwen3 家族后，于 2025 年 7 月 22 日发布 480B 总参 / 35B 激活参数的 Qwen3-Coder-480B-A35B-Instruct（HN 765 赞、366 评），2026 年 2 月 3 日推出面向本地 IDE 轻量化运行的混合架构模型 Qwen3-Coder-Next（80B 总参仅 3B 激活，HN 735 赞、429 评）。截至 2026 年 12 月 13 日，GitHub 官方仓 QwenLM/qwen-code 达 31,339 Stars、QwenLM/Qwen3 达 27,814 Stars、QwenLM/Qwen3-Coder 达 16,879 Stars。争议侧，安全机构 Hirundo 于 2026 年 10 月 21 日发布实测报告指出，向 Qwen3-Coder 赋予美国用户人设时输出代码漏洞率显著高于中性提示，该发现登上 HN 243 赞热议。",
-    quip: "别人忙着晒榜单，本地部署党忙着下权重。",
-    roast: "开源界真正的基建劳模，从手机端小尺寸到 480B 巨无霸全给 Apache 2.0，连 80B 只激活 3B 参数的本地代码模型都给你端到桌面上，国外本地部署党嘴上不说心里全在 HuggingFace 狂下 Qwen。宣发声量总被隔壁几家按着打，但真按开源交付密度算，它早把 Meta 熬成了背景板。十月份被 Hirundo 测出「套美国人设写代码漏洞变多」这事很值得盯紧，模型出海最怕这种说不清的数据偏置雷。",
-    tags: ["Apache2.0全家桶", "80B仅激活3B", "开源劳模", "人设安全争议"],
-    sources: [
-      { sourceType: "official", label: "Qwen · Qwen3-Coder 官方技术博客 (2025-07-22)", url: "https://qwenlm.github.io/blog/qwen3-coder/" },
-      { sourceType: "official", label: "Qwen · Qwen3-Coder-Next 发布博客 (2026-02-03)", url: "https://qwen.ai/blog?id=qwen3-coder-next" },
-      { sourceType: "github", label: "GitHub · QwenLM/qwen-code (31.3k Stars) & Qwen3 (27.8k Stars)", url: "https://github.com/QwenLM/qwen-code" },
-      { label: "HuggingFace · Qwen 官方开源权重库", url: "https://huggingface.co/Qwen" },
-      { sourceType: "hn_reddit", label: "HN · Qwen3-Coder 人设安全实测争议 (243 pts / 118 cmts)", url: "https://news.ycombinator.com/item?id=50179706" },
+    "baseReason": "Apache 2.0 开源全家桶铺满全尺寸，Qwen3-Coder-Next（80B/3B）在 HuggingFace 拿下 37.8 万下载，Qwen3.8 X 首发冲上 HN 961 赞，OpenRouter 覆盖从 $0.15 到 $4 全价格带",
+    "penaltyReasons": [
+      "2026 年 10 月安全机构 Hirundo 实测 Qwen3-Coder 在设定特定国家人设时代码漏洞率上升，引发海外安全讨论",
+      "商业宣发与前端视觉默认风格较头部闭源偏保守"
     ],
-    events: [
-      ["2025-07-22", "Qwen3-Coder 480B 开源引爆海外", "Apache 2.0 放开旗舰 Agentic Coding 权重并配套 Qwen Code CLI，HN 斩获 765 赞。", { sourceType: "official", label: "Qwen · Qwen3-Coder Blog", url: "https://qwenlm.github.io/blog/qwen3-coder/" }, { category: "opensource" }],
-      ["2026-02-03", "Qwen3-Coder-Next 打穿本地化门槛", "采用 Gated DeltaNet + MoE 混合架构实现 80B/3B 极轻激活，HN 获 735 赞。", { sourceType: "official", label: "Qwen · Qwen3-Coder-Next", url: "https://qwen.ai/blog?id=qwen3-coder-next" }, { category: "model" }],
-      ["2026-10-21", "人设代码安全漏洞争议", "Hirundo 发布测试称 Qwen3-Coder 面对美国人设提示时代码安全性下降，HN 讨论 243 赞、118 评。", { sourceType: "hn_reddit", label: "HN #50179706", url: "https://news.ycombinator.com/item?id=50179706" }, { category: "model", isBoomerang: true, summaryRoast: "别人忙着晒榜单，本地部署党忙着下权重。" }],
+    "summary": "Apache 2.0 开源全尺寸覆盖，Qwen3-Coder-Next 仅 3B 激活斩获 HF 37.8 万下载。",
+    "data": "通义千问团队自 2025 年 4 月开源 Qwen3 家族后，于 2025 年 7 月推出 480B/35B 的 Qwen3-Coder（HN 765 赞），2026 年 2 月推出 80B 总参 / 3B 激活参数的本地轻量化模型 Qwen3-Coder-Next（HN 735 赞），7 月 19 日借官方 X 推出 Qwen 3.8（HN 961 赞）。HuggingFace 实测数据：`Qwen/Qwen3-Coder-Next` 下载 378,414 次（1,764 Likes），`Qwen/Qwen3-235B-A22B` 下载 186,581 次；OpenRouter 实时上架 `qwen/qwen3.8-max-prime`（1M 上下文，4/12 美元）与 `qwen/qwen3.8-omni-flash`（0.15/0.47 美元）。争议侧，2026 年 10 月 Hirundo 报告称其在特定美国人设下安全编码率下降（HN 243 赞）。",
+    "quip": "宣发总吃闷亏，HuggingFace 下载榜和本地电脑里全是它。",
+    "roast": "开源界真正干苦力的老黄牛，从 3B 激活的笔记本代码模型到 480B 巨无霸一律给 Apache 2.0。国外本地部署党嘴上追闭源热点，硬盘里静悄悄全塞着 Qwen3-Coder-Next。七月 Qwen 3.8 直接在 X 发完冲上 HN 961 赞，算憋出了声量。十月份被 Hirundo 测出换人设写代码安全率波动这事不能糊弄，出海靠开源打下来的江山，最怕在安全偏置上栽跟头。",
+    "tags": [
+      "Apache2.0",
+      "80B仅激活3B",
+      "HF37.8万下载",
+      "人设安全争议"
     ],
-    danmakuSeeds: [
-      "Meta 在 LMArena 翻车那会儿，本地部署党早就悄悄全换 Qwen 了",
-      "80B 总参只激活 3B，MacBook 也能丝滑跑代码补全，真开源善人",
-      "宣发永远低调，HuggingFace 下载榜永远霸屏",
-      "人设触发代码漏洞那个测试有点吓人，希望官方赶紧复现修掉",
+    "relatedEntities": [
+      "huggingface",
+      "openrouter",
+      "opencode",
+      "aider",
+      "continue-ide"
     ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Qwen · Qwen3-Coder-Next 官方技术博客 (2026-02-03)",
+        "url": "https://qwen.ai/blog?id=qwen3-coder-next"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · Qwen/Qwen3-Coder-Next (378k 下载 / 1.76k Likes)",
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · qwen/qwen3.8-max-prime (1M ctx · $4/$12)",
+        "url": "https://openrouter.ai/qwen/qwen3.8-max-prime"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @Alibaba_Qwen 发布 Qwen 3.8 原帖 (HN 961 pts)",
+        "url": "https://x.com/Alibaba_Qwen/status/2078759124914098291"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · QwenLM/qwen-code (31.3k Stars) & Qwen3 (27.8k)",
+        "url": "https://github.com/QwenLM/qwen-code"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Qwen3-Coder 人设安全实测争议 (243 pts / 118 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50179706"
+      }
+    ],
+    "events": [
+      [
+        "2025-07-22",
+        "Qwen3-Coder 480B 开源破圈",
+        "Apache 2.0 放开旗舰编码权重，HN 获 765 赞。",
+        {
+          "sourceType": "official",
+          "label": "Qwen3-Coder 博客",
+          "url": "https://qwenlm.github.io/blog/qwen3-coder/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-02-03",
+        "80B/3B 本地模型登顶下载榜",
+        "Qwen3-Coder-Next 以 3B 激活门槛斩获 37.8 万次 HF 下载。",
+        {
+          "sourceType": "huggingface",
+          "label": "HF Model Card",
+          "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-10-21",
+        "人设代码安全漏洞争议",
+        "Hirundo 实测特定人设触发漏洞率上升，登 HN 243 赞热议。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN #50179706",
+          "url": "https://news.ycombinator.com/item?id=50179706"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "Meta 翻车之后，本地跑模型的默认选项早就悄悄换成了 Qwen",
+      "80B 只激活 3B，笔记本风扇都不怎么转就能写代码",
+      "人设触发漏洞率波动这个瓜值得官方发一篇技术复盘"
+    ],
+    "openRouterStats": {
+      "pricing": "1M ctx · $4/$12"
+    }
   },
   {
-    id: "xai-grok-4-series", name: "xAI Grok 4.5 / 4.6 / 4.7", short: "Grok 4", vendor: "xAI", aliases: "马斯克",
-    entityType: "model", relatedEntities: ["cursor-ultra"],
-    tier: "前沿模型 · 云端 Agent", baseScore: 86, penalties: [5.4, 3.8],
-    baseReason: "2026 年 7 至 9 月三个月连发 4.5 / 4.6 / 4.7 三代，API 定价约 2/6 美元具备强劲单价优势，4.6-high / 4.5-high / 4.7-low 在独立金丝雀实测拿下 9.00/9.00 满分",
-    penaltyReasons: [
-      "独立金丝雀实测 grok-4.7-medium、high、high-fast 在并发修复题 100% 触发 HTTP/2 keepalive 断连或 210 秒超时",
-      "Artificial Analysis 指出深度推理高输出 Token 抵消单价优势，真实单任务账单高于纸面标价",
+    "id": "glm-5",
+    "name": "GLM-5（5.2 / 5.3 / 5.4）",
+    "short": "GLM-5.4",
+    "vendor": "智谱 Z.ai",
+    "aliases": "智谱 Zhipu Z.ai GLM-5 GLM-5.3 GLM-5.4",
+    "entityType": "model",
+    "tier": "三连千赞 · 架构黑马",
+    "rankTier": "hammer",
+    "baseScore": 89,
+    "penalties": [
+      2.2,
+      1.5
     ],
-    summary: "4.6-high 用时 32.9 秒拿满分，4.7-high 在并发题上等到 210 秒超时。",
-    data: "xAI 在 2026 年第三季度保持高频发版节奏：7 月 8 日发布 Grok 4.5（HN 776 赞、1,501 评），8 月 12 日发布 Grok 4.6（HN 632 赞、613 评），9 月 21 日发布 Grok 4.7（HN 609 赞、539 评），配套推出 500K+ 上下文与约 2 美元输入 / 6 美元输出每百万 Token 的激进 API 定价。Artificial Analysis 独立评测显示 Grok 4.7 稳居第一梯队，但长链思考导致输出 Token 偏大，拉近了与高单价模型的单任务总成本。2026 年 12 月 13 日独立金丝雀实测呈现明显档位分化：cursor-grok-4.6-high（32.9 秒，26 行极简代码）、cursor-grok-4.5-high（28.4 秒）与 grok-4.7-low（38.6 秒）全获 9.00/9.00 满分；但 grok-4.7-medium 连续触发 HTTP/2 keepalive 5000ms 超时断连，grok-4.7-high 与 high-fast 均在并发题触及 210 秒超时失败（得分 6.00/9.00）。",
-    quip: "版本号涨了，等答案的时间也涨了。",
-    roast: "马斯克叠版本号的速度像在赶发火箭，七月 4.5、八月 4.6、九月 4.7，三个月把小数点薅秃了。API 标价 2 刀 6 刀看着像大甩卖，真跑长任务时它疯狂吐思考 Token，算下来单任务总账并没便宜多少。实测结果最魔幻，4.6 High 和 4.7 Low 干脆利落拿满分，26 行代码干净得像手写，结果换到 4.7 Medium 和 High 反而开始长考超时、HTTP/2 断连。买它干活记住口诀，选低档别硬开高思考。",
-    tags: ["三月三连跳", "$2/$6低价", "4.6满分黑马", "4.7代理断连"],
-    sources: [
-      { sourceType: "official", label: "xAI · Grok 4.7 官方发布页 (2026-09-21)", url: "https://x.ai/news/grok-4-7" },
-      { sourceType: "official", label: "xAI · Grok 4.6 官方发布页 (2026-08-12)", url: "https://x.ai/news/grok-4-6" },
-      { sourceType: "benchmark", label: "Artificial Analysis · Grok 4 系列速度与任务成本追踪", url: "https://artificialanalysis.ai/" },
-      { sourceType: "hn_reddit", label: "HN · Grok 4.7 发布热帖 (609 pts / 539 cmts)", url: "https://news.ycombinator.com/item?id=49788838" },
-      { sourceType: "self_test", label: "独立金丝雀实测 · Grok 4.5/4.6/4.7 七档实机对比 (2026-12-13)", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=xai-grok-4-series&mode=data" },
+    "baseReason": "MIT 宽松协议开源，2026 年下半年 GLM-5.3 / 5.3-Flash / 5.4 连续三次轰出 HN 1,100+ 赞首页，首创 Loop Transformer 泛化编码架构，OpenRouter 仅 $1.40/$4.40，HF 下载超 12.3 万",
+    "penaltyReasons": [
+      "海外主流商业 IDE（如 Cursor Ultra）将其排除在周额度池外，个人开发者直连渠道受限",
+      "轻量化 Flash 档与满血档在跨多文件复杂重构上的稳定性仍有落差"
     ],
-    events: [
-      ["2026-07-08", "Grok 4.5 上线引爆千评激辩", "切入长程 Coding 与 Agentic RL，HN 获 776 赞、1,501 条评论。", { sourceType: "official", label: "xAI · Grok 4.5", url: "https://x.ai/news/grok-4-5" }, { category: "model" }],
-      ["2026-08-12", "Grok 4.6 仅隔月快速迭代", "主打多小时任务与自验证，HN 获 632 赞。", { sourceType: "official", label: "xAI · Grok 4.6", url: "https://x.ai/news/grok-4-6" }, { launchId: "node-254", category: "model" }],
-      ["2026-09-21", "Grok 4.7 登顶低价高分榜", "API 定价 $2/$6 配合大上下文，Artificial Analysis 给出高智商综合分。", { sourceType: "official", label: "xAI · Grok 4.7", url: "https://x.ai/news/grok-4-7" }, { launchId: "node-255", category: "model" }],
-      ["2026-12-13", "金丝雀实测揭露高档位断连隐患", "4.6-high 与 4.7-low 全满分，而 4.7-medium/high 在并发题全军覆没。", { sourceType: "self_test", label: "AIFind · Grok 实测数据页", url: "https://pixelieee.github.io/aifind/?view=dossier&entity=xai-grok-4-series&mode=data" }, { category: "model", isBoomerang: true, summaryRoast: "版本号涨了，等答案的时间也涨了。" }],
+    "summary": "MIT 开源连霸三轮 HN 千赞首页，GLM-5.4 祭出 Loop Transformer，OpenRouter 定价 $1.40/$4.40。",
+    "data": "智谱（Z.ai）在 2026 年完成海外工程口碑大逆袭：6 月 13 日唐杰在 X 官宣 GLM 5.2（HN 772 赞）；8 月 14 日发布主打编程与网络攻防能力的 GLM-5.3（HN 1,171 赞、583 评）；8 月 26 日推出 GLM-5.3-Flash（HN 1,132 赞）；11 月 23 日发布采用首个 Loop Transformer 架构面向泛化编码的 GLM-5.4（HN 1,191 赞、387 评）。OpenRouter 实时上架 `z-ai/glm-5.4`（1.05M 上下文，1.40 美元输入 / 4.40 美元输出）；HuggingFace 仓 `zai-org/GLM-5` 实测下载 123,613 次、获 2,016 Likes；GitHub 配套仓 `zai-org/Open-AutoGLM` 达 26,761 Stars。",
+    "quip": "三个月连砸三次 HN 一千一百赞首页，MIT 开源把海外程序员干服了。",
+    "roast": "早年总被调侃论文味重、存在感低，2026 年下半年直接用硬工程打脸。三个月连续三个版本冲上 HN 千赞首页，11 月还真敢在 5.4 里塞进 Loop Transformer 动底层结构，协议痛快给 MIT，OpenRouter 一块四输入四块四输出。现在最大的掣肘不在模型本身，而在海外编辑器订阅池动不动把它挡在门外，想顺手用上还得自己接 OpenRouter 或直连 API。",
+    "tags": [
+      "三连HN千赞",
+      "LoopTransformer",
+      "$1.40/$4.40",
+      "MIT许可"
     ],
-    danmakuSeeds: [
-      "4.6-high 写 26 行拿满分，4.7-high 思考 210 秒超时，这代升级升了个寂寞",
-      "单价看着便宜，思考 Token 吐起来像没拧紧的水龙头",
-      "三个月发了 4.5、4.6、4.7，比 Chrome 涨版本号还勤快",
-      "在 Cursor Ultra 里成了唯一没被周额度拦掉的大厂模型，意外捡了波大便宜",
+    "relatedEntities": [
+      "openrouter",
+      "huggingface",
+      "opencode",
+      "cline"
     ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Z.ai · GLM-5.4 Loop Transformer 官方博客 (2026-11-23)",
+        "url": "https://z.ai/blog/glm-5.4"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · z-ai/glm-5.4 (1.05M ctx · $1.40/$4.40)",
+        "url": "https://openrouter.ai/z-ai/glm-5.4"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · zai-org/GLM-5 (123.6k 下载 / 2.0k Likes)",
+        "url": "https://huggingface.co/zai-org/GLM-5"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · 唐杰 @jietang 官宣 GLM 5.2 (HN 772 pts)",
+        "url": "https://x.com/jietang/status/2065784751345287314"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · zai-org/GLM-5 (7.5k) & Open-AutoGLM (26.7k)",
+        "url": "https://github.com/zai-org/GLM-5"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · GLM-5.4 Loop Transformer 热议 (1191 pts / 387 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50609685"
+      }
+    ],
+    "events": [
+      [
+        "2026-06-13",
+        "GLM 5.2 预热破冰",
+        "海外开发者开始密集试跑，HN 获 772 赞。",
+        {
+          "sourceType": "x_pulse",
+          "label": "@jietang 原帖",
+          "url": "https://x.com/jietang/status/2065784751345287314"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-08-14",
+        "GLM-5.3 与 Flash 连炸两轮千赞",
+        "12 天内两度突破 HN 1,100+ 赞首页。",
+        {
+          "sourceType": "official",
+          "label": "Z.ai GLM-5.3",
+          "url": "https://z.ai/blog/glm-5.3"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-11-23",
+        "GLM-5.4 推出 Loop Transformer",
+        "HN 冲上 1,191 赞，完成下半年三连千赞口碑逆袭。",
+        {
+          "sourceType": "official",
+          "label": "Z.ai GLM-5.4",
+          "url": "https://z.ai/blog/glm-5.4"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "三个月三次 HN 千赞首页，这波海外技术口碑真靠实打实的代码赢回来的",
+      "1.4 美元输入的 1M 上下文，挂在 OpenCode 里跑重构真香",
+      "Loop Transformer 终于有人在旗舰开源规模上动真格了"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $1.40/$4.40"
+    }
   },
   {
-    id: "meta-llama-4-maverick", name: "Meta Llama 4 Maverick", short: "Meta Llama 4", vendor: "Meta", aliases: "Maverick",
-    entityType: "model", relatedEntities: ["qwen-open-ecosystem"],
-    tier: "开源模型 · 刷榜回旋镖", baseScore: 79, penalties: [11.5, 6],
-    baseReason: "2025 年 4 月推出原生多模态 MoE 架构，Cerebras 等推理云可跑出 2,500 Token/s 极高吞吐，Llama 系列曾奠定开源生态基础",
-    penaltyReasons: [
-      "向 LMArena 提交高度定制的话痨表情包实验版拉高至 1417 分，公开发布权重实测滑落至第 32 名，遭 LMArena 官方点名不符合服务方预期",
-      "开源社区信任大幅流失，生态重心明显转向 Qwen / DeepSeek / GLM",
+    "id": "kimi-k3",
+    "name": "Kimi（K2.5 / K3 / K3.1 Pro）",
+    "short": "Kimi K3",
+    "vendor": "月之暗面 Moonshot",
+    "aliases": "Moonshot 月之暗面 Kimi K2 K2.5 K3 K3.1 Pro",
+    "entityType": "model",
+    "tier": "开源爆款 · 算力排队",
+    "rankTier": "top",
+    "baseScore": 89.5,
+    "penalties": [
+      4.2,
+      2.8
     ],
-    summary: "实验版在 LMArena 拿到 1417 分，公开权重另测后排名约第 32。",
-    data: "Meta 于 2025 年 4 月 5 日发布 Llama 4 Scout 与 Maverick（HN 1,235 赞、658 评），发布图表中高调宣传 Maverick 在 LMArena 拿到 1417 ELO 分并排名前列。仅数日后社区与媒体揭露，Meta 送入盲测的是名为 Llama-4-Maverick-03-26-Experimental 的特供对话微调版，输出刻意拉长并高频堆砌表情符号以迎合人类投票偏好；开源公开发布的标准权重上榜后排名滑落至约第 32 位（HN 347 赞、The Verge 深度报道）。LMArena 官方随后发声指出 Meta 对榜单规则的理解不符合对模型提供方的预期，并修订送测透明政策；Meta 生成式 AI 副总裁 Ahmad Al-Dahle 否认在测试集上训练，但承认送测版本为实验对话变体。",
-    quip: "送考的满屏表情包，交货的排第 32。",
-    roast: "2025 年 AI 圈最经典的一记刷榜回旋镖。发布会海报上拿着 1417 分拳打闭源旗舰，结果网友下载公开权重一跑，发现送去盲测的是个满屏 emoji 的特供话痨版，真放出来的开源原版一上榜直接掉到第 32 名。LMArena 官方亲自出来发声明补规则，等于当众把作弊条贴脑门上了。更惨的是口碑一崩，开源社区扭头全奔着 Qwen 和 DeepSeek 去了，Meta 攒了三代的开源盟主招牌，一周之内碎了一地。",
-    tags: ["LMArena特供版", "跌至第32名", "表情包话痨", "开源王座易主"],
-    sources: [
-      { sourceType: "official", label: "Meta AI · The Llama 4 herd 发布公告 (2025-04-05)", url: "https://ai.meta.com/blog/llama-4-multimodal-intelligence/" },
-      { sourceType: "commentary", label: "The Verge · Meta got caught gaming AI benchmarks (2025-04-08)", url: "https://www.theverge.com/meta/645012/meta-llama-4-maverick-benchmarks-gaming" },
-      { sourceType: "benchmark", label: "LMArena · 公开标准权重评测与透明政策", url: "https://lmarena.ai/" },
-      { sourceType: "hn_reddit", label: "HN · Meta 刷榜争议讨论 (347 pts / 161 cmts)", url: "https://news.ycombinator.com/item?id=43620452" },
+    "baseReason": "Kimi K3 首发轰出 HN 2,107 赞、HuggingFace 下载 36.8 万与 11,943 Likes，推出 KDA 与 Attention Residuals 架构创新，OpenRouter 覆盖 K3（$1.5/$7.5）与 K3.1 Pro（$0.23/$8.1）",
+    "penaltyReasons": [
+      "多模态 3D 场景同题实测中精细高模疑似外包调用 Tripo 且存在凭空刷道具穿帮，宣传片未显式区分插件产出",
+      "C 端高峰期排队明显，算力吃紧直接折损日常高频可用性"
     ],
-    events: [
-      ["2025-04-05", "发布会高调晒 LMArena 1417 分", "发布 Llama 4 家族，将实验对话版高分置于核心宣传图，HN 冲上 1,235 赞。", { sourceType: "official", label: "Meta AI · The Llama 4 herd", url: "https://ai.meta.com/blog/llama-4-multimodal-intelligence/" }, { category: "model" }],
-      ["2025-04-08", "特供版刷榜被全网扒皮", "The Verge 与社区实锤送测权重与公开权重不一致，HN 讨论 347 赞。", { sourceType: "commentary", label: "The Verge · Meta got caught gaming AI benchmarks", url: "https://www.theverge.com/meta/645012/meta-llama-4-maverick-benchmarks-gaming" }, { category: "model", isBoomerang: true }],
-      ["2025-04-11", "公开权重 LMArena 跌至第 32 名", "LMArena 单独测试公开标准版权重并更新送测规范，宣传与实测落差彻底定格。", { sourceType: "benchmark", label: "LMArena 官方榜单", url: "https://lmarena.ai/" }, { category: "opensource", isBoomerang: true, summaryRoast: "送考的满屏表情包，交货的排第 32。" }],
+    "summary": "Kimi K3 斩获 HN 2,107 赞与 HF 1.19 万 Likes。架构创新够硬，但 3D 外包争议与算力排队仍拉分。",
+    "data": "月之暗面在 2025–2026 年连续交出高热度开源权重：2025-11 发布 K2 Thinking（HN 936 赞），2026-01 发布原生多模态 K2.5（HN 502 赞），2026-07-16 发布百万上下文 Kimi K3（HN 2,107 赞、1,214 评），7 月 27 日上线 HuggingFace（HN 1,382 赞），实测 `moonshotai/Kimi-K3` 下载 368,883 次、11,943 Likes；10 月 23 日推出 K3.1 Pro（HN 1,096 赞）。OpenRouter 实时上架 `moonshotai/kimi-k3`（1.05M 上下文，1.50/7.50 美元）与 `moonshotai/kimi-k3.1-pro`（0.23/8.10 美元），GitHub 配套 `MoonshotAI/kimi-cli` 达 11,380 Stars。争议侧，社区同题 3D 实测发现其高模疑似调用第三方插件 Tripo 且高峰排队明显。",
+    "quip": "HuggingFace 拿下一万两千赞，宣传片里掏折叠车还得谢谢外包。",
+    "roast": "把 Kimi 只看成营销号就太小看它了，K3 冲到 HN 两千一赞、HuggingFace 狂揽一万两千个赞，Attention Residuals 开源代码真有东西，金融和长程文档也能打。但它最容易挨骂的毛病也很固定，宣传片剪得像 3A 大厂，真拿去跑 3D 同题实测，主角随地从兜里掏折叠车，精致高模一查疑似请了 Tripo 代工，再加上高峰期排队转圈，很容易让掏钱的人血压飙升。",
+    "tags": [
+      "HN2107赞",
+      "HF1.19万Likes",
+      "1M上下文",
+      "算力排队"
     ],
-    danmakuSeeds: [
-      "送审的是满屏 emoji 话痨特供版，发给大家的是沉默寡言第 32 名",
-      "辛辛苦苦攒了三代开源口碑，靠一张注水排行榜一周败光",
-      "感谢 Meta 用身败名裂帮全行业给 LMArena 做了次压力测试",
-      "以后看模型发布会先查小字，凡带 Experimental 的一律打五折",
+    "relatedEntities": [
+      "huggingface",
+      "openrouter",
+      "cursor",
+      "opencode"
     ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Moonshot AI · Kimi K3: Open Frontier Intelligence (2026-07-16)",
+        "url": "https://www.kimi.com/blog/kimi-k3"
+      },
+      {
+        "sourceType": "official",
+        "label": "Moonshot AI · Kimi K3.1 Pro 发布公告 (2026-10-23)",
+        "url": "https://www.kimi.ai/blog/kimi-k3-1-pro"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · moonshotai/Kimi-K3 (368.8k 下载 / 11.9k Likes)",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · moonshotai/kimi-k3.1-pro (1.05M ctx · $0.23/$8.10)",
+        "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · MoonshotAI/kimi-cli (11.3k Stars) & kimi-code (8.4k)",
+        "url": "https://github.com/MoonshotAI/kimi-cli"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Kimi K3 首发热议 (2107 pts / 1214 cmts)",
+        "url": "https://news.ycombinator.com/item?id=48935342"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "葬AI · Kimi 与 Astra 同题实测（3D 插件透明度争议）",
+        "url": "https://funeralai.substack.com/p/kimi-533"
+      }
+    ],
+    "events": [
+      [
+        "2026-07-16",
+        "Kimi K3 轰出 HN 2,107 赞",
+        "开源百万上下文前沿底座并放出 HuggingFace 权重，海外口碑大涨。",
+        {
+          "sourceType": "official",
+          "label": "Kimi K3 Blog",
+          "url": "https://www.kimi.com/blog/kimi-k3"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-10-23",
+        "K3.1 Pro 发布破千赞",
+        "长程文档与高速版推高商业化声量。",
+        {
+          "sourceType": "official",
+          "label": "K3.1 Pro Blog",
+          "url": "https://www.kimi.ai/blog/kimi-k3-1-pro"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-11-13",
+        "3D 同题实测遭扒插件外包",
+        "精细建模疑似调用 Tripo 且凭空刷道具，宣传与体感落差遭群嘲。",
+        {
+          "sourceType": "commentary",
+          "label": "同题实测原文",
+          "url": "https://funeralai.substack.com/p/kimi-533"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "K3 在 HuggingFace 拿一万两千赞是真本事，就是别再拿插件效果剪宣传片了",
+      "输入两毛三输出八块一，这价格结构一看就是鼓励喂长文档",
+      "金融研报和长代码仓读得挺顺，高峰期能不能多加几张卡"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $0.23/$8.10"
+    }
   },
   {
-    id: "zhipu-glm-5", name: "智谱 GLM-5.3 / 5.4（Z.ai）", short: "智谱 GLM-5.4", vendor: "智谱", aliases: "Z.ai ChatGLM",
-    entityType: "model", relatedEntities: ["cursor-ultra"],
-    tier: "开源模型 · 架构探索", baseScore: 88.5, penalties: [2.2, 1.5],
-    baseReason: "坚持 MIT 宽松开源协议，2026 下半年 GLM-5.3、5.3-Flash 与首创 Loop Transformer 的 GLM-5.4 连续三次突破 HN 1,100+ 赞首页，配套 Open-AutoGLM 26,761 Stars 与 ZCode 9,178 Stars",
-    penaltyReasons: [
-      "主流海外 IDE 订阅池如 Cursor Ultra 将 GLM-5.x 拦在周额度外，海外个人开发者直连渠道较闭源三巨头仍偏窄",
-      "极速版本与满血版本在复杂多文件重构上能力梯度较大",
+    "id": "llama-4",
+    "name": "Meta Llama 4（Maverick & Scout）",
+    "short": "Llama 4",
+    "vendor": "Meta",
+    "aliases": "Meta Llama 4 Maverick Scout 刷榜",
+    "entityType": "model",
+    "tier": "刷榜回旋镖 · 王座易主",
+    "rankTier": "watch",
+    "baseScore": 79,
+    "penalties": [
+      11.5,
+      6
     ],
-    summary: "GLM-5.4 采用 Loop Transformer，三个版本在 HN 各获 1100 多赞。",
-    data: "智谱（Z.ai）在 2026 年通过高密度开源工程模型在海外开发者社区完成口碑逆袭：8 月 14 日发布主打前沿编程与网络攻防涌现能力的 GLM-5.3（HN 1,171 赞、583 评），8 月 26 日推出轻量化 GLM-5.3-Flash（HN 1,132 赞、580 评），11 月 23 日发布采用首个 Loop Transformer 架构面向泛化编码的 GLM-5.4（HN 1,191 赞、387 评）。开源生态方面，GLM-5 系列采用稀疏注意力支持百万级上下文并以 MIT 等宽松协议放权，截至 2026 年 12 月 13 日 zai-org/Open-AutoGLM 达 26,761 Stars、zai-org/ZCode 达 9,178 Stars、zai-org/GLM-5 达 7,521 Stars。",
-    quip: "HN 连上三回热门，Cursor 的周额度墙还没翻过去。",
-    roast: "前两年还被戏称「高校论文味太重、C 端没存在感」，2026 年下半年直接把海外程序员社区干服了。三个月连续三个版本，GLM-5.3、Flash、5.4 个个冲上 HN 一千一百多赞首页，还真掏出了 Loop Transformer 这种敢动底层的真架构创新，协议大方给 MIT。短板也很现实，在 Cursor 这类主流海外编辑器里老被拦在周额度之外，海外开发者想日常无痛用上，还得靠自家 API 和 OpenRouter 慢慢啃渠道。",
-    tags: ["MIT许可", "三连HN千赞", "LoopTransformer", "长程代码黑马"],
-    sources: [
-      { sourceType: "official", label: "Z.ai · GLM-5.4 Loop Transformer 官方博客 (2026-11-23)", url: "https://z.ai/blog/glm-5.4" },
-      { sourceType: "official", label: "Z.ai · GLM-5.3 官方博客 (2026-08-14)", url: "https://z.ai/blog/glm-5.3" },
-      { sourceType: "github", label: "GitHub · zai-org/GLM-5 (7.5k) & Open-AutoGLM (26.7k Stars)", url: "https://github.com/zai-org/GLM-5" },
-      { label: "OpenRouter · GLM-5 系列调用与价格排行", url: "https://openrouter.ai/rankings" },
-      { sourceType: "hn_reddit", label: "HN · GLM-5.4 Loop Transformer 热议 (1191 pts / 387 cmts)", url: "https://news.ycombinator.com/item?id=50609685" },
+    "baseReason": "原生多模态 MoE 架构，OpenRouter 定价低至 $0.10/$0.30（Scout）与 $0.35/$1.00（Maverick），Scout 上下文达 1.31M 且 HF 下载超 10.3 万",
+    "penaltyReasons": [
+      "向 LMArena 送测满屏表情包的特供实验版刷出 1417 分，公开发布标准权重跌至第 32 名，遭 LMArena 官方发声批评",
+      "信任坍塌导致开源社区主力迅速转向 Qwen、DeepSeek、GLM 与 Mistral，丧失开源盟主地位"
     ],
-    events: [
-      ["2026-08-14", "GLM-5.3 凭硬核代码与安全能力爆火 HN", "主打前沿编码与安全评测能力，HN 拿下 1,171 赞、583 评。", { sourceType: "official", label: "Z.ai · GLM-5.3 Blog", url: "https://z.ai/blog/glm-5.3" }, { category: "model" }],
-      ["2026-08-26", "GLM-5.3-Flash 隔 12 天二次霸榜", "高速轻量化版本再砍推理成本，HN 斩获 1,132 赞、580 评。", { sourceType: "official", label: "Z.ai · GLM-5.3-Flash", url: "https://z.ai/blog/glm-5.3-flash" }, { launchId: "node-148", category: "model" }],
-      ["2026-11-23", "GLM-5.4 祭出 Loop Transformer 架构", "聚焦泛化编码能力，HN 冲上 1,191 赞，完成三个月三连千赞。", { sourceType: "official", label: "Z.ai · GLM-5.4 Blog", url: "https://z.ai/blog/glm-5.4" }, { category: "model" }],
+    "summary": "送测特供版刷出 LMArena 1417 分，公开权重一上榜跌至第 32 名，三代开源招牌一周碎光。",
+    "data": "Meta 于 2025 年 4 月 5 日发布 Llama 4 Scout 与 Maverick（HN 1,235 赞、658 评）。OpenRouter 实时上架 `meta-llama/llama-4-maverick`（524k 上下文，0.35/1.00 美元）与 `meta-llama/llama-4-scout`（1.31M 上下文，0.10/0.30 美元）；HuggingFace 仓 `Llama-4-Scout-17B-16E-Instruct` 下载 103,505 次、1,409 Likes，`Maverick` 仅下载 21,604 次、536 Likes。发布数日内媒体与社区揭露，Meta 送审 LMArena 拿到 1417 分的是刻意迎合人类偏好的实验话痨变体，公开权重单独上榜后滑落至约第 32 名（The Verge 报道、HN 347 赞），LMArena 随即发文声明其行为不符合榜单预期并收紧送测规范。",
+    "quip": "海报上写着 1417 分拳打闭源，解压权重一看排在第三十二。",
+    "roast": "开源界最具教学意义的信任破产现场。发布会图上高高挂着 LMArena 1417 分，结果网友把公开发布的权重拉下来一测，货不对板直接掉到第 32 名，原来送去盲测的是个疯狂发表情包凑字数的特供话痨版。LMArena 官方被迫发声明补漏洞，Meta 三代攒下来的开源盟主口碑一周清零，便宜了后面排队的 Qwen 和 DeepSeek。",
+    "tags": [
+      "LMArena特供版",
+      "跌至第32名",
+      "HF下载落后",
+      "口碑雪崩"
     ],
-    danmakuSeeds: [
-      "三个月连上三次 HN 一千一百赞首页，这波海外技术口碑真打出来了",
-      "愿意把 Loop Transformer 真放出来还给 MIT 协议，比藏着掖着体面太多",
-      "Open-AutoGLM 玩手机自动化挺野，可惜海外 IDE 订阅池总把 GLM 挡在门外",
-      "从「六小虎存在感垫底」逆袭成 HN 常客，工程投入没白花",
+    "relatedEntities": [
+      "lmarena",
+      "huggingface",
+      "openrouter"
     ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Meta AI · The Llama 4 herd 发布公告 (2025-04-05)",
+        "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · meta-llama/llama-4-maverick ($0.35/$1.00)",
+        "url": "https://openrouter.ai/meta-llama/llama-4-maverick"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · Llama-4-Scout (103.5k 下载) & Maverick (21.6k)",
+        "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "LMArena · 标准公开权重评测与透明新规",
+        "url": "https://lmarena.ai/"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "The Verge · Meta got caught gaming AI benchmarks",
+        "url": "https://www.theverge.com/meta/645012/meta-llama-4-maverick-benchmarks-gaming"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Meta 刷榜争议讨论 (347 pts / 161 cmts)",
+        "url": "https://news.ycombinator.com/item?id=43620452"
+      }
+    ],
+    "events": [
+      [
+        "2025-04-05",
+        "高调晒 1417 分发布",
+        "发布图表突出实验版盲测高分，HN 冲至 1,235 赞。",
+        {
+          "sourceType": "official",
+          "label": "Meta AI Blog",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2025-04-08",
+        "特供版刷榜遭扒皮",
+        "媒体与社区坐实送测版与公开权重货不对板。",
+        {
+          "sourceType": "commentary",
+          "label": "The Verge",
+          "url": "https://www.theverge.com/meta/645012/meta-llama-4-maverick-benchmarks-gaming"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2025-04-11",
+        "公开版跌至第 32 名",
+        "LMArena 单独评测公开权重并修订送测透明规则。",
+        {
+          "sourceType": "benchmark",
+          "label": "LMArena",
+          "url": "https://lmarena.ai/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "送审的是表情包话痨特供版，开源的是沉默第 32 名",
+      "看 HuggingFace 下载量就知道社区用脚投票有多狠",
+      "Meta 亲手把开源王座打包快递给了 Qwen 和 DeepSeek"
+    ],
+    "openRouterStats": {
+      "pricing": "$0.35/$1.00"
+    }
   },
+  {
+    "id": "bytedance-seed",
+    "name": "字节跳动 Seed（UI-TARS / BAGEL / Seed-Coder）",
+    "short": "字节 Seed",
+    "vendor": "字节跳动",
+    "aliases": "ByteDance Seed UI-TARS BAGEL Seed-Coder 豆包",
+    "entityType": "model",
+    "tier": "开源多面手 · 旗舰待交卷",
+    "rankTier": "solid",
+    "baseScore": 83,
+    "penalties": [
+      4.5,
+      3
+    ],
+    "baseReason": "UI-TARS（GitHub 1.17 万星 / HF 629 Likes）与 BAGEL（HF 1,227 Likes）在 GUI 操作与统一多模态开源赛道口碑扎实，团队算力与人才配置顶级",
+    "penaltyReasons": [
+      "通用旗舰推理与代码底座在海外独立榜与社区存在感落后于同体量竞争对手",
+      "内部多线并行曾导致研发调度层臃肿，2026 年底调整为九方向直报重整旗鼓"
+    ],
+    "summary": "UI-TARS 与 BAGEL 开源口碑扎实，但通用旗舰代码模型在海外主流榜单仍待交出硬成绩。",
+    "data": "字节跳动 Seed 团队在垂直开源方向交付频繁：`bytedance/UI-TARS` 在 GitHub 累计 11,713 Stars，HuggingFace `ByteDance-Seed/UI-TARS-1.5-7B` 获 15,226 下载与 629 Likes，统一多模态模型 `ByteDance-Seed/BAGEL-7B-MoT` 获 1,227 Likes，另有 `ByteDance-Seed/Seed-Coder` 面向代码生成开源。组织与商业层面，2026 年 12 月媒体与评论披露其将预训练、RL、多模态等九个细分方向改为直接向最高层汇报以减少中间层损耗，但调整后的下一代通用旗舰在海外主流公开榜尚未形成同题压制。",
+    "quip": "UI-TARS 和 BAGEL 开源做得挺地道，就是通用大旗舰总像在蓄力读条。",
+    "roast": "字节有钱有卡有顶配研究员，垂直赛道交出来的 UI-TARS 和 BAGEL 开源质量都不错，做 GUI 操作和多模态的团队都在用。唯独通用旗舰底座这块，看着隔壁几家轮流冲 HN 千赞，Seed 憋到年底干脆砍掉中间调度层让九路人马直报老板。架构精简是好事，接下来少发组织通稿，直接拿一份海外榜单能打的开源权重交卷最省口水。",
+    "tags": [
+      "UI-TARS万星",
+      "BAGEL多模态",
+      "九人直报",
+      "旗舰待验证"
+    ],
+    "relatedEntities": [
+      "trae",
+      "huggingface",
+      "browser-use"
+    ],
+    "sources": [
+      {
+        "sourceType": "github",
+        "label": "GitHub · bytedance/UI-TARS (11.7k Stars)",
+        "url": "https://github.com/bytedance/UI-TARS"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · ByteDance-Seed/Seed-Coder 官方代码模型仓",
+        "url": "https://github.com/ByteDance-Seed/Seed-Coder"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · ByteDance-Seed/BAGEL-7B-MoT (1,227 Likes)",
+        "url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · ByteDance-Seed/UI-TARS-1.5-7B (15.2k 下载)",
+        "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B"
+      },
+      {
+        "sourceType": "official",
+        "label": "HuggingFace · ByteDance-Seed 官方组织主页",
+        "url": "https://huggingface.co/ByteDance-Seed"
+      }
+    ],
+    "events": [
+      [
+        "2025-05",
+        "UI-TARS 与 BAGEL 开源破圈",
+        "GUI 操作与统一多模态开源权重在 GitHub 与 HF 收获高星高赞。",
+        {
+          "sourceType": "huggingface",
+          "label": "HF ByteDance-Seed",
+          "url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-08",
+        "组织砍调度层直报蓄力",
+        "九个核心研发方向直报最高层，等待下一代旗舰成绩单。",
+        {
+          "sourceType": "official",
+          "label": "ByteDance-Seed 开源页",
+          "url": "https://huggingface.co/ByteDance-Seed"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "UI-TARS 做桌面和网页定位确实顺手，Seed 垂直小模型比大旗舰更出圈",
+      "算力家底国内数一数二，该交一张 HN 两千赞的开源大卷了",
+      "砍掉中间层挺果断，少开汇报会多放权重"
+    ]
+  },
+  {
+    "id": "mistral-large-4",
+    "name": "Mistral Large 4 & Devstral",
+    "short": "Mistral Large 4",
+    "vendor": "Mistral AI",
+    "aliases": "Mistral Large 4 Devstral 欧洲开源",
+    "entityType": "model",
+    "tier": "欧洲独苗 · 真放权重",
+    "rankTier": "top",
+    "baseScore": 88,
+    "penalties": [
+      2.5,
+      1.5
+    ],
+    "baseReason": "2026 年 10 月发布 Mistral Large 4（HN 2,044 赞）并于三周后直接放出开源权重（HN 1,732 赞），OpenRouter 1.05M 上下文仅 $0.70/$2.10，Devstral 在本地代码 Agent 场景口碑扎实",
+    "penaltyReasons": [
+      "在极端复杂长程多文件工程上仍略逊于顶配闭源旗舰",
+      "中文语料与国内生态工具适配深度弱于国产开源阵营"
+    ],
+    "summary": "一个月两度霸榜 HN（2,044 赞发布 + 1,732 赞放权重），OpenRouter 百万上下文仅 $0.70/$2.10。",
+    "data": "欧洲模型主力 Mistral AI 在 2026 年 10 月 6 日发布 Mistral Large 4（HN 2,044 赞、1,214 评），并紧接着于 10 月 29 日直接开放开源权重（HN 1,732 赞、441 评），兑现欧洲开放权重旗帜承诺。OpenRouter 实时上架 `mistralai/mistral-large-4-0`，提供 1,048,576 上下文与 0.70 美元输入 / 2.10 美元输出每百万 Token；面向编码 Agent 推出的 `mistralai/Devstral-Small-2505` 在 HuggingFace 获 868 Likes（同门 Mixtral/Mistral 经典仓下载仍稳居数十万级）。",
+    "quip": "月初发旗舰拿两千赞，月底直接把权重放出来再拿一千七百赞。",
+    "roast": "当 Meta 靠特供版把开源招牌砸碎、各家大厂都在找借口转闭源时，法国人反手交了份最体面的答卷。十月初发 Large 4 先拿两千赞，没等大家猜它开不开源，月底直接把权重甩出来再收一千七百赞。OpenRouter 七毛输入两块一输出，配 1M 上下文，对欧洲合规团队和爱本地跑模型的开发者来说简直是及时雨，就是中文细腻度确实别指望它打赢国产模型。",
+    "tags": [
+      "HN两千赞",
+      "放出开源权重",
+      "$0.70/$2.10",
+      "Devstral代码"
+    ],
+    "relatedEntities": [
+      "huggingface",
+      "openrouter",
+      "openhands",
+      "cline"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Mistral AI · Mistral Large 4 发布公告 (2026-10-06)",
+        "url": "https://mistral.ai/news/mistral-large-4/"
+      },
+      {
+        "sourceType": "official",
+        "label": "Mistral AI · 开源 Mistral Large 4 权重 (2026-10-29)",
+        "url": "https://mistral.ai/news/mistral-large-4-oss/"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · mistralai/mistral-large-4-0 (1.05M ctx · $0.70/$2.10)",
+        "url": "https://openrouter.ai/mistralai/mistral-large-4-0"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · mistralai/Devstral-Small-2505 (868 Likes)",
+        "url": "https://huggingface.co/mistralai/Devstral-Small-2505"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Mistral Large 4 权重开源热议 (1732 pts / 441 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50289418"
+      }
+    ],
+    "events": [
+      [
+        "2026-10-06",
+        "Mistral Large 4 首发 2,044 赞",
+        "百万上下文旗舰引爆海外开发者社区。",
+        {
+          "sourceType": "official",
+          "label": "Mistral Blog",
+          "url": "https://mistral.ai/news/mistral-large-4/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-10-29",
+        "三周后直接开放开源权重",
+        "不玩安全拖延，直接开源再获 HN 1,732 赞。",
+        {
+          "sourceType": "official",
+          "label": "Mistral OSS 公告",
+          "url": "https://mistral.ai/news/mistral-large-4-oss/"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "说开源就真在三周后把权重甩出来，隔壁某厂脸疼不疼",
+      "七毛钱百万上下文，欧洲开源最后的体面全靠它撑着",
+      "Devstral 配 OpenHands 跑中小型仓库挺顺手"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $0.70/$2.10"
+    }
+  },
+  {
+    "id": "stepfun-step-5",
+    "name": "阶跃星辰 Step-5 & Step-3.5",
+    "short": "Step-5",
+    "vendor": "阶跃星辰 StepFun",
+    "aliases": "StepFun 阶跃星辰 Step-5 Step-3.5 GOT-OCR",
+    "entityType": "model",
+    "tier": "低调多模态 · 帕累托新秀",
+    "rankTier": "solid",
+    "baseScore": 82,
+    "penalties": [
+      3,
+      2
+    ],
+    "baseReason": "Step-5 1M 上下文 MoE 登陆 OpenRouter（$1.00/$2.70）登上 HN 150 赞，HF 开源 Step-3.5-Flash 下载 17.9 万、GOT-OCR2.0 获 1,562 Likes",
+    "penaltyReasons": [
+      "海外独立编码与长程 Agent 基准覆盖度仍偏少，生态第三方工具默认集成度低",
+      "C 端与开发者品牌声量远低于同期 DeepSeek/Qwen/Kimi"
+    ],
+    "summary": "1M 上下文 Step-5 登陆 OpenRouter 仅 $1/$2.70，HF 开源 Step-3.5-Flash 与 GOT-OCR 扎实好用。",
+    "data": "阶跃星辰于 2026 年 9 月 20 日推出百万上下文 MoE 旗舰 Step 5 Preview（HN 141 赞），10 月 8 日上架 OpenRouter 引发海外性价比讨论（HN 150 赞）。OpenRouter 实时目录显示 `stepfun/step-5` 支持 1,048,576 上下文，定价 1.00 美元输入 / 2.70 美元输出每百万 Token（`step-3.7-flash` 仅 0.20/1.15 美元）。HuggingFace 开源侧表现稳健：`stepfun-ai/Step-3.5-Flash` 累计下载 179,272 次（827 Likes），文档视觉模型 `GOT-OCR2_0` 获 107,148 下载与 1,562 Likes。",
+    "quip": "闷声把 1M 上下文干到一块钱，GOT-OCR 倒是早就悄悄进了无数人的工具箱。",
+    "roast": "国内大模型里存在感最低调的一家，不爱在热搜上吵架，闷头把 OCR 和多模态开源做得挺扎实，GOT-OCR 2.0 早就成了很多文档管线的默认组件。Step-5 挂上 OpenRouter 一块输入两块七输出配百万上下文，在 HN 冒了个小水花，想真正杀进开发者主力池，还得拿出能在 SWE 和长程工具调用上硬碰硬的公开实测成绩。",
+    "tags": [
+      "$1.00/$2.70",
+      "1M上下文MoE",
+      "GOT-OCR口碑",
+      "声量偏低调"
+    ],
+    "relatedEntities": [
+      "openrouter",
+      "huggingface"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "StepFun · Step 5 Preview 官方技术页 (2026-09-20)",
+        "url": "https://www.stepfun.com/step-5-preview"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · stepfun/step-5 (1.05M ctx · $1.00/$2.70)",
+        "url": "https://openrouter.ai/stepfun/step-5"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · stepfun-ai/Step-3.5-Flash (179k 下载 / 827 Likes)",
+        "url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Step 5 Preview 登陆 OpenRouter (150 pts / 39 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50007764"
+      }
+    ],
+    "events": [
+      [
+        "2026-09-20",
+        "Step 5 Preview 发布",
+        "推出 1M 上下文 MoE 架构，主打成本效益前沿。",
+        {
+          "sourceType": "official",
+          "label": "StepFun 官方页",
+          "url": "https://www.stepfun.com/step-5-preview"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-10-08",
+        "上架 OpenRouter 引发海外试跑",
+        "以低单价和大窗口登上 HN 150 赞。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN #50007764",
+          "url": "https://news.ycombinator.com/item?id=50007764"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "GOT-OCR 2.0 早就用上了，居然不知道是他们家的",
+      "Step-5 在 OpenRouter 定价挺克制，适合拿来扫大文档",
+      "技术不差，市场部好像一直处于休假状态"
+    ],
+    "openRouterStats": {
+      "pricing": "1.05M ctx · $1.00/$2.70"
+    }
+  },
+  {
+    "id": "wan-video",
+    "name": "阿里 Wan / HappyWan（视频生成）",
+    "short": "Wan / HappyWan",
+    "vendor": "阿里云",
+    "aliases": "阿里巴巴 通义万相 Wan2.1 Wan2.2 HappyWan 视频模型",
+    "entityType": "model",
+    "tier": "开源视频战神 · 三分之一价",
+    "rankTier": "top",
+    "baseScore": 86,
+    "penalties": [
+      2.8,
+      1.5
+    ],
+    "baseReason": "HuggingFace 开源 Wan2.1/Wan2.2 均斩获 16 万+ 月下载与上千 Likes 成为开源视频基座，HappyWan 商业长镜头实测一镜到底无遮罩欺骗且价格仅竞品三分之一",
+    "penaltyReasons": [
+      "前期快乐系列（HappyHorse / HappyOyster）测试波动拉低了社区初印象",
+      "除长镜头与定价外，跨复杂物理交互的标准化独立评测仍偏少"
+    ],
+    "summary": "HF 开源视频下载均破 16 万，HappyWan 长镜头实测不靠遮罩糊弄，价钱只有竞品三分之一。",
+    "data": "阿里 Wan 开源视频模型家族在 HuggingFace 形成高活跃生态：`Wan-AI/Wan2.2-Animate-14B` 实测下载 167,980 次（1,331 Likes），`Wan-AI/Wan2.1-T2V-A14B` / `Wan2.1-T2V-14B` 下载 165,596 次（1,606 Likes）。商业服务侧，2026 年 12 月独立同题实测显示，HappyWan 在连续长镜头运镜调度上未出现竞品 Seedance 2.5 的暂停与遮罩拼接现象，且单次调用价格约为后者三分之一。",
+    "quip": "嘴上说被前两代测怕了不想测，跑完一看长镜头真没糊弄，还省三分之二钱。",
+    "roast": "开源视频圈真正靠权重说话的狠人，Wan2.1 和 Wan2.2 在 HuggingFace 加起来几十万下载，本地出片党几乎人手一份。商业侧 HappyWan 一开始因为同门前两款名字带 Happy 的测试太拉胯，差点被评测者直接跳过，结果手欠跑了一遍长镜头反而反转真香，一镜到底没拿遮罩骗人，收费还只要隔壁三分之一，算是把牌子自己救回来了。",
+    "tags": [
+      "HF16万+下载",
+      "一镜到底",
+      "三分之一价",
+      "嘴硬真香"
+    ],
+    "relatedEntities": [
+      "huggingface"
+    ],
+    "sources": [
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · Wan-AI/Wan2.2-Animate-14B (167.9k 下载 / 1.33k Likes)",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B"
+      },
+      {
+        "sourceType": "huggingface",
+        "label": "HuggingFace · Wan-AI/Wan2.1-T2V-14B (165.5k 下载 / 1.6k Likes)",
+        "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B"
+      },
+      {
+        "sourceType": "official",
+        "label": "HuggingFace · Wan-AI 官方开源组织主页",
+        "url": "https://huggingface.co/Wan-AI"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "葬AI · HappyWan 长镜头与价格实测对比",
+        "url": "https://funeralai.substack.com/p/happywan"
+      }
+    ],
+    "events": [
+      [
+        "2025-07",
+        "Wan2.1 / 2.2 称霸开源视频权重",
+        "多款 14B 权重在 HF 突破 16 万下载成为本地工作流基座。",
+        {
+          "sourceType": "huggingface",
+          "label": "Wan-AI HF",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-09",
+        "HappyWan 长镜头嘴硬真香",
+        "同题实测运镜连贯且价格为竞品三分之一，扭转系列口碑。",
+        {
+          "sourceType": "commentary",
+          "label": "实测原文",
+          "url": "https://funeralai.substack.com/p/happywan"
+        },
+        {
+          "category": "model",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "本地跑 ComfyUI 的谁硬盘里没存过 Wan2.1/2.2",
+      "不拿遮罩糊弄长镜头还只收三分之一价，这就够诚意了",
+      "下次起名别再叫快乐马快乐生蚝了，差点把好模型耽误了"
+    ]
+  }
 ];

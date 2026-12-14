@@ -158,18 +158,21 @@ body { color: var(--ink); background: var(--theme-page); }
 .af-router { color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
 .af-panel .af-router { padding: 8px; background: var(--wash); border-radius: 5px; gap: 9px; }
 .af-self-test { border-top: 3px solid var(--green); }
+.af-self-test-list { display: grid; gap: 14px; }
+.af-self-test-item + .af-self-test-item { border-top: 1px solid var(--rule); padding-top: 14px; }
 .af-self-test time { color: var(--sub); font: 13px var(--mono); }
-.af-self-test dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px,100%),1fr)); gap: 8px; margin: 12px 0; }
-.af-self-test dl div { border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+.af-self-test dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr)); gap: 8px; margin: 10px 0; }
+.af-self-test dl div { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; background: var(--wash); }
 .af-self-test dt, .af-self-test dd, .af-self-test p { font-size: 13px; color: var(--sub); margin: 0; }
-.af-self-test dd:first-of-type { font: bold 22px var(--mono); color: var(--ink); margin: 5px 0; }
+.af-self-test dt { font-weight: 700; color: var(--green); }
+.af-self-test dd:first-of-type { font: 700 14px/1.45 var(--mono); color: var(--ink); margin: 4px 0 0; overflow-wrap: anywhere; }
 .af-self-test p { margin-top: 6px; }
 @media (max-width: 760px) {
   .af-focus-tools .af-quick-search { width: 100%; }
   .af-tracks button { font-size: 12px; padding: 5px 6px; }
-  .af-self-test dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .af-self-test dl div { padding: 8px; }
-  .af-self-test dd:first-of-type { font-size: 17px; }
+  .af-self-test dl { grid-template-columns: minmax(0,1fr); }
+  .af-self-test dl div { padding: 8px 10px; }
+  .af-self-test dd:first-of-type { font-size: 13px; }
 }
 
 .af-grid, .af-reactions { grid-template-columns: repeat(4,minmax(0,1fr)); }

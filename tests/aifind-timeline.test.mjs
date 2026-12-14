@@ -65,11 +65,11 @@ test("explicit entity and event types take priority without relabeling linked so
 });
 
 test("the stream retains all flagship reports and exactly one launch per node, not editorial audit dates", () => {
-  assert.equal(events.length, 362);
+  assert.equal(events.length, 389);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   const reports = events.filter(event => !event.entity.node);
-  assert.equal(reports.length, 70);
-  assert.equal(new Set(reports.map(event => event.entityId)).size, 24);
+  assert.equal(reports.length, 97);
+  assert.equal(new Set(reports.map(event => event.entityId)).size, 44);
   for (const e of flagships) {
     const own = reports.filter(event => event.entityId === e.id);
     assert.equal(own.length, e.events.length, e.id);
@@ -103,7 +103,7 @@ test("default key frames and full chronological order leave the original stream 
   const all = filterTimelineEvents(events, full);
   assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }), [...all].reverse());
   assert.deepEqual(events.map(event => event.date), dates);
-  assert.equal(all.length, 356);
+  assert.equal(all.length, 389);
   for (const report of events.filter(event => event.launchId)) {
     const launch = events.find(event => event.entityId === report.launchId);
     assert.equal(launch.date, report.date);
@@ -111,9 +111,9 @@ test("default key frames and full chronological order leave the original stream 
   }
   assert.ok(filterTimelineEvents(events, { ...full, sourceType: "official" }).some(e => e.entityId === "node-224"));
   const keyFrames = filterTimelineEvents(events);
-  assert.equal(keyFrames.length, 101);
-  assert.equal(keyFrames[0].date, "2026-12-13");
-  assert.ok(keyFrames.some(event => event.entityId === "xiaomi-mimo" && event.date === "2026-12-12"));
+  assert.equal(keyFrames.length, 129);
+  assert.equal(keyFrames[0].date, "2026-12-14");
+  assert.ok(keyFrames.some(event => event.entityId === "mimo-v2-6" && event.date === "2026-12-12"));
   assert.deepEqual(keyFrames, all.filter(event => event.isMilestone));
   assert.deepEqual(filterTimelineEvents(events, { ...full, category: "milestone" }), keyFrames);
 });
@@ -130,9 +130,9 @@ test("categories, vendors, evidence and keywords compose against the event, not 
     assert.ok(selected.length && selected.every(event => event.category === category));
   }
   assert.deepEqual(filterTimelineEvents(events, { category: "boomerang" }), events.filter(event => event.isBoomerang));
-  const filters = { category: "opensource", vendor: "MiniMax", sourceType: "x_pulse", query: "mim 改为" };
+  const filters = { vendor: "MiniMax", sourceType: "x_pulse", query: "开源" };
   assert.deepEqual(filterTimelineEvents(events, filters).map(event => event.date), ["2026-12-13"]);
-  assert.deepEqual(filterTimelineEvents(events, { ...filters, sourceType: "benchmark" }), []);
+  assert.deepEqual(filterTimelineEvents(events, { ...filters, sourceType: "huggingface" }), []);
   assert.ok(!filterTimelineEvents(events, { category: "opensource" }).some(event => event.entityId === "gpt-6-3-astra"));
   assert.equal(events.find(event => event.title === "OpenCode").sourceType, "github");
   assert.notEqual(events.find(event => event.title === "OpenCode").vendor, "GitHub");

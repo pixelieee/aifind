@@ -2,18 +2,20 @@ import facts from "../../nodeEditorialFacts.json" with { type: "json" };
 import nodes from "../../nodes.json" with { type: "json" };
 import { getNodeResearch } from "../../nodeSources.js";
 import { getVerdictTier } from "../../verdicts.js";
-import { models, m4, ride, wan } from "./models.js";
+import { models } from "./models.js";
 import { harnesses } from "./harnesses.js";
 import { ides } from "./ides.js";
 import { infra } from "./infra.js";
 import { inferSourceType, canonicalSourceType } from "./sources.js";
-import { validateSelfTest, SELF_TESTS } from "./selfTests.js";
+import { validateSelfTests, SELF_TESTS } from "./selfTests.js";
 import { inferVerdictTrack } from "./ranking.js";
+import { DUEL_PRESETS, TIER_RANKINGS } from "./tiers.js";
 
 export { bills } from "./models.js";
 export { ENTITY_TYPES, SOURCE_TYPES, inferSourceType, matchesSourceType } from "./sources.js";
-export { SELF_TESTS, validateSelfTest } from "./selfTests.js";
+export { SELF_TESTS, validateSelfTest, validateSelfTests } from "./selfTests.js";
 export { inferVerdictTrack, buildTierRankingEntries } from "./ranking.js";
+export { DUEL_PRESETS, TIER_RANKINGS } from "./tiers.js";
 
 export const AI_SLOP_BLACKLIST = /综上(?:所述)|值得(?:注意的是|深思)|归根(?:结底)|(?:先说结论|核心是|现实是|问题在于)\s*[:：]|不[是][^。！？\n]*而[是]|与其[说][^。！？\n]*不如[说]|赋[能]|生态[闭]环|颠覆[性]突破|太[炸]裂了|建议[收]藏|闭眼[冲]/u;
 
@@ -36,8 +38,8 @@ function evidenceType(type, fallback, selfTest) {
 }
 
 function hydrateFlagship(item) {
-  const card = SELF_TESTS[item.id];
-  const selfTest = validateSelfTest(card) ? card : null;
+  const selfTests = validateSelfTests(SELF_TESTS[item.id]);
+  const selfTest = selfTests[0] ?? null;
   const sources = item.sources.map(source => typedSource(source, selfTest)).filter(Boolean);
   const events = [];
   for (const [date, title, text, source, meta] of item.events) {
@@ -48,7 +50,7 @@ function hydrateFlagship(item) {
   }
   return {
     summary: item.data, signals: [], tag: item.tier, ...item,
-    score: computeDeterministicScore(item), selfTest,
+    score: computeDeterministicScore(item), selfTest, selfTests,
     sourceType: evidenceType(item.sourceType, sources[0]?.sourceType, selfTest),
     sourceTypes: [...new Set(sources.map(source => source.sourceType))], sources, events,
   };
@@ -98,19 +100,31 @@ const vendorRules = [
   [/mimo|xiaomi|小米/i, "小米"], [/devin|cognition|windsurf/i, "Cognition"],
   [/opencode/i, "OpenCode"], [/browser[- ]?use/i, "Browser Use"],
   [/perplexity/i, "Perplexity"], [/\bmcp\b|model context protocol/i, "MCP"],
+  [/mistral/i, "Mistral"], [/stepfun|阶跃/i, "阶跃星辰"], [/zed/i, "Zed"],
+  [/cline/i, "Cline"], [/roo/i, "Roo Code"], [/aider/i, "Aider"],
+  [/continue/i, "Continue"], [/hermes|nous/i, "Nous"], [/^pi\b/i, "Pi"],
+  [/openhands/i, "OpenHands"], [/swe-agent/i, "SWE-agent"], [/pure agent/i, "Pure Agent"],
+  [/openrouter/i, "OpenRouter"], [/huggingface/i, "HuggingFace"], [/vercel|v0/i, "Vercel"],
+  [/lmarena/i, "LMArena"],
 ];
 
 function vendorFor(name, source) {
   return vendorRules.find(([pattern]) => pattern.test(name))?.[1]
-    ?? vendorRules.find(([pattern]) => pattern.test(source.label))?.[1] ?? "其他";
+    ?? vendorRules.find(([pattern]) => pattern.test(source?.label || ""))?.[1] ?? "其他";
 }
 
-const vendors = [...flagships.map(entity => entity.vendor ?? vendorFor(entity.name, entity.sources[0])),
+function normalizeVendor(entity) {
+  const probe = `${entity.vendor ?? ""} ${entity.name ?? ""}`;
+  const matched = vendorRules.find(([pattern]) => pattern.test(probe))?.[1];
+  return matched ?? entity.vendor ?? vendorFor(entity.name, entity.sources?.[0]);
+}
+
+const vendors = [...flagships.map(normalizeVendor),
   ...nodes.map(node => vendorFor(node.title, getNodeResearch(node)))];
 const vendorCounts = new Map();
 for (const vendor of vendors) vendorCounts.set(vendor, (vendorCounts.get(vendor) ?? 0) + 1);
 export const TIMELINE_VENDORS = ["全部", ...[...vendorCounts.entries()]
-  .filter(([vendor, count]) => vendor !== "其他" && (count > 1 || flagships.some(e => e.vendor === vendor)))
+  .filter(([vendor, count]) => vendor !== "其他" && (count > 1 || flagships.some(e => normalizeVendor(e) === vendor)))
   .sort((left, right) => right[1] - left[1]).map(([vendor]) => vendor)];
 
 function nodeCategory(node, source) {
@@ -134,7 +148,7 @@ export function buildTimelineEvents(entities) {
         date, year: date.slice(0, 4), ym: date.includes("–") ? date.slice(0, 4) : date.slice(0, 7),
         title: node ? entity.name : title, launchId: meta.launchId,
         summaryData: node ? entity.data : text, summaryRoast: meta.summaryRoast ?? (node || entity.events.length === 1 ? entity.quip : text),
-        category, vendor: entity.vendor ?? vendorFor(entity.name, source),
+        category, vendor: node ? vendorFor(entity.name, source) : normalizeVendor(entity),
         isMilestone: !node || ["夯", "顶级"].includes(entity.tier), isBoomerang,
         sourceType: meta.sourceType ?? entity.sourceType ?? inferSourceType(source), source,
       };
@@ -165,36 +179,31 @@ export function filterTimelineEvents(events, {
   return newestFirst ? visible : visible.reverse();
 }
 
-export const presets = [
-  ["claude-code-harness", "codex-cli"],
-  ["deepseek-v4", "qwen-open-ecosystem"],
-  ["cursor-ultra", "opencode-byok-wave"],
-  ["kimi-3-1-pro", "minimax-m4"],
-];
+export const presets = DUEL_PRESETS.map(entry => [entry.a, entry.b]);
 
 export const headlines = [
   { id: "minimax-m4", title: "MiniMax M4 26 天三重反转：民办 Seed → ICU 健美王 → 一周暂停开源", dates: ["11-17", "12-04", "12-13"] },
   { id: "gemini-4", title: "Gemini 4 两个月连发三款模型，Argon 与 Neon 均破千赞", dates: ["09-30", "11-12", "11-18"] },
-  { id: "claude-code-harness", title: "Anthropic Claude Code 封堵第三方壳连环回旋镖", dates: ["01-15", "02-19", "03-19", "04-21"] },
-  { id: "meta-llama-4-maverick", title: "Meta Llama 4 LMArena 特供版刷榜跌至第 32 名", dates: ["04-05", "04-08", "04-11"] },
-  { id: "perplexity-stealth-crawl", title: "Perplexity 隐身爬虫被 Cloudflare 实锤挂名", dates: ["08-04", "08-05"] },
-  { id: "cursor-ultra", title: "Cursor $200 Ultra 31 模型探活 27 个被拦截", dates: ["06-17", "07-04", "12-13"] },
+  { id: "claude-code", title: "Anthropic Claude Code 封堵第三方壳连环回旋镖", dates: ["01-15", "02-19", "03-19", "04-21"] },
+  { id: "llama-4", title: "Meta Llama 4 LMArena 特供版刷榜跌至第 32 名", dates: ["04-05", "04-08", "04-11"] },
+  { id: "perplexity", title: "Perplexity 隐身爬虫被 Cloudflare 实锤挂名", dates: ["08-04", "08-05"] },
+  { id: "cursor", title: "Cursor $200 Ultra 31 模型探活 27 个被拦截", dates: ["06-17", "07-04", "12-13"] },
 ];
 
 const featuredSeeds = [
-  ["cursor-ultra", 2], ["claude-code-harness", 1], ["codex-cli", 1],
-  ["deepseek-v4", 1], ["google-antigravity", 0], ["xiaomi-mimo", 0], ["qwen-open-ecosystem", 1],
-  ["xai-grok-4-series", 0], ["opencode-byok-wave", 3], ["browser-use-agent", 0],
+  ["cursor", 0], ["claude-code", 0], ["gpt-6-3-astra", 0],
+  ["deepseek-v4", 0], ["gemini-4", 0], ["mimo-v2-6", 0], ["qwen-3", 0],
+  ["grok-4", 0], ["opencode", 0], ["browser-use", 0],
 ];
 export const comments = [
   ...featuredSeeds.map(([id, index]) => {
     const entity = flagships.find(e => e.id === id);
     return [entity.danmakuSeeds[index], "?view=dossier&entity=" + id];
   }),
-  ["合着你是月之暗面，真干活的躲月之明面去了。", ride.url],
+  ["合着你是月之暗面，真干活的躲月之明面去了。", "https://funeralai.substack.com/p/kimi-533"],
   ["Minimax王朝了", "https://x.com/cryptoxiao/status/2131321378725105685"],
-  ["但我还是去测了下，结果发现并非路边。", wan.url],
-  ["首先，我需要向闫俊杰阁下道歉。", m4.url],
+  ["但我还是去测了下，结果发现并非路边。", "https://funeralai.substack.com/p/happywan"],
+  ["首先，我需要向闫俊杰阁下道歉。", "https://funeralai.substack.com/p/minimax-c10"],
 ];
 
 export const scoreLabel = entity => entity.score?.toFixed(1) ?? entity.tier;

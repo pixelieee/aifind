@@ -14,14 +14,19 @@ function Reactions({ id }) {
   </section>;
 }
 
-function SelfTestCard({ card }) {
+function SelfTestSection({ cards }) {
+  if (!cards?.length) return null;
   return <section className="af-self-test af-panel af-paper">
-    <h2>自家实测 · 量化证据卡</h2>
-    <div><b>{card.testName}</b> <time dateTime={card.date}>{card.date}</time></div>
-    <p>{card.sampleAndEnv}</p>
-    <dl>{card.metrics.map(({ label, value, detail }) =>
-      <div key={label}><dt>{label}</dt><dd>{value}</dd>{detail && <dd>{detail}</dd>}</div>)}</dl>
-    <p><b>复现说明　</b>{card.reproNote}</p>
+    <h2>自家实测 · 量化证据卡 <small>{cards.length} 组客观实测 · 脱敏可复现</small></h2>
+    <div className="af-self-test-list">{cards.map((card, idx) => (
+      <article className="af-self-test-item" key={card.testName + idx}>
+        <div><b>{card.testName}</b> <time dateTime={card.date}>{card.date}</time></div>
+        <p>{card.sampleAndEnv}</p>
+        <dl>{card.metrics.map(({ label, value, detail }) =>
+          <div key={label + value}><dt>{label}</dt><dd>{value}</dd>{detail && <dd>{detail}</dd>}</div>)}</dl>
+        <p><b>复现口径　</b>{card.reproNote}</p>
+      </article>
+    ))}</div>
   </section>;
 }
 
@@ -65,7 +70,7 @@ export function AifindDossierView({ entity: e, entities, byId, mode, dossier, du
       <div className="af-actions"><button onClick={() => duel(e.id)}><Sword /> 拉它对线</button><button className="af-solid" onClick={() => share(e.id)}><Camera /> 9:16 出图</button></div>
       <RelatedEntities entity={e} byId={byId} dossier={dossier} />
     </header>
-    {e.selfTest && <SelfTestCard card={e.selfTest} />}
+    {e.selfTests?.length > 0 && <SelfTestSection cards={e.selfTests} />}
     <div className="af-split">
       {e.node ? <section className="af-panel af-paper">
         <h2>全量图鉴 · {e.node.date}</h2>

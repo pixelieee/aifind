@@ -5,7 +5,7 @@ import { AI_SLOP_BLACKLIST, flagships, presets, buildDuelPair } from "../src/aif
 
 const root = new URL("../src/aifind/", import.meta.url);
 const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile());
-const internal = /内部流程|工作树|验收门禁|待上线|占位文案|系统提示词|提示词模板|开发阶段|机器人生成|\bbot\b|任务指令|测试账号|API[_ -]?KEY|Bearer\s+[\w.-]+/i;
+const internal = /内部流程|工作树|验收门禁|待上线|占位文案|系统提示词|提示词模板|开发阶段|机器人生成|(?<!\.)\bbot\b|任务指令|测试账号|API[_ -]?KEY|Bearer\s+[\w.-]+/i;
 
 test("scan all feature sources for canned language and internal copy", () => {
   assert.ok(files.some(f => f.name === "aifindData.js"));
@@ -19,11 +19,11 @@ test("scan all feature sources for canned language and internal copy", () => {
 
 test("review paragraphs stay within one dash and contain no process notes", () => {
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => flagships.find(e => e.id === id))));
-  assert.equal(flagships.length, 24);
+  assert.equal(flagships.length, 44);
   const paragraphs = flagships.flatMap(e => [
     e.data, e.roast, e.summary, e.quip, ...e.tags, ...(e.danmakuSeeds ?? []),
-    ...(e.selfTest ? [e.selfTest.testName, e.selfTest.sampleAndEnv, e.selfTest.reproNote,
-      ...e.selfTest.metrics.flatMap(m => [m.label, String(m.value), ...(m.detail ? [m.detail] : [])])] : []),
+    ...(e.selfTests ?? []).flatMap(card => [card.testName, card.sampleAndEnv, card.reproNote,
+      ...card.metrics.flatMap(m => [m.label, String(m.value), ...(m.detail ? [m.detail] : [])])]),
     ...e.events.flatMap(([, title, text, , meta]) => [title, text, meta.summaryRoast ?? text]),
   ]).concat(pairs.flatMap(pair => [pair.data, pair.roast]));
   for (const text of paragraphs) {

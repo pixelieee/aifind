@@ -3,25 +3,25 @@ import { ArrowRight, ArrowUUpLeft, Camera, CaretLeft, CaretRight, ChartLineUp, F
 import { comments, flagships, headlines, presets, scoreLabel, searchEntities } from "./aifindData.js";
 import { EntityPill, Logo, OpenRouterStats, RelatedEntities, SourceBadge, SourceChips, TrackTabs } from "./shared.jsx";
 
-const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4", "xiaomi-mimo", "claude-code-harness", "minimax-m4"];
+const orbits = ["gpt-6-3-astra", "gemini-4", "deepseek-v4", "mimo-v2-6", "claude-code", "minimax-m4"];
 const lists = [
   ["本周最挨骂", Fire, [
-    ["meta-llama-4-maverick", "Meta Llama 4 Maverick", "跌至第 32 名", "特供版翻车"],
-    ["cognition-devin", "Cognition Devin", "实测 3/20", "实习生月薪 500 刀"],
-    ["perplexity-stealth-crawl", "Perplexity", "隐身爬虫", "被站长点名"],
+    ["llama-4", "Meta Llama 4 Maverick", "跌至第 32 名", "特供版翻车"],
+    ["devin", "Cognition Devin", "实测 3/20", "实习生月薪 500 刀"],
+    ["perplexity", "Perplexity", "隐身爬虫", "被站长点名"],
   ]],
   ["本周真复活", ChartLineUp, [
-    ["codex-cli", "Codex CLI", "五档满分", "21 行交卷"],
+    ["codex-cli", "Codex CLI", "97.85% 缓存", "21 行交卷"],
     ["gemini-4", "Google Gemini 4", "三连 HN 热榜", "元素周期表刷屏"],
-    ["xiaomi-mimo", "小米 MiMo / MiMiMo", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
+    ["mimo-v2-6", "小米 MiMo-V2.6", "仅增 0.74% 参数", "循环 MoE 翻倍提分"],
   ]],
   ["回旋镖大赏", ArrowUUpLeft, [
-    ["claude-code-harness", "Claude Code", "封壳连环反转", "封完又松口"],
+    ["claude-code", "Claude Code", "封壳连环反转", "封完又松口"],
     ["minimax-m4", "MiniMax M4", "一周暂停开源", "干杯后变脸"],
-    ["cursor-ultra", "Cursor Ultra", "27 模型周额度墙", "200 刀碰壁"],
+    ["cursor", "Cursor", "27 模型周额度墙", "200 刀碰壁"],
   ]],
 ];
-const prompts = ["查 Gemini 4 或小米 MiMo，看一手实锤", "输入 Claude Code vs Codex，比一比", "查 MiniMax M4，22 块跑赢了谁？"];
+const prompts = ["查 GPT-6.3 Astra、Gemini 4 或小米 MiMo，看一手实锤", "输入 Claude Code vs Codex CLI，同赛道对线", "查 MiniMax M4，22 块跑赢了谁？"];
 
 function Search({ entities, dossier, duel }) {
   const [query, setQuery] = useState("");
@@ -51,8 +51,8 @@ function Search({ entities, dossier, duel }) {
     </form>
     <div className="af-hot"><b><Fire weight="fill" /> 热搜</b>
       <button onClick={() => dossier("gemini-4")}>Gemini 4</button>
-      <button onClick={() => dossier("xiaomi-mimo")}>小米 MiMiMo</button>
-      <button onClick={() => duel(...presets[0])}>Claude Code vs Codex</button>
+      <button onClick={() => dossier("mimo-v2-6")}>小米 MiMiMo</button>
+      <button onClick={() => duel("codex-cli", "claude-code")}>Codex CLI vs Claude Code</button>
       <button onClick={() => dossier("minimax-m4")}>M4 暂停开源</button>
     </div>
   </div>;

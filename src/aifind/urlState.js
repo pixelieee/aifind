@@ -3,15 +3,32 @@ import { presets } from "./aifindData.js";
 export const views = { aifind: "发现广场", timeline: "时间线", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴" };
 
 const legacyIds = new Map([
-  ["anthropic", "claude-code-harness"],
+  ["anthropic", "claude-code"],
+  ["claude-code-harness", "claude-code"],
   ["chatgpt-6-astra", "gpt-6-3-astra"],
   ["openai-codex-astra", "gpt-6-3-astra"],
   ["google-gemini-antigravity", "gemini-4"],
+  ["google-antigravity", "antigravity"],
   ["deepseek-v4-harness", "deepseek-v4"],
-  ["bytedance-trae-seed", "trae-ide"],
-  ["cognition-devin-windsurf", "cognition-devin"],
-  ["qwen-3-8-max", "qwen-open-ecosystem"],
-  ["bytedance-seed", "doubao-seed"],
+  ["qwen-3-8-max", "qwen-3"],
+  ["qwen-open-ecosystem", "qwen-3"],
+  ["bytedance-trae-seed", "trae"],
+  ["trae-ide", "trae"],
+  ["doubao-seed", "bytedance-seed"],
+  ["cognition-devin-windsurf", "devin"],
+  ["cognition-devin", "devin"],
+  ["windsurf-ide", "windsurf"],
+  ["cursor-ultra", "cursor"],
+  ["opencode-byok-wave", "opencode"],
+  ["xai-grok-4-series", "grok-4"],
+  ["meta-llama-4-maverick", "llama-4"],
+  ["zhipu-glm-5", "glm-5"],
+  ["kimi-3-1-pro", "kimi-k3"],
+  ["xiaomi-mimo", "mimo-v2-6"],
+  ["happywan", "wan-video"],
+  ["mcp-protocol-ecosystem", "mcp"],
+  ["perplexity-stealth-crawl", "perplexity"],
+  ["browser-use-agent", "browser-use"],
 ]);
 const resolveId = id => legacyIds.get(id) ?? id;
 
