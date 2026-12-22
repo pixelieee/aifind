@@ -19,6 +19,7 @@ import {
   Fire,
   Sword,
   FlowArrow,
+  TreeStructure,
   GithubLogo,
   ListBullets,
   MagnifyingGlass,
@@ -51,6 +52,7 @@ import { verdicts } from "./verdicts.js";
 
 import { buildAllAifindEntities, buildTierRankingEntries, matchesSourceType, presets } from "./aifind/aifindData.js";
 import { SourceBadge, SourceFilter } from "./aifind/shared.jsx";
+import { GenealogyTree } from "./GenealogyTree.jsx";
 import { AifindTimelineView } from "./aifind/AifindTimelineView.jsx";
 import { views, decodeRoute, encodeRoute } from "./aifind/urlState.js";
 import { AifindHomeView } from "./aifind/AifindHomeView.jsx";
@@ -61,7 +63,7 @@ import { AifindShareModal } from "./aifind/AifindShareModal.jsx";
 const entities = buildAllAifindEntities(nodes, verdicts);
 const ranking = buildTierRankingEntries(entities);
 const byId = new Map(entities.map(e => [e.id, e]));
-const mobileTabs = [["aifind", "发现", Compass], ["timeline", "时间线", CalendarDots], ["pk", "PK", Sword], ["verdict", "夯拉", Fire], ["index", "图鉴", ListBullets]];
+const mobileTabs = [["aifind", "发现", Compass], ["timeline", "时间线", CalendarDots], ["tree", "演进树", TreeStructure], ["pk", "PK", Sword], ["verdict", "夯拉", Fire], ["index", "图鉴", ListBullets]];
 const HAMMER_COUNT = verdicts.filter((entry) => entry.tier === "hammer").length;
 
 function readUrlState() {
@@ -890,14 +892,14 @@ export function App() {
           {Object.entries(views).map(([key, label]) => <button key={key} aria-current={viewMode === key ? "page" : undefined} onClick={() => setViewMode(key)}>{label}</button>)}
         </nav>
         <div className="header-actions">
-          <div className="af-mode">{["data", "roast"].map(key =>
+          {viewMode !== "tree" && <div className="af-mode">{["data", "roast"].map(key =>
             <button key={key} aria-pressed={mode === key} onClick={() => setRoute({ ...route, mode: key })}>
               <span>{key === "data" ? "冷峻实测" : "毒舌锐评"}</span><b>{key === "data" ? "数据" : "毒舌"}</b>
-            </button>)}</div>
+            </button>)}</div>}
           <button type="button" className="theme-toggle" role="switch" aria-checked={theme === "dark"} aria-label="深色主题" title={theme === "dark" ? "切换为浅色主题" : "切换为深色主题"} onClick={themeStore.toggle}>
             {theme === "dark" ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           </button>
-          <button className="af-solid" onClick={shareCurrent}><Camera size={17} /> 9:16 出图</button>
+          {viewMode !== "tree" && <button className="af-solid" onClick={shareCurrent}><Camera size={17} /> 9:16 出图</button>}
         </div>
       </header>
       <nav className="af-bottom" aria-label="底部导航">
@@ -908,6 +910,8 @@ export function App() {
         <AifindHomeView {...features} rankingCount={ranking.length} focusTypes={focusTypes} setFocusTypes={setFocusTypes} />
       ) : viewMode === "timeline" ? (
         <AifindTimelineView entities={entities} dossier={dossier} mode={mode} mobile={isMobileTimeline} openPanorama={() => navigate("panorama")} />
+      ) : viewMode === "tree" ? (
+        <GenealogyTree onSelectRepoNode={node => dossier(node.id)} />
       ) : viewMode === "dossier" ? (
         <AifindDossierView key={entity} {...features} />
       ) : viewMode === "pk" ? (

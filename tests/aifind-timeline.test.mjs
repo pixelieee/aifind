@@ -153,11 +153,11 @@ test("categories, vendors, evidence and keywords compose against the event, not 
   assert.ok(entities.find(e => e.id === "node-001").sourceTypes.length > 1);
 });
 
-test("mobile navigation has five direct tabs including timeline and verdict", () => {
+test("mobile navigation has six direct tabs including timeline, tree and verdict", () => {
   const app = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
   const tabs = app.match(/const mobileTabs = (.*?);/s)[1];
   assert.deepEqual([...tabs.matchAll(/\["(\w+)", "([^"]+)"/g)].map(match => match.slice(1)), [
-    ["aifind", "发现"], ["timeline", "时间线"], ["pk", "PK"], ["verdict", "夯拉"], ["index", "图鉴"],
+    ["aifind", "发现"], ["timeline", "时间线"], ["tree", "演进树"], ["pk", "PK"], ["verdict", "夯拉"], ["index", "图鉴"],
   ]);
   assert.match(app, /viewMode === "timeline" \? \(\s*<AifindTimelineView/);
 });

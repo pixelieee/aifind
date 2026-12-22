@@ -13,7 +13,7 @@ test("view and selected node are addressable through the URL", () => {
   assert.equal(decodeRoute("?view=nope", ids).view, "aifind");
   assert.equal(decodeRoute("?node=node-001", ids).view, "index");
   assert.deepEqual(Object.entries(views), [
-    ["aifind", "发现广场"], ["timeline", "时间线"], ["dossier", "实体档案"],
+    ["aifind", "发现广场"], ["timeline", "时间线"], ["tree", "演进树"], ["dossier", "实体档案"],
     ["pk", "PK 对线"], ["verdict", "从夯到拉"], ["index", "全量图鉴"],
   ]);
   for (const view of [...Object.keys(views), "panorama"]) {
