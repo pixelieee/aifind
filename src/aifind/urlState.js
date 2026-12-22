@@ -1,6 +1,6 @@
 import { presets } from "./aifindData.js";
 
-export const views = { aifind: "发现广场", timeline: "时间线", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴" };
+export const views = { aifind: "发现广场", timeline: "时间线", tree: "演进树", dossier: "实体档案", pk: "PK 对线", verdict: "从夯到拉", index: "全量图鉴" };
 
 const legacyIds = new Map([
   ["anthropic", "claude-code"],
@@ -49,6 +49,9 @@ export function decodeRoute(search, byId) {
 
 export function encodeRoute({ view, entity, mode, pk, nodeId }, search = "") {
   const params = new URLSearchParams(search);
+  if (view !== "tree") {
+    for (const key of ["at", "autoplay", "play"]) params.delete(key);
+  }
   params.set("view", view);
   params.set("mode", mode);
   params.set("entity", entity);
