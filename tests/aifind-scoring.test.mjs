@@ -20,8 +20,9 @@ test("deduct once then round to tenths and clamp", () => {
 });
 
 test("every flagship score is reproducible regardless of commentary", () => {
-  assert.equal(flagships.length, 45);
+  assert.equal(flagships.length, 47);
   for (const [id, expected] of [
+    ["claude-5-6", 85.5], ["commontraces", 79.5],
     ["deepseek-v4-1-flash-1214", 88.5], ["gpt-6-3-astra", 89.4], ["gemini-4", 88], ["mimo-v2-6", 84.2], ["deepseek-v4", 88],
     ["codex-cli", 89.3], ["claude-code", 81.5], ["cursor", 78.4], ["mcp", 79.6],
   ]) {
@@ -34,9 +35,9 @@ test("every flagship score is reproducible regardless of commentary", () => {
   }
 });
 
-test("337 unique identities retain every node, verdict, rebuttal and research link", () => {
-  assert.equal(entities.length, 337);
-  assert.equal(byId.size, 337);
+test("339 unique identities retain every node, verdict, rebuttal and research link", () => {
+  assert.equal(entities.length, 339);
+  assert.equal(byId.size, 339);
   assert.equal(entities.filter(e => e.verdict).length, 81);
   for (const node of nodes) {
     const e = byId.get(node.id);
@@ -60,6 +61,10 @@ test("337 unique identities retain every node, verdict, rebuttal and research li
   assert.ok(swarm.sources.some(s => s.url.includes("kimi-k2-5")), "preserves supplemental research.references");
   assert.equal(searchEntities(entities, "DeepSeek 1214")[0]?.id, "deepseek-v4-1-flash-1214");
   assert.equal(searchEntities(entities, "DS 1214")[0]?.id, "deepseek-v4-1-flash-1214");
+  for (const query of ["Opus 5.6", "Sonnet 5.6", "Claude 5.6"]) {
+    assert.equal(searchEntities(entities, query)[0]?.id, "claude-5-6");
+  }
+  assert.equal(searchEntities(entities, "commontraces.org")[0]?.id, "commontraces");
   const appSrc = readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
   assert.match(appSrc, /mobileTabs = \[[^\n]*"timeline"[^\n]*"verdict"/, "mobile bottom tabs keep timeline and verdict board reachable");
   assert.match(appSrc, /new URL\(nextUrl, window\.location\.href\)\.href !== window\.location\.href/, "navigate deduplicates identical URLs");
@@ -75,13 +80,14 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
     assert.equal(pair.delta, reverse.delta);
     if (b.node) assert.equal(pair.delta, null);
   }
-  assert.equal(presets.length, 10);
+  assert.equal(presets.length, 11);
   for (const [aId, bId] of presets) {
     assert.equal(byId.get(aId).entityType, byId.get(bId).entityType, `${aId} vs ${bId} share track`);
   }
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => byId.get(id))));
-  assert.deepEqual(pairs.map(p => p.delta), [3.9, 5.5, 1.4, 2.9, 2.3, 2.8, 7.8, 1.3, 4.1, 7.9]);
+  assert.deepEqual(pairs.map(p => p.delta), [3, 3.9, 5.5, 1.4, 2.9, 2.3, 2.8, 7.8, 1.3, 4.1, 7.9]);
   assert.deepEqual(pairs.map(p => p.winner.id), [
+    "deepseek-v4-1-flash-1214",
     "deepseek-v4-1-flash-1214", "deepseek-v4-1-flash-1214", "gpt-6-3-astra", "gpt-6-3-astra", "deepseek-v4", "glm-5",
     "codex-cli", "pi-agent", "zed-ai", "openrouter",
   ]);

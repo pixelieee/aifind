@@ -2,6 +2,147 @@ export const bills = [["MiniMax M4", 22], ["GPT-6.2 Astra", 93], ["Claude Fable 
 
 export const models = [
   {
+    "id": "claude-5-6",
+    "name": "Claude（Opus 5.6 / Sonnet 5.6）",
+    "short": "Claude 5.6",
+    "vendor": "Anthropic",
+    "aliases": "Anthropic Claude Opus 5.6 Sonnet 5.6 Claude Duet 3D Builds 过度拒答 分词器 数论误杀 Opus5.6 Sonnet5.6",
+    "entityType": "model",
+    "tier": "加量不加价 · 护栏误杀王",
+    "rankTier": "hammer",
+    "baseScore": 93,
+    "penalties": [
+      4.5,
+      3
+    ],
+    "baseReason": "2026-12-21 同步发布 Opus 5.6 与 Sonnet 5.6，均支持 1M 上下文，每百万 Token 输入与输出价分别为 $4/$20、$2/$10，与 5.5 持平。Sonnet 5.6 成为免费版默认模型。",
+    "penaltyReasons": [
+      "四类护栏覆盖部分常规开发与数学研究，用户报告写分词器遭拒、询问算术几何被转到旧模型。",
+      "Opus 5.6 限制外部大模型预训练研究，Anthropic 自用研究模型适用不同规则，开发者质疑这种差别待遇。"
+    ],
+    "summary": "1M 上下文，Opus 与 Sonnet 维持 $4/$20、$2/$10。首日有用户写分词器遭拒，数学家问算术几何被转到 5.5。",
+    "data": "2026 年 12 月 21 日，Anthropic 同步发布 Claude Opus 5.6 与 Sonnet 5.6。两款模型均支持 100 万 Token 上下文，单价与 5.5 持平。Sonnet 5.6 成为免费版默认模型。两款模型还接入了 Claude Duet，支持 3D Builds。12 月 21 日至次年 1 月 3 日，符合条件的付费方案最高可享双倍额度。官方公告列出生物、网络安全、大模型预训练研究和密码学四类护栏，并承认可能误伤正常工作。Opus 5.6 的预训练分类器明确涵盖分词器，转到 Opus 5.5 时会提示用户。发布当天，用户分享了写分词器遭拒的对话，数学家 Daniel Litt 也报告问算术几何时被转到 5.5。Simon Willison 引述 Anthropic 联合创始人 Sam McCandlish 的解释，公司担心外部团队借助模型发现能大幅节省算力的算法，但自用研究模型没有同样的限制。围绕这项政策，Jonathan Li 提议通过 CommonTraces 以 CC0 共享脱敏后的编码轨迹，帮助开源模型获得真实多轮样本。",
+    "quip": "免费版用上了 5.6，写分词器却有人吃了闭门羹，问算术几何还被转回 5.5。",
+    "roast": "免费版升了，假期额度翻了，连价格都没涨。结果写个分词器被拒的帖子在 HN 拿了上千分，数学家 Daniel Litt 问算术几何，接话的也变成了 5.5。最让开发者窝火的是，外面研究预训练要踩刹车，厂里自己的研究模型却没这道限制。Jonathan Li 算了另一笔账，照常用订阅干活，把能公开的编码轨迹脱敏、复核后捐给开源社区。",
+    "tags": [
+      "$4/$20持平",
+      "写分词器被拦",
+      "算术几何降级5.5",
+      "护栏误杀回旋镖"
+    ],
+    "relatedEntities": [
+      "claude-fable-opus",
+      "claude-code",
+      "openrouter",
+      "cursor",
+      "commontraces"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "Anthropic · Introducing Claude Opus 5.6 and Sonnet 5.6 (2026-12-21)",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · anthropic/claude-opus-5.6 (1M ctx · $4/$20)",
+        "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+      },
+      {
+        "sourceType": "openrouter",
+        "label": "OpenRouter · anthropic/claude-sonnet-5.6 (1M ctx · $2/$10)",
+        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · 写分词器遭拒的公开对话（首日破千分）",
+        "url": "https://news.ycombinator.com/item?id=50999227"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @littmath 实测算术几何问题被 Opus 5.6 直接降级回 5.5",
+        "url": "https://x.com/littmath/status/2135122318204526837"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "Simon Willison · Claude 5.6 实测与预训练限制",
+        "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · 开放编码轨迹倡议",
+        "url": "https://news.ycombinator.com/item?id=50997088"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Opus 5.6 与 Sonnet 5.6 发布讨论",
+        "url": "https://news.ycombinator.com/item?id=50995718"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · 数论和代数几何研究受限讨论",
+        "url": "https://news.ycombinator.com/item?id=50999499"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Simon Willison 评测讨论",
+        "url": "https://news.ycombinator.com/item?id=50999634"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-21",
+        "Opus/Sonnet 5.6 持平价发布",
+        "1M 上下文维持 $4/$20 与 $2/$10，Sonnet 5.6 成为免费版默认模型。符合条件的付费用户假期额度最高翻倍。",
+        {
+          "sourceType": "official",
+          "label": "Anthropic 官方公告",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-21",
+        "写分词器遭拒，算术几何提问被转到 5.5",
+        "写分词器遭拒的对话在 HN 获得上千分，数学家 Daniel Litt 也报告询问算术几何时被转到 Opus 5.5。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN · 写分词器遭拒的公开对话",
+          "url": "https://news.ycombinator.com/item?id=50999227"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-21",
+        "CC0 共享轨迹倡议引发讨论",
+        "Jonathan Li 提议保留订阅，把可公开的编码轨迹脱敏后以 CC0 共享，让开源模型也能学到真实的多轮操作。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN · 开放编码轨迹倡议",
+          "url": "https://news.ycombinator.com/item?id=50997088"
+        },
+        {
+          "category": "opensource",
+          "isBoomerang": true
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "花钱买 Opus 5.6 写个分词器被拦，问算术几何秒变 5.5，这护栏比老师还严",
+      "最损的反制是别退订，拿你家模型干活再把脱敏轨迹按 CC0 捐给开源社区",
+      "外部用户聊预训练就可能降级，内部研究模型却没这道限制"
+    ],
+    "openRouterStats": {
+      "pricing": "Opus $4/$20 · Sonnet $2/$10 (1M ctx)"
+    }
+  },
+  {
     "id": "deepseek-v4-1-flash-1214",
     "name": "DeepSeek-V4.1-Flash-1214",
     "short": "DS V4.1 Flash 1214",
@@ -775,6 +916,7 @@ export const models = [
       "生态封控争议"
     ],
     "relatedEntities": [
+      "claude-5-6",
       "claude-code",
       "openrouter",
       "cursor",

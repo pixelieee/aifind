@@ -243,6 +243,8 @@ export const harnesses = [
       "首轮33k开销"
     ],
     "relatedEntities": [
+      "claude-5-6",
+      "commontraces",
       "claude-fable-opus",
       "deepseek-v4-1-flash-1214",
       "opencode",

@@ -1,5 +1,23 @@
 export const TIER_RANKINGS = [
   {
+    "entityId": "claude-5-6",
+    "name": "Claude（Opus 5.6 / Sonnet 5.6）",
+    "short": "Claude 5.6",
+    "track": "model",
+    "tier": "hammer",
+    "tierLabel": "夯",
+    "score": 85.5,
+    "oneLiner": "免费版用上了 5.6，写分词器却有人吃了闭门羹，问算术几何还被转回 5.5。",
+    "opposition": "护栏覆盖部分日常开发和纯数学研究，内外研究模型的限制差异也引发争议。",
+    "evidence": "两款模型均支持 1M 上下文且价格持平。首日写分词器遭拒的帖子在 HN 破千分，算术几何提问被转到 5.5。",
+    "hasSelfTest": false,
+    "source": {
+      "sourceType": "official",
+      "label": "Anthropic · Introducing Claude Opus 5.6 and Sonnet 5.6 (2026-12-21)",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    }
+  },
+  {
     "entityId": "deepseek-v4-1-flash-1214",
     "name": "DeepSeek-V4.1-Flash-1214",
     "short": "DS V4.1 Flash 1214",
@@ -684,6 +702,24 @@ export const TIER_RANKINGS = [
     }
   },
   {
+    "entityId": "commontraces",
+    "name": "CommonTraces（CC0 共享轨迹池）",
+    "short": "CommonTraces",
+    "track": "infra",
+    "tier": "top",
+    "tierLabel": "顶级",
+    "score": 79.5,
+    "oneLiner": "别光嘴上喊退订，把脱敏干活轨迹按 CC0 捐出来喂大开源模型更狠。",
+    "opposition": "项目仍在起步，数据规模、去重质量与自动脱敏覆盖率都有待检验。",
+    "evidence": "提供本地密钥脱敏 CLI 和匿名发布选项，以 CC0 开放真实编码 Agent 交互轨迹。倡议文与站点于 2026-12-21 在 HN 引发讨论。",
+    "hasSelfTest": false,
+    "source": {
+      "sourceType": "official",
+      "label": "CommonTraces · commontraces.org 官方网站 (CC0)",
+      "url": "https://commontraces.org/"
+    }
+  },
+  {
     "entityId": "mcp",
     "name": "MCP 协议生态（Model Context Protocol）",
     "short": "MCP 协议",
@@ -812,6 +848,12 @@ export const TIER_RANKINGS = [
 ];
 
 export const DUEL_PRESETS = [
+  {
+    "a": "claude-5-6",
+    "b": "deepseek-v4-1-flash-1214",
+    "track": "model",
+    "title": "Claude 5.6 vs DS-V4.1-Flash-1214：四刀护栏误杀王对阵一毛五 MIT 开源"
+  },
   {
     "a": "deepseek-v4-1-flash-1214",
     "b": "minimax-m4",
