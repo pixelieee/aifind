@@ -6,29 +6,32 @@ export const models = [
     "name": "Claude（Opus 5.6 / Sonnet 5.6）",
     "short": "Claude 5.6",
     "vendor": "Anthropic",
-    "aliases": "Anthropic Claude Opus 5.6 Sonnet 5.6 Claude Duet 3D Builds 过度拒答 分词器 数论误杀 Opus5.6 Sonnet5.6",
+    "aliases": "Anthropic Claude Opus 5.6 Sonnet 5.6 Claude Duet 3D Builds 过度拒答 分词器 数论误杀 Structured Outputs schema_enforcement_failed fuzz 居高临下 医疗榜 DeepRSI Opus5.6 Sonnet5.6",
     "entityType": "model",
-    "tier": "加量不加价 · 护栏误杀王",
+    "tier": "专业涨分 · 开发者反噬",
     "rankTier": "hammer",
     "baseScore": 93,
     "penalties": [
       4.5,
-      3
+      3,
+      2.5
     ],
-    "baseReason": "2026-12-21 同步发布 Opus 5.6 与 Sonnet 5.6，均支持 1M 上下文，每百万 Token 输入与输出价分别为 $4/$20、$2/$10，与 5.5 持平。Sonnet 5.6 成为免费版默认模型。",
+    "baseReason": "2026-12-21 同步发布 Opus 5.6 与 Sonnet 5.6（1M 上下文维持 $4/$20、$2/$10），Artificial Analysis 实测 Opus 5.6 医疗指数暴涨 14 分至 70 夺冠、幻觉率降 25 个百分点，DeepRSI v1.1 以 1987 Elo（$150）领跑 GPT-6.3 Astra 的 1794（$790）。",
     "penaltyReasons": [
-      "四类护栏覆盖部分常规开发与数学研究，用户报告写分词器遭拒、询问算术几何被转到旧模型。",
-      "Opus 5.6 限制外部大模型预训练研究，Anthropic 自用研究模型适用不同规则，开发者质疑这种差别待遇。"
+      "四领域保守护栏高频误伤常规开发与科研，写分词器（HN 1,115 分）、算术几何与自研硬件板 fuzz（HN 1,243 分）接连被拦，Sonnet 5.6 拒答率由 0.3% 升至 2.9%。",
+      "封锁外部预训练研究却放行内部模型，叠加居高临下 Elo 71 场对战登顶，Anthropic 在 HN 的月度净情绪跌至 -34（首次低于 OpenAI 的 -33），催生 CC0 轨迹共享反制。",
+      "Structured Outputs 官方文档确认 5.5 之后模型不再保证合法 JSON Schema，失败仍返回成功态并夹带 schema_enforcement_failed 且照常计费。"
     ],
-    "summary": "1M 上下文，Opus 与 Sonnet 维持 $4/$20、$2/$10。首日有用户写分词器遭拒，数学家问算术几何被转到 5.5。",
-    "data": "2026 年 12 月 21 日，Anthropic 同步发布 Claude Opus 5.6 与 Sonnet 5.6。两款模型均支持 100 万 Token 上下文，单价与 5.5 持平。Sonnet 5.6 成为免费版默认模型。两款模型还接入了 Claude Duet，支持 3D Builds。12 月 21 日至次年 1 月 3 日，符合条件的付费方案最高可享双倍额度。官方公告列出生物、网络安全、大模型预训练研究和密码学四类护栏，并承认可能误伤正常工作。Opus 5.6 的预训练分类器明确涵盖分词器，转到 Opus 5.5 时会提示用户。发布当天，用户分享了写分词器遭拒的对话，数学家 Daniel Litt 也报告问算术几何时被转到 5.5。Simon Willison 引述 Anthropic 联合创始人 Sam McCandlish 的解释，公司担心外部团队借助模型发现能大幅节省算力的算法，但自用研究模型没有同样的限制。围绕这项政策，Jonathan Li 提议通过 CommonTraces 以 CC0 共享脱敏后的编码轨迹，帮助开源模型获得真实多轮样本。",
-    "quip": "免费版用上了 5.6，写分词器却有人吃了闭门羹，问算术几何还被转回 5.5。",
-    "roast": "免费版升了，假期额度翻了，连价格都没涨。结果写个分词器被拒的帖子在 HN 拿了上千分，数学家 Daniel Litt 问算术几何，接话的也变成了 5.5。最让开发者窝火的是，外面研究预训练要踩刹车，厂里自己的研究模型却没这道限制。Jonathan Li 算了另一笔账，照常用订阅干活，把能公开的编码轨迹脱敏、复核后捐给开源社区。",
+    "summary": "医疗榜涨 14 分夺冠、DeepRSI 1987 Elo（$150）大胜，但写分词器与硬件 fuzz 被拦、拒答率翻近 10 倍、取消 JSON 强保证照扣费，HN 净情绪跌至 -34 首次低于 OpenAI。",
+    "data": "2026 年 12 月 21 日，Anthropic 同步发布 Claude Opus 5.6 与 Sonnet 5.6，均支持 100 万 Token 上下文且维持 $4/$20、$2/$10 定价，Sonnet 5.6 成为免费版默认模型并上线 Claude Duet、3D Builds 及假期最高双倍额度。在严肃合规与长程科研侧，Opus 5.6 交出硬成绩：Artificial Analysis 测得其 Healthcare & Medical Index 大涨 14 分至 70 夺冠、医疗幻觉率直降 25 个百分点至 40%，在 DeepRSI v1.1 长程 ML 研究基准上也以 1987 Elo（单题 $150）大幅领先 GPT-6.3 Astra 的 1794 Elo（$790）。但在开发者日常工程侧争议持续放大：四领域保守护栏首日即拦截写分词器（HN 1,115 分）与算术几何提问（@littmath 被转回 5.5），随后 HN《Tell HN: Claude Is Stopping My Everything》（1,243 分）曝出自研协议与硬件板 fuzz 同样遭反复阻断；Artificial Analysis 实测 Sonnet 5.6 拒答率从 0.3% 升至 2.9%（近 10 倍），AA-InboxBench 中 Opus 5.6 (max) 得 53.3%，落后于 GPT-6.3 Astra (max) 的 60.0%。同期 Anthropic 更新 Structured Outputs 文档，确认 Claude 5.5 之后新模型不再保证严格符合 JSON Schema，失败时仍返回成功态并夹带 schema_enforcement_failed 且照常计费（HN 284 分）。12 月 24 日两项社区追踪补齐了口碑曲线：HN AI 实验室月度净情绪指数显示 Anthropic 跌至 -34 创历史新低（首次低于 OpenAI 的 -33，同期 DeepSeek 为 +4），居高临下 Elo 榜单在 71 场对战中测得 Opus 5.6 登顶。围绕内外研究模型限制差异，Jonathan Li 发起 CC0 开源轨迹池 commontraces.org 供社区反哺开源模型。",
+    "quip": "医疗榜暴涨 14 分、DeepRSI 省钱夺冠确实硬，但写分词器和硬件 fuzz 都拦，取消 JSON 强保证还照收费，硬把 HN 净情绪打成 -34 倒数第一。",
+    "roast": "客观讲，Opus 5.6 在医疗合规和 DeepRSI 长程研究上是真涨分了，医疗指数飙 14 分冲顶、幻觉砍掉 25 个百分点，DeepRSI 跑出 1987 Elo 只花 $150，比 Astra 便宜五分之四。可一落到程序员日常干活，体验直接劈成两半：写分词器吃红牌，问算术几何踢回 5.5，给自己硬件板跑 fuzz 也叫停，Sonnet 5.6 拒答率暴涨近十倍；71 场两两盲测还顺手拿了居高临下 Elo 第一名。更劝退的是工程契约松口，Structured Outputs 5.5 后不再保证合法 JSON，翻车照样返回成功态塞个 schema_enforcement_failed 并照扣账单。一套连招把 Anthropic 的 HN 净情绪砸到 -34，头一回比 OpenAI（-33）还低，开发者连退订都懒得喊，直接把脱敏轨迹按 CC0 捐给 CommonTraces 喂开源模型。",
     "tags": [
-      "$4/$20持平",
-      "写分词器被拦",
-      "算术几何降级5.5",
-      "护栏误杀回旋镖"
+      "医疗榜涨14分夺冠",
+      "写分词器与fuzz被拦",
+      "JSON强保证回退照收费",
+      "HN净情绪-34创新低",
+      "居高临下Elo登顶"
     ],
     "relatedEntities": [
       "claude-fable-opus",
@@ -87,6 +90,51 @@ export const models = [
         "sourceType": "hn_reddit",
         "label": "HN · Simon Willison 评测讨论",
         "url": "https://news.ycombinator.com/item?id=50999634"
+      },
+      {
+        "sourceType": "official",
+        "label": "Anthropic Docs · Structured Outputs（5.5 后取消 JSON 强保证并夹带 schema_enforcement_failed）",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Claude 5.6 kills guaranteed JSON outputs and bills you when it fails (284 pts)",
+        "url": "https://news.ycombinator.com/item?id=51022703"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Tell HN: Claude Is Stopping My Everything (1,243 pts / 514 cmts)",
+        "url": "https://news.ycombinator.com/item?id=51019938"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @ArtificialAnlys 实测 Sonnet 5.6 拒答率由 0.3% 升至 2.9%",
+        "url": "https://x.com/ArtificialAnlys/status/2135465918801084454"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · AA-InboxBench（GPT-6.3 Astra 60.0% vs Opus 5.6 53.3%）",
+        "url": "https://artificialanalysis.ai/evaluations/aa-inboxbench"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @ArtificialAnlys 实测 Opus 5.6 医疗指数涨 14 分至 70 夺冠、幻觉降 25 pp",
+        "url": "https://x.com/ArtificialAnlys/status/2135832027022971388"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @ArtificialAnlys DeepRSI v1.1（Opus 5.6 1987 Elo $150 vs Astra 1794 $790）",
+        "url": "https://x.com/ArtificialAnlys/status/2136162065693966674"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Adrian Krebs · HN AI 实验室净情绪（Anthropic -34 低于 OpenAI -33，DeepSeek +4）",
+        "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "micjm · Opus 5.6 居高临下 Elo 榜单（71 场对战登顶）",
+        "url": "https://micjm.com/blog/opus-5.6-most-condescending/"
       }
     ],
     "events": [
@@ -131,12 +179,69 @@ export const models = [
           "category": "opensource",
           "isBoomerang": true
         }
+      ],
+      [
+        "2026-12-22",
+        "拒答率飙近 10 倍，自研硬件 fuzz 被拦",
+        "HN《Tell HN: Claude Is Stopping My Everything》获 1,243 赞；Artificial Analysis 测得 Sonnet 5.6 拒答率由 0.3% 升至 2.9%，AA-InboxBench 53.3% 落后 Astra 60.0%。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN #51019938 热议",
+          "url": "https://news.ycombinator.com/item?id=51019938"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-23",
+        "取消 JSON Schema 强保证且失败照常计费",
+        "Anthropic 更新 Structured Outputs 文档确认 5.5 之后新模型不再保证合法 JSON Schema，失败仍返回成功态并夹带 schema_enforcement_failed 且照常计费（HN 284 赞）。",
+        {
+          "sourceType": "official",
+          "label": "Anthropic Structured Outputs 文档",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
+        }
+      ],
+      [
+        "2026-12-24",
+        "医疗指数涨 14 分夺冠，DeepRSI 1987 Elo 领跑",
+        "Artificial Analysis 实测 Opus 5.6 在 Healthcare & Medical Index 升 14 分至 70 夺冠（幻觉率降 25 pp 至 40%），DeepRSI v1.1 以 1987 Elo（$150）大胜 Astra（1794，$790）。",
+        {
+          "sourceType": "x_pulse",
+          "label": "@ArtificialAnlys 医疗与 DeepRSI 实测",
+          "url": "https://x.com/ArtificialAnlys/status/2135832027022971388"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-24",
+        "HN 净情绪跌至 -34 首次低于 OpenAI，居高临下 Elo 登顶",
+        "HN AI 实验室月度净情绪指数显示 Anthropic 跌至 -34（低于 OpenAI -33，DeepSeek +4）；独立居高临下 Elo 评测 71 场对战中 Opus 5.6 超越 5.5 登顶。",
+        {
+          "sourceType": "benchmark",
+          "label": "HN AI 实验室净情绪指数",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
+        }
       ]
     ],
     "danmakuSeeds": [
-      "花钱买 Opus 5.6 写个分词器被拦，问算术几何秒变 5.5，这护栏比老师还严",
-      "最损的反制是别退订，拿你家模型干活再把脱敏轨迹按 CC0 捐给开源社区",
-      "外部用户聊预训练就可能降级，内部研究模型却没这道限制"
+      "花钱买 Opus 5.6 写个分词器被拦，问算术几何秒变 5.5，给自家硬件板做 fuzz 也叫停",
+      "JSON 强保证取消了，翻车还夹带 schema_enforcement_failed 照扣钱，工程侧真绷不住",
+      "医疗榜涨 14 分、DeepRSI 省钱夺冠确实硬，但一到写代码就开始说教还爱拒答",
+      "Anthropic 在 HN 净情绪跌到 -34 首次输给 OpenAI，开源的 DeepSeek 反手拿了个 +4"
     ],
     "openRouterStats": {
       "pricing": "Opus $4/$20 · Sonnet $2/$10 (1M ctx)"
@@ -231,6 +336,11 @@ export const models = [
         "sourceType": "hn_reddit",
         "label": "Reddit r/LocalLLaMA · DeepSeek-V4.1-Flash-1214 开源权重首日讨论",
         "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/"
+      },
+      {
+        "sourceType": "x_pulse",
+        "label": "X · @ArtificialAnlys 实测 20 供应商 28 端点耗时差 ~10x、成本差 ~34x",
+        "url": "https://x.com/ArtificialAnlys/status/2135498344424452109"
       }
     ],
     "events": [
@@ -262,6 +372,21 @@ export const models = [
           "category": "opensource",
           "isBoomerang": false,
           "summaryRoast": "一边甩 MIT 权重一边轻描淡写官宣英伟达加昇腾 950DT 联训，HN 评论区直接聊爆。"
+        }
+      ],
+      [
+        "2026-12-24",
+        "20 供应商 28 端点实测耗时差 10 倍、成本差 34 倍",
+        "Artificial Analysis 横评 20 家托管商 28 个端点，单任务耗时跨度 3.6m–35.4m（官方 17.2m），成本跨度 $0.33–$11.22（官方 $0.97），上量前须先做单样本测速与对账。",
+        {
+          "sourceType": "x_pulse",
+          "label": "@ArtificialAnlys 供应商横评",
+          "url": "https://x.com/ArtificialAnlys/status/2135498344424452109"
+        },
+        {
+          "category": "model",
+          "isBoomerang": false,
+          "summaryRoast": "同一个开源权重换家托管商跑，速度和账单能差出十倍到三十四倍，切端点前先拿样本验货。"
         }
       ]
     ],
@@ -339,6 +464,16 @@ export const models = [
         "sourceType": "self_test",
         "label": "实测证据卡 · 金丝雀 9/9 + 双轮盲答 + 2.11x 耐用度",
         "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=gpt-6-3-astra"
+      },
+      {
+        "sourceType": "benchmark",
+        "label": "Artificial Analysis · AA-3D v2（GPT-6.3 Astra 1360 领先 Opus 5.6 1246）",
+        "url": "https://artificialanalysis.ai/evaluations/aa-3d"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · OpenAI Daybreak Blue 6.1-Sol 关键词误拒圣诞 CTF (431 pts)",
+        "url": "https://news.ycombinator.com/item?id=51027707"
       }
     ],
     "events": [
@@ -382,6 +517,20 @@ export const models = [
         {
           "category": "model",
           "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-24",
+        "OpenAI Daybreak Blue 6.1-Sol 误拒圣诞迷你 CTF",
+        "同厂 Daybreak Blue 6.1-Sol 仅因圣诞 CTF 的简单 XOR 与 Go 二进制里出现 sbox/rkeys 符号名即直接拒答（HN 431 分），显示关键词护栏误伤已波及 OpenAI；同期 Astra 在 AA-3D v2（1360）与 AA-InboxBench（60.0%）领先 Opus 5.6。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN #51027707 热议",
+          "url": "https://news.ycombinator.com/item?id=51027707"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
         }
       ]
     ],

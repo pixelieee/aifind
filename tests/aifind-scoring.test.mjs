@@ -22,7 +22,7 @@ test("deduct once then round to tenths and clamp", () => {
 test("every flagship score is reproducible regardless of commentary", () => {
   assert.equal(flagships.length, 47);
   for (const [id, expected] of [
-    ["claude-5-6", 85.5], ["commontraces", 79.5],
+    ["claude-5-6", 83], ["commontraces", 79.5],
     ["deepseek-v4-1-flash-1214", 88.5], ["gpt-6-3-astra", 89.4], ["gemini-4", 88], ["mimo-v2-6", 84.2], ["deepseek-v4", 88],
     ["codex-cli", 89.3], ["claude-code", 81.5], ["cursor", 78.4], ["mcp", 79.6],
   ]) {
@@ -85,7 +85,7 @@ test("duels reverse the measured columns, preserve gaps and leave unavailable co
     assert.equal(byId.get(aId).entityType, byId.get(bId).entityType, `${aId} vs ${bId} share track`);
   }
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => byId.get(id))));
-  assert.deepEqual(pairs.map(p => p.delta), [3, 3.9, 5.5, 1.4, 2.9, 2.3, 2.8, 7.8, 1.3, 4.1, 7.9]);
+  assert.deepEqual(pairs.map(p => p.delta), [5.5, 3.9, 5.5, 1.4, 2.9, 2.3, 2.8, 7.8, 1.3, 4.1, 7.9]);
   assert.deepEqual(pairs.map(p => p.winner.id), [
     "deepseek-v4-1-flash-1214",
     "deepseek-v4-1-flash-1214", "deepseek-v4-1-flash-1214", "gpt-6-3-astra", "gpt-6-3-astra", "deepseek-v4", "glm-5",

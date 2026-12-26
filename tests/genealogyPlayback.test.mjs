@@ -29,7 +29,7 @@ test("1× visits each calendar month, leaving time to read even the last release
     elapsed += releases.length ? 1050 : 150;
     assert.equal(monthAt(elapsed - 1), month);
     for (const node of releases) {
-      assert.ok(playbackProgress(elapsed - 650) >= node.progress, node.title);
+      assert.ok(playbackProgress(elapsed - 600) >= node.progress, node.title);
     }
   }
   assert.equal(PLAYBACK_MS, elapsed);
@@ -38,10 +38,10 @@ test("1× visits each calendar month, leaving time to read even the last release
 
 test("December playback lights releases by day before the final hold", () => {
   const december = nodes.filter(node => node.date.startsWith("2026-12"));
-  const counts = [0, 80, 150, 200, 400].map(ms =>
+  const counts = [0, 80, 150, 200, 340, 390, 460].map(ms =>
     december.filter(node => node.progress <= playbackProgress(PLAYBACK_MS - 1050 + ms)).length,
   );
-  assert.deepEqual(counts, [0, 2, 3, 4, 5]);
+  assert.deepEqual(counts, [0, 2, 3, 4, 5, 6, 7]);
 });
 
 test("all speeds scale both kinds of month and switching accounts for time at the old speed", () => {

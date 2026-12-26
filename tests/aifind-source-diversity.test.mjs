@@ -7,7 +7,7 @@ const links = e => [...e.sources, ...e.events.map(event => event[3])];
 
 test("47 dossiers cover all 9 source types with distinct verified evidence", () => {
   assert.equal(flagships.length, 47);
-  assert.equal(flagships.flatMap(e => e.sources).length, 229);
+  assert.equal(flagships.flatMap(e => e.sources).length, 243);
   assert.deepEqual(flagships.slice(0, 5).map(e => e.id), ["claude-5-6", "deepseek-v4-1-flash-1214", "gpt-6-3-astra", "gemini-4", "mimo-v2-6"]);
   const allTypes = new Set(flagships.flatMap(e => e.sourceTypes));
   assert.deepEqual([...allTypes].sort(), Object.keys(SOURCE_TYPES).sort());
@@ -66,7 +66,7 @@ test("openrouter, huggingface, x_pulse and benchmark badges retain exact host as
   assert.ok(flagships.find(e => e.id === "minimax-m4").sources.some(s => s.sourceType === "benchmark" && s.url.includes("miu-life-bench")));
   assert.ok(flagships.find(e => e.id === "deepseek-v4").sources.some(s => s.sourceType === "openrouter"));
   const ds1214 = flagships.find(e => e.id === "deepseek-v4-1-flash-1214");
-  assert.equal(ds1214.sources.length, 10);
+  assert.equal(ds1214.sources.length, 11);
   assert.deepEqual(ds1214.sourceTypes, ["official", "huggingface", "openrouter", "x_pulse", "github", "benchmark", "hn_reddit"]);
   assert.equal(ds1214.selfTests.length, 0);
 });

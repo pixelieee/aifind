@@ -57,6 +57,16 @@ export const harnesses = [
         "sourceType": "self_test",
         "label": "实测证据卡 · 4,226 轮 97.85% 缓存命中 + XYEval 42 跑",
         "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=codex-cli"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · openai/codex#70477（Sound 插件误拒无版权原创音乐创作）",
+        "url": "https://github.com/openai/codex/issues/70477"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Codex Sound 插件拒绝原创 MIDI/代码写曲热议 (449 pts / 194 cmts)",
+        "url": "https://news.ycombinator.com/item?id=51042083"
       }
     ],
     "events": [
@@ -86,6 +96,20 @@ export const harnesses = [
         {
           "category": "agent",
           "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-25",
+        "Sound 插件误拒无版权原创音乐创作",
+        "Codex CLI 接入 Sound 插件后全面拒绝通过 MIDI、乐谱或代码编写无版权原创音乐，openai/codex#70477 登上 HN 热议（449 分 / 194 评）。",
+        {
+          "sourceType": "github",
+          "label": "openai/codex#70477",
+          "url": "https://github.com/openai/codex/issues/70477"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
         }
       ]
     ],
