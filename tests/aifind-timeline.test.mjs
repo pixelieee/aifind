@@ -114,11 +114,10 @@ test("default key frames and full chronological order leave the original stream 
   assert.equal(keyFrames.length, 142);
   assert.equal(keyFrames[0].date, "2026-12-25");
   assert.deepEqual(keyFrames.filter(e => e.date >= "2026-12-24").map(e => [e.date, e.entityId, e.category, e.isBoomerang]), [
+    ["2026-12-25", "claude-5-6", "model", false],
     ["2026-12-25", "codex-cli", "boomerang", true],
     ["2026-12-24", "claude-5-6", "model", false],
     ["2026-12-24", "claude-5-6", "boomerang", true],
-    ["2026-12-24", "deepseek-v4-1-flash-1214", "model", false],
-    ["2026-12-24", "gpt-6-3-astra", "boomerang", true],
   ]);
   assert.ok(keyFrames.some(event => event.entityId === "deepseek-v4-1-flash-1214" && event.date === "2026-12-14"));
   assert.ok(keyFrames.some(event => event.entityId === "mimo-v2-6" && event.date === "2026-12-12"));

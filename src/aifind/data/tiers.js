@@ -7,9 +7,9 @@ export const TIER_RANKINGS = [
     "tier": "hammer",
     "tierLabel": "夯",
     "score": 83,
-    "oneLiner": "医疗榜涨 14 分、DeepRSI 省钱夺冠确实硬，但写分词器和硬件 fuzz 都拦，取消 JSON 强保证还照收费，HN 净情绪跌至 -34。",
-    "opposition": "四领域保守护栏高频误伤开发与硬件 fuzz（Sonnet 5.6 拒答率翻近 10 倍），居高临下 Elo 登顶，取消 JSON 强保证照常计费。",
-    "evidence": "正面：1M 上下文维持 $4/$20 与 $2/$10，医疗指数涨 14 分至 70 夺冠，DeepRSI 1987 Elo（$150）；反面：分词器与硬件 fuzz 破千赞，AA-InboxBench 53.3% 落后 Astra 60.0%，HN 净情绪 -34。",
+    "oneLiner": "医疗榜涨 14 分、DeepRSI 以 1987 Elo（$150）领先 Astra，但写分词器与硬件 fuzz 被拦、取消 JSON 强保证仍计费，同期 HN 净情绪与 OpenAI 同处 -34。",
+    "opposition": "四领域保守护栏误伤常规开发与硬件 fuzz（Sonnet 5.6 拒答率由 0.3% 升至 2.9%），居高临下 Elo 登顶，取消 JSON 强保证照常计费。",
+    "evidence": "正面：1M 上下文维持 $4/$20 与 $2/$10，医疗指数涨 14 分至 70 夺冠，DeepRSI 1987 Elo（$150）；反面：分词器与硬件 fuzz 破千赞，Opus 5.6 (max) AA-InboxBench 53.3% 落后 Astra 60.0%，HN 净情绪与 OpenAI 同处 -34。",
     "hasSelfTest": false,
     "source": {
       "sourceType": "official",

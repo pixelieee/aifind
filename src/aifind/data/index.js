@@ -182,7 +182,7 @@ export function filterTimelineEvents(events, {
 export const presets = DUEL_PRESETS.map(entry => [entry.a, entry.b]);
 
 export const headlines = [
-  { id: "claude-5-6", title: "Claude 5.6 双面分化：医疗榜涨 14 分夺冠，护栏误杀与 JSON 强保证回退把 HN 净情绪砸至 -34", dates: ["12-21", "12-24"] },
+  { id: "claude-5-6", title: "Claude 5.6 双面分化：医疗榜涨 14 分、DeepRSI 1987 Elo 领跑，护栏误杀与 JSON 强保证回退引发热议", dates: ["12-21", "12-25"] },
   { id: "deepseek-v4-1-flash-1214", tag: "最新开源热点", title: "DeepSeek-V4.1-Flash-1214 发布：一毛五开源权重塞进并行工具、电脑操控与昇腾 950DT 联训", dates: ["09-10", "10-17", "12-14"] },
   { id: "minimax-m4", title: "MiniMax M4 26 天三重反转：民办 Seed → ICU 健美王 → 一周暂停开源", dates: ["11-17", "12-04", "12-13"] },
   { id: "gemini-4", tag: "热点连发", title: "Gemini 4 两个月连发三款模型，Argon 与 Neon 均破千赞", dates: ["09-30", "11-12", "11-18"] },
