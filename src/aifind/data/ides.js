@@ -31,6 +31,7 @@ export const ides = [
       "MCP冷启24秒"
     ],
     "relatedEntities": [
+      "claude-5-6",
       "gpt-6-3-astra",
       "gpt-6-2",
       "gemini-4",

@@ -1,5 +1,23 @@
 export const TIER_RANKINGS = [
   {
+    "entityId": "claude-5-6",
+    "name": "Claude（Opus 5.6 / Sonnet 5.6）",
+    "short": "Claude 5.6",
+    "track": "model",
+    "tier": "hammer",
+    "tierLabel": "夯",
+    "score": 83,
+    "oneLiner": "医疗榜涨 14 分、DeepRSI 以 1987 Elo（$150）领先 Astra，但写分词器与硬件 fuzz 被拦、取消 JSON 强保证仍计费，同期 HN 净情绪与 OpenAI 同处 -34。",
+    "opposition": "四领域保守护栏误伤常规开发与硬件 fuzz（Sonnet 5.6 拒答率由 0.3% 升至 2.9%），居高临下 Elo 登顶，取消 JSON 强保证照常计费。",
+    "evidence": "正面：1M 上下文维持 $4/$20 与 $2/$10，医疗指数涨 14 分至 70 夺冠，DeepRSI 1987 Elo（$150）；反面：分词器与硬件 fuzz 破千赞，Opus 5.6 (max) AA-InboxBench 53.3% 落后 Astra 60.0%，HN 净情绪与 OpenAI 同处 -34。",
+    "hasSelfTest": false,
+    "source": {
+      "sourceType": "official",
+      "label": "Anthropic · Introducing Claude Opus 5.6 and Sonnet 5.6 (2026-12-21)",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    }
+  },
+  {
     "entityId": "deepseek-v4-1-flash-1214",
     "name": "DeepSeek-V4.1-Flash-1214",
     "short": "DS V4.1 Flash 1214",
@@ -684,6 +702,24 @@ export const TIER_RANKINGS = [
     }
   },
   {
+    "entityId": "commontraces",
+    "name": "CommonTraces（CC0 共享轨迹池）",
+    "short": "CommonTraces",
+    "track": "infra",
+    "tier": "top",
+    "tierLabel": "顶级",
+    "score": 79.5,
+    "oneLiner": "别光嘴上喊退订，把脱敏干活轨迹按 CC0 捐出来喂大开源模型更狠。",
+    "opposition": "项目仍在起步，数据规模、去重质量与自动脱敏覆盖率都有待检验。",
+    "evidence": "提供本地密钥脱敏 CLI 和匿名发布选项，以 CC0 开放真实编码 Agent 交互轨迹。倡议文与站点于 2026-12-21 在 HN 引发讨论。",
+    "hasSelfTest": false,
+    "source": {
+      "sourceType": "official",
+      "label": "CommonTraces · commontraces.org 官方网站 (CC0)",
+      "url": "https://commontraces.org/"
+    }
+  },
+  {
     "entityId": "mcp",
     "name": "MCP 协议生态（Model Context Protocol）",
     "short": "MCP 协议",
@@ -812,6 +848,12 @@ export const TIER_RANKINGS = [
 ];
 
 export const DUEL_PRESETS = [
+  {
+    "a": "claude-5-6",
+    "b": "deepseek-v4-1-flash-1214",
+    "track": "model",
+    "title": "Claude 5.6 vs DS-V4.1-Flash-1214：四刀护栏误杀王对阵一毛五 MIT 开源"
+  },
   {
     "a": "deepseek-v4-1-flash-1214",
     "b": "minimax-m4",

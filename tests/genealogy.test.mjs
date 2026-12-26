@@ -12,7 +12,7 @@ import {
 test("December 2026 pairs each family with its brand and displayed flagship", () => {
   assert.deepEqual(MODEL_FAMILIES.map(({ id, iconKey, flagship }) => [id, iconKey, flagship.shortTitle]), [
     ["gpt", "openai", "GPT-6.3 Astra"],
-    ["claude", "claude", "Fable 5.2"],
+    ["claude", "claude", "Opus/Sonnet 5.6"],
     ["gemini", "gemini", "Gemini 4 Carbon"],
     ["grok", "grok", "Grok 4.7"],
     ["deepseek", "deepseek", "V4.1-Flash-1214"],
@@ -31,9 +31,13 @@ test("each family has one sourced flagship and keeps newer variants on the trunk
     assert.equal(trunkNodes.length, milestones.length - 1, id);
     assert.deepEqual(milestones.map((node) => node.date), milestones.map((node) => node.date).sort(), id);
   }
+  const claude = MODEL_FAMILIES.find(family => family.id === "claude");
+  assert.equal(claude.trunkNodes.at(-1).shortTitle, "Fable 5.2");
+  assert.equal(claude.flagship.url, "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6");
   for (const [id, flagshipTitle, variantTitle] of [
     ["qwen", "Qwen4-Max", "Qwen4-35B-A3B"],
     ["gemini", "Gemini 4 Carbon", "Gemini 4 Neon"],
+    ["kimi", "Kimi K3.1 Pro", "Kimi K3.2 Flash"],
   ]) {
     const { flagship, trunkNodes } = MODEL_FAMILIES.find((family) => family.id === id);
     assert.equal(flagship.title, flagshipTitle);
@@ -51,11 +55,17 @@ test("December releases light up in sequence before playback ends", () => {
     ["MiniMax M4", "2026-12-04"],
     ["GPT-6.3 Astra", "2026-12-11"],
     ["DeepSeek-V4.1-Flash-1214", "2026-12-14"],
+    ["Claude Opus 5.6 / Sonnet 5.6", "2026-12-21"],
+    ["Kimi K3.2 Flash", "2026-12-22"],
+    ["GLM-5.4", "2026-12-24"],
   ]);
   assert.ok(monthToProgress(parseDateToMonth("2026-12-01")) < releases[0].progress);
   assert.ok(releases[1].progress < releases[2].progress);
   assert.ok(releases[2].progress < releases[3].progress);
-  assert.ok(releases[3].progress < 1);
+  assert.ok(releases[3].progress < releases[4].progress);
+  assert.ok(releases[4].progress < releases[5].progress);
+  assert.ok(releases[5].progress < releases[6].progress);
+  assert.ok(releases[6].progress < 1);
   assert.equal(formatMonthNumeric(progressToMonth(1)), "2026.12");
 });
 

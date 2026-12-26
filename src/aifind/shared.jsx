@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Browser, Code, Scales, Sparkle } from "@phosphor-icons/react";
+import { Browser, Code, Database, Scales, Sparkle } from "@phosphor-icons/react";
 import Alibaba from "@lobehub/icons/es/Alibaba/components/Color.js";
 import Antigravity from "@lobehub/icons/es/Antigravity/components/Color.js";
 import Claude from "@lobehub/icons/es/Claude/components/Color.js";
@@ -42,6 +42,7 @@ const marks = {
   "gpt-6-3-astra": OpenAI,
   "gpt-6-2": OpenAI,
   "gemini-4": Gemini,
+  "claude-5-6": Claude,
   "claude-fable-opus": Claude,
   "deepseek-v4-1-flash-1214": DeepSeek,
   "deepseek-v4": DeepSeek,
@@ -74,6 +75,7 @@ const marks = {
   "zed-ai": Code,
   kiro: Kiro,
   "github-copilot": GithubCopilot,
+  commontraces: Database,
   mcp: MCP,
   openrouter: OpenRouter,
   huggingface: HuggingFace,

@@ -19,7 +19,7 @@ test("scan all feature sources for canned language and internal copy", () => {
 
 test("review paragraphs stay within one dash and contain no process notes", () => {
   const pairs = presets.map(ids => buildDuelPair(...ids.map(id => flagships.find(e => e.id === id))));
-  assert.equal(flagships.length, 45);
+  assert.equal(flagships.length, 47);
   const paragraphs = flagships.flatMap(e => [
     e.data, e.roast, e.summary, e.quip, ...e.tags, ...(e.danmakuSeeds ?? []),
     ...(e.selfTests ?? []).flatMap(card => [card.testName, card.sampleAndEnv, card.reproNote,

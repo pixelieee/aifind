@@ -1,5 +1,80 @@
 export const infra = [
   {
+    "id": "commontraces",
+    "name": "CommonTraces（CC0 共享轨迹池）",
+    "short": "CommonTraces",
+    "vendor": "CommonTraces",
+    "aliases": "commontraces commontraces.org Jonathan Li CC0 开源轨迹 反制 Anthropic",
+    "entityType": "infra",
+    "tier": "轨迹众筹 · 务实反制",
+    "rankTier": "top",
+    "baseScore": 83,
+    "penalties": [
+      3.5
+    ],
+    "baseReason": "提供本地密钥脱敏 CLI 和匿名发布选项，以 CC0 开放真实编码 Agent 交互轨迹。倡议文与站点于 2026-12-21 在 HN 引发讨论。",
+    "penaltyReasons": [
+      "项目仍在起步，数据规模、去重质量与自动脱敏覆盖率都有待检验。"
+    ],
+    "summary": "用 CC0 公有领域协议众筹脱敏后的真实编码 Agent 运行轨迹，靠数据反哺开源模型替代嘴上喊退订。",
+    "data": "Jonathan Li 在署期为 2026 年 12 月 20 日的文章中，针对 Anthropic 限制大模型预训练研究的政策，提出保留订阅并公开编码轨迹。次日，倡议文和 CommonTraces 网站在 Hacker News 引发讨论。贡献者可用本地 CLI 遮蔽密钥和个人信息，手动复核后选择匿名发布。任何人都可以免费下载和使用按 CC0 公开的多轮编码记录。自动脱敏可能漏掉敏感信息，发布前还需确认代码和对话有权公开。",
+    "quip": "别光嘴上喊退订，把脱敏干活轨迹按 CC0 捐出来喂大开源模型更狠。",
+    "roast": "退订只少交一份月费，把自己有权公开的编码轨迹捐出来，开源模型就多了一份真实的多轮样本。算盘打得响，点发布前可得多看两眼。密钥能自动遮，客户数据和没公开的代码可不会自己举手。",
+    "tags": [
+      "CC0公有领域",
+      "脱敏轨迹众筹",
+      "HN双帖破千赞",
+      "开源反制"
+    ],
+    "relatedEntities": [
+      "claude-5-6",
+      "huggingface",
+      "claude-code"
+    ],
+    "sources": [
+      {
+        "sourceType": "official",
+        "label": "CommonTraces · commontraces.org 官方网站 (CC0)",
+        "url": "https://commontraces.org/"
+      },
+      {
+        "sourceType": "commentary",
+        "label": "Jonathan Li · Don't cancel your subscriptions, open-source your traces (2026-12-20)",
+        "url": "https://www.jonat.li/writing/share-your-traces"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · open-source your traces 倡议热议 (746 pts / 158 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50997088"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · commontraces.org 上线讨论 (530 pts / 68 cmts)",
+        "url": "https://news.ycombinator.com/item?id=50996047"
+      }
+    ],
+    "events": [
+      [
+        "2026-12-21",
+        "CommonTraces 在 HN 引发讨论",
+        "支持本地密钥脱敏和 CC0 匿名发布，倡议文与站点帖在 HN 合计获上千分。",
+        {
+          "sourceType": "hn_reddit",
+          "label": "HN · commontraces.org 上线讨论 (530 pts / 68 cmts)",
+          "url": "https://news.ycombinator.com/item?id=50996047"
+        },
+        {
+          "category": "opensource",
+          "isBoomerang": false
+        }
+      ]
+    ],
+    "danmakuSeeds": [
+      "付费帮开源模型攒 CC0 真实轨迹，这波属于把商业订阅反手做成公共基建",
+      "本地脱敏一定要洗干净，别顺手把内网域名和密钥传上去"
+    ]
+  },
+  {
     "id": "mcp",
     "name": "MCP 协议生态（Model Context Protocol）",
     "short": "MCP 协议",
@@ -149,6 +224,7 @@ export const infra = [
       "免费脉冲注意"
     ],
     "relatedEntities": [
+      "claude-5-6",
       "gpt-6-3-astra",
       "gemini-4",
       "claude-fable-opus",
@@ -275,6 +351,7 @@ export const infra = [
       "DailyPapers"
     ],
     "relatedEntities": [
+      "commontraces",
       "deepseek-v4",
       "deepseek-v4-1-flash-1214",
       "qwen-3",

@@ -65,11 +65,11 @@ test("explicit entity and event types take priority without relabeling linked so
 });
 
 test("the stream retains all flagship reports and exactly one launch per node, not editorial audit dates", () => {
-  assert.equal(events.length, 391);
+  assert.equal(events.length, 402);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   const reports = events.filter(event => !event.entity.node);
-  assert.equal(reports.length, 99);
-  assert.equal(new Set(reports.map(event => event.entityId)).size, 45);
+  assert.equal(reports.length, 110);
+  assert.equal(new Set(reports.map(event => event.entityId)).size, 47);
   for (const e of flagships) {
     const own = reports.filter(event => event.entityId === e.id);
     assert.equal(own.length, e.events.length, e.id);
@@ -103,7 +103,7 @@ test("default key frames and full chronological order leave the original stream 
   const all = filterTimelineEvents(events, full);
   assert.deepEqual(filterTimelineEvents(events, { ...full, newestFirst: false }), [...all].reverse());
   assert.deepEqual(events.map(event => event.date), dates);
-  assert.equal(all.length, 391);
+  assert.equal(all.length, 402);
   for (const report of events.filter(event => event.launchId)) {
     const launch = events.find(event => event.entityId === report.launchId);
     assert.equal(launch.date, report.date);
@@ -111,8 +111,14 @@ test("default key frames and full chronological order leave the original stream 
   }
   assert.ok(filterTimelineEvents(events, { ...full, sourceType: "official" }).some(e => e.entityId === "node-224"));
   const keyFrames = filterTimelineEvents(events);
-  assert.equal(keyFrames.length, 131);
-  assert.equal(keyFrames[0].date, "2026-12-14");
+  assert.equal(keyFrames.length, 142);
+  assert.equal(keyFrames[0].date, "2026-12-25");
+  assert.deepEqual(keyFrames.filter(e => e.date >= "2026-12-24").map(e => [e.date, e.entityId, e.category, e.isBoomerang]), [
+    ["2026-12-25", "claude-5-6", "model", false],
+    ["2026-12-25", "codex-cli", "boomerang", true],
+    ["2026-12-24", "claude-5-6", "model", false],
+    ["2026-12-24", "claude-5-6", "boomerang", true],
+  ]);
   assert.ok(keyFrames.some(event => event.entityId === "deepseek-v4-1-flash-1214" && event.date === "2026-12-14"));
   assert.ok(keyFrames.some(event => event.entityId === "mimo-v2-6" && event.date === "2026-12-12"));
   assert.deepEqual(keyFrames, all.filter(event => event.isMilestone));

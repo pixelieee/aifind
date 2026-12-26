@@ -25,13 +25,13 @@ test("the v1.1 entry point is a barrel and loads without newer platform helpers"
     const { flagships } = await import(${JSON.stringify(entry.href)});
     console.log(flagships.length);
   `], { encoding: "utf8" });
-  assert.equal(output.trim(), "45");
+  assert.equal(output.trim(), "47");
 });
 
-test("45 separated products have explicit tracks and reciprocal, distinct jumps", () => {
+test("47 separated products have explicit tracks and reciprocal, distinct jumps", () => {
   assert.deepEqual(ENTITY_TYPES, { model: "底座模型", harness: "Harness & CLI", ide: "AI IDE", infra: "协议与生态" });
-  assert.equal(catalog.size, 45);
-  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [17, 14, 7, 7]);
+  assert.equal(catalog.size, 47);
+  assert.deepEqual(tracks.map(type => flagships.filter(e => e.entityType === type).length), [18, 14, 7, 8]);
   for (const e of flagships) {
     assert.ok(tracks.includes(e.entityType), e.id);
     assert.doesNotMatch(e.name, /Codex.*Astra|Gemini.*Antigravity|V4.*Harness|Trae.*Seed|Devin.*Windsurf|Cursor.*Composer|Claude.*Code.*Opus/i, e.id);
@@ -42,6 +42,10 @@ test("45 separated products have explicit tracks and reciprocal, distinct jumps"
       assert.ok(catalog.get(id)?.relatedEntities.includes(e.id), e.id + " ↔ " + id);
     }
   }
+  assert.deepEqual(catalog.get("claude-5-6").relatedEntities, [
+    "claude-fable-opus", "claude-code", "openrouter", "cursor", "commontraces",
+  ]);
+  assert.deepEqual(catalog.get("commontraces").relatedEntities, ["claude-5-6", "huggingface", "claude-code"]);
   assert.equal(catalog.get("gpt-6-3-astra").entityType, "model");
   assert.equal(catalog.get("codex-cli").entityType, "harness");
   assert.ok(catalog.get("gpt-6-3-astra").relatedEntities.includes("codex-cli"));
@@ -123,10 +127,14 @@ test("invalidating a measurement strips its source and linked event during hydra
   }
 });
 
-test("the board unifies 45 curated flagships with historical verdicts and partitions every row once", () => {
+test("the board unifies 47 curated flagships with historical verdicts and partitions every row once", () => {
   const all = buildTierRankingEntries(entities, "all");
   assert.equal(new Set(all.map(entry => entry.id)).size, all.length);
   assert.ok(all.length >= 100);
+  for (const [id, track, tier] of [["claude-5-6", "model", "hammer"], ["commontraces", "infra", "top"]]) {
+    const row = all.find(entry => entry.id === id);
+    assert.deepEqual([row.track, row.tier, row.hasSelfTest], [track, tier, false]);
+  }
   for (const flagship of flagships) assert.ok(all.some(entry => entry.entity === flagship), flagship.id);
   for (const [id, track] of [["node-001", "ide"], ["node-062", "harness"], ["node-201", "model"], ["node-164", "infra"]]) {
     assert.equal(inferVerdictTrack(nodes.find(n => n.id === id)), track);

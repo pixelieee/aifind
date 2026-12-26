@@ -57,6 +57,16 @@ export const harnesses = [
         "sourceType": "self_test",
         "label": "实测证据卡 · 4,226 轮 97.85% 缓存命中 + XYEval 42 跑",
         "url": "https://pixelieee.github.io/aifind/?view=dossier&entity=codex-cli"
+      },
+      {
+        "sourceType": "github",
+        "label": "GitHub · openai/codex#70477（用户报告 Codex CLI 拒绝无版权 MIDI/代码音乐请求）",
+        "url": "https://github.com/openai/codex/issues/70477"
+      },
+      {
+        "sourceType": "hn_reddit",
+        "label": "HN · Codex CLI 拒绝原创 MIDI/代码写曲讨论 (449 pts / 194 cmts)",
+        "url": "https://news.ycombinator.com/item?id=51042083"
       }
     ],
     "events": [
@@ -86,6 +96,20 @@ export const harnesses = [
         {
           "category": "agent",
           "isBoomerang": false
+        }
+      ],
+      [
+        "2026-12-25",
+        "用户报告拒绝无版权 MIDI/代码音乐请求",
+        "12-24 至 12-25 用户在 openai/codex#70477（HN 449 分 / 194 评）报告 Codex CLI 拒绝无版权原创 MIDI、乐谱与代码写曲请求；同帖既有禁用 Sound 插件下仍复现拒答的报告，也有 12-25 恢复可用的反馈，具体成因尚待官方确认。",
+        {
+          "sourceType": "github",
+          "label": "openai/codex#70477",
+          "url": "https://github.com/openai/codex/issues/70477"
+        },
+        {
+          "category": "boomerang",
+          "isBoomerang": true
         }
       ]
     ],
@@ -243,6 +267,8 @@ export const harnesses = [
       "首轮33k开销"
     ],
     "relatedEntities": [
+      "claude-5-6",
+      "commontraces",
       "claude-fable-opus",
       "deepseek-v4-1-flash-1214",
       "opencode",
